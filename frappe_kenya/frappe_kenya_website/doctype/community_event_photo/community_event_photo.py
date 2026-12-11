@@ -3,8 +3,6 @@
 
 from frappe.model.document import Document
 
-from frappe_kenya.website.records import CommunityEventRecord
 
-
-class CommunityEvent(CommunityEventRecord, Document):
+class CommunityEventPhoto(Document):
 	pass

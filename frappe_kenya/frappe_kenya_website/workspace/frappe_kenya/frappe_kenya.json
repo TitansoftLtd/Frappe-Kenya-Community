@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"fk-nc-0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Events on Website\", \"col\": 4}}, {\"id\": \"fk-nc-1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Speakers on Website\", \"col\": 4}}, {\"id\": \"fk-nc-2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Partners on Website\", \"col\": 4}}, {\"id\": \"fk-sp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"fk-head\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Website content</b></span>\", \"col\": 12}}, {\"id\": \"fk-sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Events\", \"col\": 4}}, {\"id\": \"fk-sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Speakers\", \"col\": 4}}, {\"id\": \"fk-sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Partners\", \"col\": 4}}, {\"id\": \"fk-sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Frappe Apps\", \"col\": 4}}, {\"id\": \"fk-sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pages\", \"col\": 4}}, {\"id\": \"fk-sc-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Community Details\", \"col\": 4}}, {\"id\": \"fk-sc-6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"View Website\", \"col\": 4}}, {\"id\": \"fk-sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"fk-head2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>All links</b></span>\", \"col\": 12}}, {\"id\": \"fk-card-0\", \"type\": \"card\", \"data\": {\"card_name\": \"Events and People\", \"col\": 4}}, {\"id\": \"fk-card-1\", \"type\": \"card\", \"data\": {\"card_name\": \"Website\", \"col\": 4}}, {\"id\": \"fk-card-2\", \"type\": \"card\", \"data\": {\"card_name\": \"Builder\", \"col\": 4}}]",
+ "content": "[{\"id\": \"fk-nc-0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Events on Website\", \"col\": 4}}, {\"id\": \"fk-nc-1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Speaker Profiles\", \"col\": 4}}, {\"id\": \"fk-nc-2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Apps on Website\", \"col\": 4}}, {\"id\": \"fk-sp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"fk-head\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Website content</b></span>\", \"col\": 12}}, {\"id\": \"fk-sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Events\", \"col\": 4}}, {\"id\": \"fk-sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Speakers\", \"col\": 4}}, {\"id\": \"fk-sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sponsors\", \"col\": 4}}, {\"id\": \"fk-sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Frappe Apps\", \"col\": 4}}, {\"id\": \"fk-sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pages\", \"col\": 4}}, {\"id\": \"fk-sc-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Community Details\", \"col\": 4}}, {\"id\": \"fk-sc-6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"View Website\", \"col\": 4}}, {\"id\": \"fk-sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"fk-head2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>All links</b></span>\", \"col\": 12}}, {\"id\": \"fk-card-0\", \"type\": \"card\", \"data\": {\"card_name\": \"Events and People\", \"col\": 4}}, {\"id\": \"fk-card-1\", \"type\": \"card\", \"data\": {\"card_name\": \"Website\", \"col\": 4}}, {\"id\": \"fk-card-2\", \"type\": \"card\", \"data\": {\"card_name\": \"Builder\", \"col\": 4}}]",
  "creation": "2026-12-11 09:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -16,7 +16,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Events and People",
-   "link_count": 3,
+   "link_count": 5,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -24,9 +24,9 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Community Event",
+   "label": "Buzz Event",
    "link_count": 0,
-   "link_to": "Community Event",
+   "link_to": "Buzz Event",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -35,9 +35,9 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Community Speaker",
+   "label": "Speaker Profile",
    "link_count": 0,
-   "link_to": "Community Speaker",
+   "link_to": "Speaker Profile",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -46,9 +46,31 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Community Partner",
+   "label": "Event Host",
    "link_count": 0,
-   "link_to": "Community Partner",
+   "link_to": "Event Host",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Event Venue",
+   "link_count": 0,
+   "link_to": "Event Venue",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Event Sponsor",
+   "link_count": 0,
+   "link_to": "Event Sponsor",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -168,12 +190,12 @@
    "number_card_name": "Events on Website"
   },
   {
-   "label": "Speakers on Website",
-   "number_card_name": "Speakers on Website"
+   "label": "Speaker Profiles",
+   "number_card_name": "Speaker Profiles"
   },
   {
-   "label": "Partners on Website",
-   "number_card_name": "Partners on Website"
+   "label": "Apps on Website",
+   "number_card_name": "Apps on Website"
   }
  ],
  "owner": "Administrator",
@@ -195,7 +217,7 @@
    "color": "Blue",
    "doc_view": "List",
    "label": "Events",
-   "link_to": "Community Event",
+   "link_to": "Buzz Event",
    "stats_filter": "[]",
    "type": "DocType"
   },
@@ -203,15 +225,15 @@
    "color": "Purple",
    "doc_view": "List",
    "label": "Speakers",
-   "link_to": "Community Speaker",
+   "link_to": "Speaker Profile",
    "stats_filter": "[]",
    "type": "DocType"
   },
   {
    "color": "Green",
    "doc_view": "List",
-   "label": "Partners",
-   "link_to": "Community Partner",
+   "label": "Sponsors",
+   "link_to": "Event Sponsor",
    "stats_filter": "[]",
    "type": "DocType"
   },

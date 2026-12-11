@@ -60,37 +60,3 @@ class CommunityPage(CommunityRecord):
 		for row in self.sections:
 			if row.section not in allowed:
 				frappe.throw(_("Row {0} of Page Sections: this page cannot show {1}. It can show: {2}.").format(row.idx, frappe.bold(row.section), ", ".join(allowed)))
-
-
-class CommunityEventRecord(CommunityRecord):
-	image_fields = ("banner_image",)
-
-	def validate(self):
-		super().validate()
-		self.route = clean_route(self.route or self.event_title)
-		if frappe.db.exists("Community Event", {"route": self.route, "name": ["!=", self.name]}):
-			frappe.throw(_("{0} is already the address of another event. Choose a different Page Address.").format(f"/{self.route}"))
-		if self.end and self.start and str(self.end) < str(self.start):
-			frappe.throw(_("The event ends before it starts. Check Starts and Ends."))
-		for row in self.photos:
-			if (row.image or "").startswith("/private/"):
-				frappe.throw(_("Photo {0} must be a public file, or website visitors cannot see it.").format(row.idx))
-
-	def on_update(self):
-		before = self.get_doc_before_save()
-		if before and before.route != self.route:
-			data.add_redirect(before.route, f"/{self.route}")
-		super().on_update()
-
-	def on_trash(self):
-		data.add_redirect(self.route, f"/{data.EVENT_HUB}")
-		super().on_trash()
-
-
-def clean_route(route):
-	"""`events/<slug>` from what was typed in the desk: a full address, a slug or the event's title."""
-	slug = (route or "").strip().strip("/").lower().rsplit("/", 1)[-1]
-	slug = re.sub(r"[^a-z0-9]+", "-", slug).strip("-")
-	if not SLUG.match(slug or ""):
-		frappe.throw(_("Page Address can only use lowercase letters, numbers and single hyphens after {0}/, e.g. {0}/nairobi-meetup.").format(data.EVENT_HUB))
-	return f"{data.EVENT_HUB}/{slug}"

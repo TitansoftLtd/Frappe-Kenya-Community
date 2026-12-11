@@ -1,7 +1,8 @@
 """Website content kept as records in the desk, so it changes without a code change.
 
-The community's details (Community Details), the fixed pages (Community Page), events (Community
-Event), speakers (Community Speaker) and sponsors and partners (Community Partner) are all records.
+The community's details (Community Details), the fixed pages (Community Page) and the apps
+(Community App) are this app's records. Events, speakers, hosts, venues and sponsors are Buzz
+records (Buzz Event, Speaker Profile, Event Host, Event Venue, Event Sponsor), entered once in Buzz.
 build.py holds only the layout. Saving, deleting or renaming one queues a rebuild of the Builder
 pages, so the site shows the change within a minute or so.
 """
@@ -317,44 +318,101 @@ def _visible(doctype, fields, filters=None):
 	return frappe.get_all(doctype, filters={"show_on_website": 1, **(filters or {})}, fields=fields, order_by="sort_order asc, creation asc")
 
 
+# ---------------------------------------------------------------- Buzz: speakers, hosts and sponsors
+#
+# Events, speakers, hosts, venues and sponsors are Buzz records, entered once in Buzz. The website
+# reads them here and shows the published events and the people and companies linked to them.
+
+
+def social(rows):
+	"""(linkedin, x) profile links from a Buzz Social Media Link table."""
+	urls = [(r.url or "").strip() for r in rows or [] if (r.url or "").strip()]
+	linkedin = next((u for u in urls if "linkedin.com" in u), None)
+	x = next((u for u in urls if "x.com/" in u or "twitter.com/" in u), None)
+	return linkedin, x
+
+
 def speaker(name):
-	"""A Community Speaker as a dict, or None when it is hidden or was deleted."""
-	row = frappe.db.get_value(
-		"Community Speaker", {"name": name, "show_on_website": 1}, ["name", "full_name", "role", "company", "photo", "bio", "linkedin", "x_profile"], as_dict=True
-	)
-	if not row:
+	"""A Buzz Speaker Profile in the shape the pages use, or None when it was deleted."""
+	if not name or not frappe.db.exists("Speaker Profile", name):
 		return None
-	row.photo = row.photo or None
-	row.who = ", ".join(filter(None, [row.role, row.company]))
-	return row
+	doc = frappe.get_cached_doc("Speaker Profile", name)
+	linkedin, x = social(doc.get("social_media_links"))
+	full_name = doc.display_name or frappe.db.get_value("User", doc.user, "full_name") or ""
+	return frappe._dict(
+		name=doc.name,
+		full_name=full_name,
+		role=doc.designation or "",
+		company=doc.company or "",
+		photo=doc.display_image or None,
+		bio="",
+		linkedin=linkedin,
+		x_profile=x,
+		who=", ".join(filter(None, [doc.designation, doc.company])),
+		talk="",
+	)
 
 
 def speakers():
-	"""Every speaker shown on the website, in Sort Order, with the events they spoke at (newest first)."""
-	talks = {}
+	"""Everyone who spoke, or speaks, at a published event, with their events (newest first); people
+	at the most recent events come first."""
+	people = {}
 	for event in events():
-		for s in event_speakers(event.name):
-			talks.setdefault(s.name, []).append(event)
-	people = []
-	for row in _visible("Community Speaker", ["name"]):
-		person = speaker(row.name)
-		person.events = talks.get(row.name, [])
-		people.append(person)
-	return people
+		for person in event_speakers(event.name):
+			entry = people.setdefault(person.name, person)
+			entry.setdefault("events", []).append(event)
+	return list(people.values())
 
 
-def partner(name):
-	row = frappe.db.get_value("Community Partner", name, ["name", "organisation_name", "partner_type", "logo", "website", "description"], as_dict=True)
-	if row:
-		row.logo = row.logo or None
-		row.website = row.website or None
-	return row
+def host(name):
+	"""A Buzz Event Host as an organisation, or None."""
+	if not name or not frappe.db.exists("Event Host", name):
+		return None
+	doc = frappe.get_cached_doc("Event Host", name)
+	links = [(r.url or "").strip() for r in doc.get("social_media_links") or [] if (r.url or "").strip()]
+	return frappe._dict(
+		name=doc.name,
+		organisation_name=doc.name,
+		logo=doc.logo or None,
+		website=next((u for u in links if "linkedin.com" not in u), links[0] if links else None),
+		description=doc.by_line or "",
+		tier="",
+	)
 
 
-def partners(partner_type=None):
-	"""Organisations shown on the Partners page, in Sort Order; of one type with `partner_type`."""
-	filters = {"partner_type": partner_type} if partner_type else {}
-	return [partner(r.name) for r in _visible("Community Partner", ["name"], filters)]
+def sponsor(row):
+	return frappe._dict(
+		name=row.company_name,
+		organisation_name=row.company_name,
+		logo=row.company_logo or None,
+		website=(row.website or "").strip() or None,
+		description="",
+		tier=frappe.db.get_value("Sponsorship Tier", row.tier, "title") if row.tier else "",
+	)
+
+
+def event_sponsors(event):
+	rows = frappe.get_all("Event Sponsor", filters={"event": event}, fields=["company_name", "company_logo", "website", "tier"], order_by="creation asc")
+	return [sponsor(r) for r in rows]
+
+
+def partners(kind=None):
+	"""Hosts ("Host") or sponsors ("Sponsor") of the published events, each once, newest events
+	first. The community itself is left out of the hosts."""
+	info = details()
+	seen, found = set(), []
+	for event in events():
+		if kind in (None, "Host") and event.host and event.host != info.name:
+			if event.host not in seen and (org := host(event.host)):
+				seen.add(event.host)
+				found.append(org)
+		if kind in (None, "Sponsor"):
+			for org in event_sponsors(event.name):
+				key = org.organisation_name.strip().lower()
+				if key not in seen:
+					seen.add(key)
+					found.append(org)
+	return found
 
 
 # ---------------------------------------------------------------- apps
@@ -414,50 +472,74 @@ def clock(moment):
 
 
 EVENT_FIELDS = [
-	"name", "event_title", "event_type", "route", "summary", "banner_image", "banner_image_alt", "start", "end", "time_zone",
-	"is_online", "venue", "address", "map_link", "featured", "host", "register_link", "register_label",
-	"propose_talk_link", "sponsor_link", "feedback_link", "recording_link", "slides_link",
+	"name", "title", "category", "medium", "host", "venue", "start_date", "start_time", "end_date", "end_time",
+	"time_zone", "short_description", "about", "route", "banner_image", "card_image",
+	"external_registration_page", "registration_url",
+	"fk_featured", "fk_recording_link", "fk_slides_link", "fk_feedback_link",
 ]
 
 
+def moment(day, time, zone):
+	return aware(f"{day} {time or '00:00:00'}", zone)
+
+
 def event_card(r):
-	start, end = aware(r.start, r.time_zone), aware(r.end, r.time_zone)
+	"""A published Buzz Event in the shape the pages use."""
+	zone = r.time_zone or "Africa/Nairobi"
+	start = moment(r.start_date, r.start_time, zone)
+	end = moment(r.end_date or r.start_date, r.end_time or r.start_time, zone)
+	if end <= start:
+		end = start + timedelta(hours=1)
+	venue = frappe.db.get_value("Event Venue", r.venue, ["name", "address", "latitude", "longitude"], as_dict=True) if r.venue else None
+	online = r.medium == "Online"
+	map_link = None
+	if venue and not online and (venue.latitude or venue.longitude):
+		map_link = f"https://www.google.com/maps/search/?api=1&query={venue.latitude},{venue.longitude}"
+	register = (r.registration_url or "").strip() if r.external_registration_page else f"/b/register/{r.route}"
+	summary = (r.short_description or "").strip() or frappe.utils.strip_html(r.about or "").strip()[:220]
 	return frappe._dict(
-		name=r.name,
-		title=r.event_title,
-		kind=r.event_type,
-		route=r.route,
-		href=f"/{r.route}",
-		summary=r.summary or "",
-		banner=r.banner_image or None,
-		banner_alt=r.banner_image_alt or r.event_title,
+		name=str(r.name),
+		title=r.title.strip(),
+		kind=r.category or ("Webinar" if online else "Event"),
+		route=f"{EVENT_HUB}/{r.route}",
+		buzz_route=r.route,
+		href=f"/{EVENT_HUB}/{r.route}",
+		summary=summary,
+		banner=r.card_image or r.banner_image or None,
+		banner_alt=r.title.strip(),
 		start=start,
 		end=end,
-		zone=r.time_zone,
+		zone=zone,
 		date=date_label(start, end),
-		time=f"{clock(start)} – {clock(end)} ({zone_label(r.time_zone, start)})",
-		online=bool(r.is_online),
-		venue=r.venue,
-		address=r.address or "",
-		map_link=(r.map_link or "").strip() or None,
-		featured=bool(r.featured),
+		time=f"{clock(start)} – {clock(end)} ({zone_label(zone, start)})",
+		online=online,
+		venue=(venue.name if venue else None) or ("Online" if online else ""),
+		address=(venue.address or "").strip() if venue else "",
+		map_link=map_link,
+		featured=bool(r.get("fk_featured")),
 		host=r.host or None,
 		upcoming=end > now(),
 		links=frappe._dict(
-			register=(r.register_link or "").strip() or None,
-			register_label=(r.register_label or "").strip() or None,
-			talk=(r.propose_talk_link or "").strip() or None,
-			sponsor=(r.sponsor_link or "").strip() or None,
-			feedback=(r.feedback_link or "").strip() or None,
-			recording=(r.recording_link or "").strip() or None,
-			slides=(r.slides_link or "").strip() or None,
+			register=register or None,
+			register_label=None,
+			talk=None,
+			sponsor=None,
+			feedback=(r.get("fk_feedback_link") or "").strip() or None,
+			recording=(r.get("fk_recording_link") or "").strip() or None,
+			slides=(r.get("fk_slides_link") or "").strip() or None,
 		),
 	)
 
 
+def event_fields():
+	"""EVENT_FIELDS that exist: the fk_ fields are custom fields this app adds to Buzz Event."""
+	meta = frappe.get_meta("Buzz Event")
+	return [f for f in EVENT_FIELDS if f == "name" or meta.has_field(f)]
+
+
 def events():
-	"""Every event shown on the website, newest first."""
-	rows = frappe.get_all("Community Event", filters={"show_on_website": 1}, fields=EVENT_FIELDS, order_by="start desc")
+	"""Every published Buzz Event with an address, newest first."""
+	rows = frappe.get_all("Buzz Event", filters={"is_published": 1, "route": ["is", "set"]}, fields=event_fields(), order_by="start_date desc, start_time desc")
 	return [event_card(r) for r in rows]
 
 
@@ -478,22 +560,23 @@ def spotlight():
 
 
 def event_speakers(name):
-	rows = frappe.get_all("Event Speaker", filters={"parent": name, "parenttype": "Community Event"}, fields=["speaker", "talk_title"], order_by="idx asc")
-	people = []
-	for row in rows:
-		if person := speaker(row.speaker):
-			person.talk = row.talk_title or ""
-			people.append(person)
-	return people
+	"""The event's featured speakers, then the speakers of its talks, each once with their talk."""
+	people = {}
+	for row in frappe.get_all("Event Featured Speaker", filters={"parent": name, "parenttype": "Buzz Event"}, fields=["speaker"], order_by="idx asc"):
+		if (person := speaker(row.speaker)) and person.name not in people:
+			people[person.name] = person
+	for talk in frappe.get_all("Event Talk", filters={"event": name}, fields=["name", "title"], order_by="creation asc"):
+		for row in frappe.get_all("Talk Speaker", filters={"parent": talk.name, "parenttype": "Event Talk"}, fields=["speaker"], order_by="idx asc"):
+			person = people.get(row.speaker) or speaker(row.speaker)
+			if person:
+				person.talk = person.talk or talk.title or ""
+				people[person.name] = person
+	return list(people.values())
 
 
 def stats():
-	"""Numbers for the home page's highlights: events held, speakers and partners."""
-	return frappe._dict(
-		events=len(past_events()),
-		speakers=frappe.db.count("Community Speaker", {"show_on_website": 1}),
-		partners=frappe.db.count("Community Partner", {"show_on_website": 1}),
-	)
+	"""Numbers for the home page's highlights: events held, speakers, and hosts and sponsors."""
+	return frappe._dict(events=len(past_events()), speakers=len(speakers()), partners=len(partners()))
 
 
 def google_calendar_link(e):
@@ -511,49 +594,67 @@ def google_calendar_link(e):
 	return "https://calendar.google.com/calendar/render?" + urlencode(query)
 
 
+def agenda(doc):
+	"""The event's Buzz schedule as agenda rows: time, title, speaker and description."""
+	rows = []
+	for item in doc.get("schedule") or []:
+		talk = frappe.db.get_value("Event Talk", item.talk, ["title", "description"], as_dict=True) if item.talk else None
+		person = None
+		if item.talk:
+			first = frappe.get_all("Talk Speaker", filters={"parent": item.talk, "parenttype": "Event Talk"}, pluck="speaker", order_by="idx asc", limit=1)
+			person = speaker(first[0]) if first else None
+		times = " – ".join(clock(datetime.strptime(str(t), "%H:%M:%S")) for t in (item.start_time, item.end_time) if t)
+		title = (talk.title if talk else "") or item.description or (item.type or "")
+		rows.append(frappe._dict(time=times, title=title, speaker=person, description=item.description if talk else ""))
+	return rows
+
+
 def event_pages():
-	"""{route: page} for each event shown on the website, in the shape build.event_sections uses."""
+	"""{route: page} for each published Buzz Event, in the shape build.event_sections uses."""
 	info = details()
 	pages = {}
 	every = events()
 	for e in every:
-		doc = frappe.get_doc("Community Event", e.name)
-		host = partner(doc.host) if doc.host else None
-		sponsors = []
-		for row in doc.sponsors:
-			if org := partner(row.partner):
-				org.tier = row.tier or ""
-				sponsors.append(org)
-		agenda = []
-		for row in doc.agenda:
-			person = speaker(row.speaker) if row.speaker else None
-			agenda.append(frappe._dict(time=row.start_time or "", title=row.item_title, speaker=person, description=row.description or ""))
+		doc = frappe.get_doc("Buzz Event", e.name)
 		others = [x for x in every if x.name != e.name]
 		more = sorted([x for x in others if x.upcoming], key=lambda x: x.start) + [x for x in others if not x.upcoming]
+		photos = [(r.image, r.alt or e.title, r.caption or "") for r in doc.get("fk_photos") or [] if r.image]
 		pages[e.route] = dict(
 			event=e,
-			title=doc.page_title or f"{e.title} | {info.short_name}",
-			description=doc.meta_description or e.summary,
+			title=f"{e.title} | {info.short_name}",
+			description=e.summary,
 			h1=e.title,
 			eyebrow=e.kind,
 			about=doc.about or "",
-			host=host,
+			host=host(doc.host),
 			speakers=event_speakers(e.name),
-			sponsors=sponsors,
-			agenda=agenda,
-			photos=[(r.image, r.alt, r.caption or "") for r in doc.photos],
+			sponsors=event_sponsors(e.name),
+			agenda=agenda(doc),
+			photos=photos,
 			video=video_embed(e.links.recording),
 			calendar=google_calendar_link(e),
 			more=more[:3],
-			share_image=e.banner,
+			share_image=doc.meta_image or e.banner,
 			modified=doc.modified,
 		)
 	return pages
 
 
 def hidden_routes():
-	"""{route: fallback} for events unticked from the website: visitors go to the events page."""
-	return {route: f"/{EVENT_HUB}" for route in frappe.get_all("Community Event", filters={"show_on_website": 0}, pluck="route") if route}
+	"""{route: fallback} for Buzz Events that are not published: visitors go to the events page."""
+	rows = frappe.get_all("Buzz Event", filters={"is_published": 0, "route": ["is", "set"]}, pluck="route")
+	return {f"{EVENT_HUB}/{route}": f"/{EVENT_HUB}" for route in rows}
+
+
+def on_buzz_change(doc, method=None, *args):
+	"""doc_events hook: a Buzz record the website shows was saved, deleted or renamed."""
+	if doc.doctype == "Buzz Event" and method == "on_update":
+		before = doc.get_doc_before_save()
+		if before and before.route and before.route != doc.route and doc.route:
+			add_redirect(f"{EVENT_HUB}/{before.route}", f"/{EVENT_HUB}/{doc.route}")
+	if doc.doctype == "Buzz Event" and method == "on_trash" and doc.route:
+		add_redirect(f"{EVENT_HUB}/{doc.route}", f"/{EVENT_HUB}")
+	queue_rebuild()
 
 
 # ---------------------------------------------------------------- fixed pages

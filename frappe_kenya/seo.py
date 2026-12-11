@@ -2,7 +2,7 @@
 
 Builder pages are not a web-view doctype, so Frappe's own /sitemap.xml never lists them. These
 renderers serve a sitemap and an llms.txt built from published, indexable Builder pages, and a
-calendar file for each event at /events/<slug>.ics.
+calendar file for each event at /calendar/<slug>.ics.
 """
 
 from xml.sax.saxutils import escape
@@ -80,20 +80,25 @@ def ics_fold(line):
 	return "\r\n".join(out)
 
 
+CALENDAR = "calendar"
+
+
 class EventCalendarPage(BaseRenderer):
-	"""/events/<slug>.ics: the event as a calendar file, for Outlook, Apple Calendar and others."""
+	"""/calendar/<slug>.ics: the event as a calendar file, for Outlook, Apple Calendar and others.
+	Not under /events/, where Buzz's own event page (events/:route) would take the address first."""
 
 	def can_render(self):
 		from frappe_kenya.website import data
 
-		if not (self.path.startswith(data.EVENT_HUB + "/") and self.path.endswith(".ics")):
+		if not (self.path.startswith(CALENDAR + "/") and self.path.endswith(".ics")):
 			return False
-		return bool(frappe.db.exists("Community Event", {"route": self.path.removesuffix(".ics"), "show_on_website": 1}))
+		slug = self.path.removesuffix(".ics").removeprefix(CALENDAR + "/")
+		return bool(frappe.db.exists("Buzz Event", {"route": slug, "is_published": 1}))
 
 	def render(self):
 		from frappe_kenya.website import data
 
-		route = self.path.removesuffix(".ics")
+		route = data.EVENT_HUB + "/" + self.path.removesuffix(".ics").removeprefix(CALENDAR + "/")
 		event = next(e for e in data.events() if e.route == route)
 		utc = ZoneInfo("UTC")
 		stamp = "%Y%m%dT%H%M%SZ"

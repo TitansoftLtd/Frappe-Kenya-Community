@@ -54,8 +54,11 @@ $navlink {{font-size:15px;font-weight:600;color:{INK};text-decoration:none;white
 
 
 def q(value):
-	"""A quoted markup value: an attribute, or text that is already HTML."""
-	return '"' + str(value).replace("\\", "\\\\").replace('"', '\\"') + '"'
+	"""A quoted markup value: an attribute, or text that is already HTML. The markup is one element
+	a line, so line breaks (in HTML from a Text Editor field, say) become spaces, as a browser
+	shows them anyway."""
+	value = re.sub(r"\s*[\r\n]+\s*", " ", str(value))
+	return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
 def t(value):
@@ -121,6 +124,11 @@ def brand(size=40, footer=False):
 	if info.show_name or not logo:
 		rows.append(f"  span {t(info.name)} {{font-family:Poppins;font-size:{17 if not footer else 18}px;font-weight:700;line-height:1.2;color:{colour};max-width:200px}} m{{font-size:15px;max-width:150px}}")
 	return rows
+
+
+def calendar_file(e):
+	"""The address of an event's calendar file (seo.EventCalendarPage)."""
+	return f"/calendar/{e.buzz_route}.ics"
 
 
 def dropdown(link, children):
@@ -535,7 +543,8 @@ def speakers_section(p, tint):
 	return plain_section([*section_head(PS(p, "speakers_eyebrow"), PS(p, "speakers_title"), PS(p, "speakers_lead"), link=link), *body, *tail], tint=tint, label="Speakers")
 
 
-PARTNER_GROUPS = (("Sponsor", "partners_sponsors"), ("Partner", "partners_partners"), ("Member company", "partners_members"))
+# The Partners page: the hosts of the published Buzz events, then their sponsors.
+PARTNER_GROUPS = (("Host", "partners_hosts"), ("Sponsor", "partners_sponsors"))
 
 
 def partners_section(p, tint):
@@ -844,7 +853,7 @@ def event_details_card(p):
 			f"    p {t(S('add_to_calendar'))} {{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:{SKY}}}",
 			"    div {display:flex;flex-wrap:wrap;gap:10px}",
 			f"      a.fk-cal [href={q(p['calendar'])} target=_blank rel=noopener] {t(S('google_calendar'))}",
-			f"      a.fk-cal [href={q('/' + e.route + '.ics')} download] {t(S('ics_calendar'))}",
+			f"      a.fk-cal [href={q(calendar_file(e))} download] {t(S('ics_calendar'))}",
 		]
 		if e.links.register:
 			rows.append(f"  {button(e.links.register_label or S('register'), e.links.register, icon='ticket', extra=' {width:100%;box-sizing:border-box}')}")
@@ -1240,7 +1249,7 @@ def site_text_script():
 def head_html(route, page):
 	parts = [social_meta(route), *(json_ld(s) for s in page_schema(route, page)), site_text_script(), asset_tags(), theme_style()]
 	if page.get("event"):
-		parts.append(f'<link rel="alternate" type="text/calendar" title="{escape_html(page["h1"])}" href="/{route}.ics">')
+		parts.append(f'<link rel="alternate" type="text/calendar" title="{escape_html(page["h1"])}" href="{calendar_file(page["event"])}">')
 	return "\n".join(parts)
 
 
@@ -1275,7 +1284,7 @@ def upsert_page(route, page):
 	pins = {}
 	walk_blocks(blocks, lambda block: pin_block(block, set(), pins))
 	blocks = json.dumps(blocks)
-	name = frappe.db.get_value("Builder Page", {"route": route})
+	name = our_page(route)
 	if name:
 		frappe.clear_document_cache("Builder Page", name)
 	doc = frappe.get_doc("Builder Page", name) if name else frappe.new_doc("Builder Page")
@@ -1284,6 +1293,7 @@ def upsert_page(route, page):
 		{
 			"page_title": page["title"],
 			"route": route,
+			"project_folder": FOLDER,
 			"blocks": blocks,
 			"draft_blocks": None,
 			"published": 1,
@@ -1316,19 +1326,39 @@ def site_settings(pages):
 	website.save(ignore_permissions=True)
 
 
+# Pages this app builds live in this Builder project folder. Only they are ever changed or deleted
+# here: pages from Buzz (its events list and event page) and pages made by hand are left alone.
+FOLDER = "frappe_kenya"
+
+
+def our_page(route):
+	"""The name of this app's Builder Page at `route`, or None. A page at the route outside every
+	project folder (built before folders were used) is adopted."""
+	name = frappe.db.get_value("Builder Page", {"route": route, "project_folder": FOLDER})
+	if not name:
+		name = frappe.db.get_value("Builder Page", {"route": route, "project_folder": ["is", "not set"]})
+	return name
+
+
+def ensure_folder():
+	if not frappe.db.exists("Builder Project Folder", FOLDER):
+		frappe.get_doc({"doctype": "Builder Project Folder", "folder_name": FOLDER}).insert(ignore_permissions=True, ignore_if_duplicate=True)
+
+
 def retire_pages(pages):
-	"""Delete event pages whose event was deleted, unticked or moved, and fixed pages whose Community
-	Page record was deleted. Everything under /events/ belongs to Community Event records."""
-	retired = frappe.get_all("Builder Page", filters={"route": ["like", f"{d.EVENT_HUB}/%"]}, fields=["name", "route"])
-	built = json.loads(frappe.db.get_default(BUILT_KEY) or "[]")
-	if built:
-		retired += frappe.get_all("Builder Page", filters={"route": ["in", built]}, fields=["name", "route"])
-	for page in retired:
+	"""Delete this app's pages that are no longer built: an event unpublished, deleted or moved in
+	Buzz, or a Community Page deleted."""
+	for page in frappe.get_all("Builder Page", filters={"project_folder": FOLDER}, fields=["name", "route"]):
 		if page.route not in pages:
 			frappe.delete_doc("Builder Page", page.name, ignore_permissions=True, force=True)
 
 
-BUILT_KEY = "frappe_kenya_built_routes"
+def step_aside_buzz_pages(pages):
+	"""Unpublish Buzz's own pages at addresses this app builds (its events list at /events), so ours
+	is the one shown. Buzz's dynamic event page stays as the fallback for a just-published event."""
+	for page in frappe.get_all("Builder Page", filters={"route": ["in", list(pages)], "project_folder": ["!=", FOLDER], "published": 1}, fields=["name", "project_folder"]):
+		if page.project_folder:
+			frappe.db.set_value("Builder Page", page.name, "published", 0)
 
 
 def run():
@@ -1343,12 +1373,13 @@ def _run():
 	pages = {**d.site_pages(), **d.event_pages()}
 	write_site_assets()
 	ensure_fonts()
+	ensure_folder()
 	retire_pages(pages)
+	step_aside_buzz_pages(pages)
 	upsert_component("fk-header", "Site Header", header_markup())
 	upsert_component("fk-footer", "Site Footer", footer_markup())
 	names = [upsert_page(route, page) for route, page in pages.items()]
 	site_settings(pages)
-	frappe.db.set_default(BUILT_KEY, json.dumps(sorted(pages)))
 	d.remember_upcoming()
 	frappe.db.commit()
 	clear_caches()

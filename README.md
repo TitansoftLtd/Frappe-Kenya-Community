@@ -18,7 +18,7 @@ desk and published as [Frappe Builder](https://github.com/frappe/builder) pages.
 - **Community Details**: the community's name, logo, links, menus, colours, fonts, announcement bar
   and every piece of wording the layout uses (Shared Text).
 - **Search engines**: schema.org Event data on every event page, `/sitemap.xml`, `/llms.txt`, and a
-  calendar file at `/events/<slug>.ics` plus a Google Calendar link for upcoming events.
+  calendar file at `/calendar/<slug>.ics` plus a Google Calendar link for upcoming events.
 
 Saving any of these records rebuilds the pages within a minute. Nothing on the website is
 hard-coded: change it in the desk.
