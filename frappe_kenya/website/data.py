@@ -265,6 +265,42 @@ def image_height(src, width=1600, default=600):
 	return round(size[1] * width / size[0])
 
 
+WEB_DIR = "web"
+
+
+def web_image(src, width=1600):
+	"""A WebP copy of an uploaded photo, at most `width` pixels wide, for showing on the site.
+	Banners are often uploaded as PNGs of up to a megabyte; the copy is a small part of that.
+	Made once per version of the file; anything that is not a PNG or JPG is shown as uploaded."""
+	path = local_path(src)
+	if not path or not src.lower().endswith((".png", ".jpg", ".jpeg")):
+		return src
+	stem = re.sub(r"[^\w-]+", "-", os.path.splitext(os.path.basename(path))[0]).strip("-").lower() or "image"
+	size = image_size(src)
+	if size:
+		width = min(width, round(size[0]))  # never enlarged, so a narrow upload has one copy, not one per size asked
+	version = hashlib.md5(f"{src}:{os.path.getmtime(path)}:{width}".encode()).hexdigest()[:8]
+	name = f"{stem}-{version}.webp"
+	folder = frappe.get_site_path("public", "files", WEB_DIR)
+	target = os.path.join(folder, name)
+	if not os.path.exists(target):
+		try:
+			from PIL import Image
+
+			os.makedirs(folder, exist_ok=True)
+			with Image.open(path) as image:
+				image = image.convert("RGBA" if image.mode in ("RGBA", "LA", "P") else "RGB")
+				image.thumbnail((width, width * 4))
+				image.save(target, "WEBP", quality=82, method=6)
+		except Exception:
+			frappe.log_error(title=f"Web image for {src}")
+			return src
+		if os.path.getsize(target) >= os.path.getsize(path):
+			os.remove(target)
+			return src
+	return f"/files/{WEB_DIR}/{name}"
+
+
 SHARE_DIR = "share"
 
 

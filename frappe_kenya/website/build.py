@@ -338,7 +338,9 @@ def banner(e, cls="fk-banner", eager=False):
 	"""An event's banner, or a branded panel with its type when it has none."""
 	loading = "eager fetchpriority=high" if eager else "lazy"
 	if e.banner:
-		return [f"img.{cls} [src={q(e.banner)} alt={q(e.banner_alt)} {dimensions(e.banner)}loading={loading}]"]
+		# The cover spans the page; cards are at most about 600px wide, so twice that covers sharp screens.
+		src = d.web_image(e.banner, 1600 if eager else 1200)
+		return [f"img.{cls} [src={q(src)} alt={q(e.banner_alt)} {dimensions(e.banner)}loading={loading}]"]
 	return [f"div.{cls}.fk-banner-blank", f"  span {t(e.kind)}"]
 
 
