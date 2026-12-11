@@ -145,6 +145,23 @@ a.fk-card:hover,.fk-speaker:hover{transform:translateY(-4px);border-color:rgba(2
 .fk-float-title{font-family:Poppins;font-size:15.5px;font-weight:600;line-height:1.3;color:#111827}
 .fk-float-date{font-size:13px;font-weight:600;color:#4B5563}
 .fk-hero-stats .fk-stat{line-height:1}
+.fk-rot{display:flex!important;flex-direction:column;gap:14px;padding:10px 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent)}
+.fk-rot-row{overflow:hidden;padding:6px 0}
+.fk-rot-track{display:flex!important;gap:14px;width:max-content;animation:fk-rot 55s linear infinite}
+.fk-rot-row:nth-child(2) .fk-rot-track{animation-duration:65s}
+.fk-rot-row:nth-child(3) .fk-rot-track{animation-duration:50s}
+.fk-rot-row:nth-child(4) .fk-rot-track{animation-duration:70s}
+.fk-rot-rev .fk-rot-track{animation-direction:reverse}
+.fk-rot:hover .fk-rot-track{animation-play-state:paused}
+@keyframes fk-rot{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+.fk-rot-tile{display:flex!important;align-items:center;gap:12px;flex:none;padding:12px 20px 12px 12px;border-radius:16px;background:#ffffff;border:1px solid #E3E8EF;box-shadow:0 12px 26px -20px rgba(17,24,39,.4);text-decoration:none;white-space:nowrap;font-family:Poppins;font-size:15px;font-weight:600;color:#111827;transition:border-color .2s ease,transform .2s ease}
+.fk-rot-tile:hover{border-color:#0270C9;transform:translateY(-2px)}
+.fk-rot-tile img{border-radius:10px}
+.fk-rot-tile .fk-app-ico{width:44px;height:44px;border-radius:11px}
+.fk-rot-wrap .fk-float{position:relative;left:auto;bottom:auto;align-self:center;max-width:340px}
+.fk-rot-wrap{animation:fk-up 1s cubic-bezier(.2,.7,.2,1) .25s both}
+@media (max-width:1023px){.fk-rot-wrap{order:2}}
+@media (prefers-reduced-motion: reduce){.fk-rot-track{animation:none}.fk-rot-row{overflow-x:auto}}
 .fk-empty-row .fk-icon{margin:0}
 .fk-dark{position:relative;overflow:hidden;background:radial-gradient(640px 360px at 100% 0%,rgba(2,137,247,.35),transparent 60%),radial-gradient(520px 320px at 0% 100%,rgba(2,137,247,.18),transparent 60%),#111827!important}
 .fk-dark h2.__text_block__,.fk-dark .fk-app h3.__text_block__{color:#ffffff!important}
@@ -281,7 +298,18 @@ a.fk-app:hover .fk-app-more{text-decoration:underline}
 /* Footer. */
 .fk-foot{position:relative;overflow:hidden}
 .fk-foot::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#0270C9,#0289F7,#0270C9)}
-.fk-reach{display:flex!important;align-items:center;gap:10px;word-break:break-word}
+.fk-reach{display:flex!important;align-items:center;gap:10px;overflow-wrap:normal;word-break:normal}
+.fk-foot{background:radial-gradient(700px 320px at 100% 0%,rgba(2,137,247,.22),transparent 65%),radial-gradient(500px 260px at 0% 100%,rgba(2,137,247,.1),transparent 60%),#111827!important}
+.fk-foot-follow{background:linear-gradient(120deg,rgba(2,137,247,.22),rgba(2,137,247,.06))!important;border:1px solid rgba(2,137,247,.35)}
+.fk-soc.fk-soc-pill{width:auto;height:auto;gap:9px;padding:10px 18px 10px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#ffffff;font-size:14.5px;font-weight:600;text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.fk-soc.fk-soc-pill:hover{background:#0289F7;border-color:#0289F7;filter:none}
+.fk-soc.fk-soc-pill::before{width:17px;height:17px}
+.fk-flink{transition:color .2s ease,transform .2s ease;display:inline-block;align-self:flex-start}
+.fk-flink:hover{transform:translateX(3px)}
+.fk-foot-btn{display:inline-flex!important;align-self:flex-start;align-items:center;margin-top:6px;padding:10px 18px;border-radius:999px;background:#0289F7;color:#ffffff!important;font-size:14.5px;font-weight:700;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.fk-foot-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(2,137,247,.8)}
+.fk-top{font-size:14px;font-weight:600;color:rgba(255,255,255,.75)!important;text-decoration:none}
+.fk-top:hover{color:#ffffff!important}
 .fk-reach::before{content:"";flex:none;width:16px;height:16px;background:#0289F7;"""
 	+ MASK
 	+ """}

@@ -43,6 +43,10 @@
    {
     "label": "About",
     "link": "/about"
+   },
+   {
+    "label": "FAQ",
+    "link": "/faq"
    }
   ],
   "footer_links": [
@@ -65,6 +69,10 @@
    {
     "label": "About",
     "link": "/about"
+   },
+   {
+    "label": "FAQ",
+    "link": "/faq"
    }
   ],
   "social_links": [
@@ -111,14 +119,24 @@
     "text": "Explore"
    },
    {
-    "text_key": "footer_involved",
-    "description": "Footer: get involved column heading",
-    "text": "Get involved"
-   },
-   {
     "text_key": "footer_contact",
     "description": "Footer: contact column heading",
     "text": "Contact"
+   },
+   {
+    "text_key": "footer_follow_title",
+    "description": "Footer: heading beside the social links",
+    "text": "Stay connected"
+   },
+   {
+    "text_key": "footer_follow_text",
+    "description": "Footer: text beside the social links",
+    "text": "Follow the {community} for event news, recordings, photos and what members are building."
+   },
+   {
+    "text_key": "back_to_top",
+    "description": "Footer: link back to the top of the page",
+    "text": "Back to top ↑"
    },
    {
     "text_key": "footer_join",
@@ -646,7 +664,8 @@
     "text": "Explore Ecosystem Apps →"
    }
   ],
-  "logo_on_dark": "/assets/frappe_kenya/images/brand/fkc-logo-blue-tile-for-dark-backgrounds.svg"
+  "logo_on_dark": "/assets/frappe_kenya/images/brand/fkc-logo-blue-tile-for-dark-backgrounds.svg",
+  "email": "frappekenyaconnect@gmail.com"
  },
  "pages": [
   {
@@ -951,6 +970,87 @@
      "icon": "users"
     }
    ]
+  },
+  {
+   "route": "faq",
+   "page_title": "Frequently asked questions | {community}",
+   "meta_description": "Answers about the {community}, its events, and Frappe, ERPNext and the other open-source Frappe apps.",
+   "eyebrow": "FAQ",
+   "heading": "Frequently asked questions",
+   "lead": "Everything people ask us about the community, our events, and Frappe and ERPNext. Can't find your answer? Propose an event or reach us on our social channels.",
+   "faqs": [
+    {
+     "question": "What is the Frappe Kenya Community?",
+     "answer": "An open, volunteer-run community for people who build, implement and use Frappe and ERPNext in Kenya and across Africa. Members run meetups, conferences and webinars and share what they learn.",
+     "doctype": "Community FAQ"
+    },
+    {
+     "question": "How do I join?",
+     "answer": "Come to an event. There is no sign-up form: everyone who takes part is a member. Follow our social channels to hear about the next one.",
+     "doctype": "Community FAQ"
+    },
+    {
+     "question": "I'm outside Kenya. Can I take part?",
+     "answer": "Yes. Our webinars are online and open to anyone, and members from across Africa are welcome at every event.",
+     "doctype": "Community FAQ"
+    },
+    {
+     "question": "Who are the events for?",
+     "answer": "Anyone who builds, implements or uses Frappe and ERPNext: developers, ERP consultants, finance and operations teams, business owners and students who are curious about open-source ERP.",
+     "doctype": "Community FAQ"
+    },
+    {
+     "question": "How do I register for an event?",
+     "answer": "Open the event and press Register. Each event shows its date, time and venue, or the link to join if it is online.",
+     "doctype": "Community FAQ"
+    },
+    {
+     "question": "Can I speak at an event?",
+     "answer": "Yes. Upcoming events that take talks have a Propose a talk button. You can also propose a whole event of your own with Propose an event.",
+     "doctype": "Community FAQ"
+    },
+    {
+     "question": "Can my company sponsor or host an event?",
+     "answer": "Yes. Propose an event to sponsor a meetup, or to host one at your offices. Tell us what you would like to support and the organisers will be in touch.",
+     "doctype": "Community FAQ"
+    },
+    {
+     "question": "What is Frappe?",
+     "answer": "Frappe is the company and the open-source Frappe Framework behind ERPNext, Frappe HR, CRM, Helpdesk and many more apps. The framework is written in Python and JavaScript, and businesses and developers use it to build their own apps too.",
+     "doctype": "Community FAQ"
+    },
+    {
+     "question": "Are ERPNext and the Frappe apps free?",
+     "answer": "Yes. They are open source, so anyone can download, use and change them without licence fees. You only pay for the hosting, implementation or support you choose, from Frappe Cloud, a partner or your own team.",
+     "doctype": "Community FAQ"
+    },
+    {
+     "question": "Where can I run ERPNext and the Frappe apps?",
+     "answer": "On your own server, installed with Bench, the command-line tool for Frappe sites; on Frappe Cloud, the managed hosting from the team behind Frappe; or with an implementation partner who hosts it for you.",
+     "doctype": "Community FAQ"
+    },
+    {
+     "question": "Does ERPNext work for businesses in Kenya?",
+     "answer": "Yes. ERPNext handles multi-currency accounting, taxes and payroll that you set up for your country, and Kenyan partners build and maintain apps for KRA eTIMS, M-Pesa payments and statutory payroll.",
+     "doctype": "Community FAQ"
+    },
+    {
+     "question": "How do I start learning Frappe?",
+     "answer": "Try the free courses on Frappe School and the documentation at docs.frappe.io, ask questions on the Frappe Forum, and come to one of our meetups or webinars to learn from people who use it every day.",
+     "doctype": "Community FAQ"
+    }
+   ],
+   "sections": [
+    {
+     "section": "FAQ",
+     "doctype": "Community Page Section"
+    },
+    {
+     "section": "Call to action",
+     "doctype": "Community Page Section"
+    }
+   ],
+   "texts": []
   }
  ],
  "app_categories": [

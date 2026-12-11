@@ -207,43 +207,54 @@ def header_markup():
 
 
 def footer_markup():
+	"""The footer: a strip to follow the community, then the brand, the site's links and how to
+	reach the organisers, then the copyright line."""
 	info = d.details()
-	involve = [
-		(S("footer_join"), info.join_link),
-		(S("footer_propose"), info.propose_event_link),
-		(S("footer_speak"), info.speak_link),
-	]
+	involve = [(S("footer_join"), info.join_link), (S("footer_speak"), info.speak_link)]
 	involve = [(label, href) for label, href in involve if href]
 	head = "{font-family:Poppins;font-size:15px;font-weight:700;letter-spacing:.04em;color:#ffffff}"
-	link = "{font-size:15px;color:rgba(255,255,255,.75);text-decoration:none;line-height:1.5} :hover{color:#ffffff}"
+	link = "{font-size:15px;color:rgba(255,255,255,.72);text-decoration:none;line-height:1.5} :hover{color:#ffffff}"
+	rows = [
+		SETS,
+		f"footer.fk-foot {{display:flex;justify-content:center;width:100%;padding:56px 0 28px;background:{INK}}} m{{padding:40px 0 24px}} // Footer",
+		"  div $wrap $stack {gap:44px;position:relative;z-index:1} m{gap:36px}",
+	]
+	if info.socials:
+		rows += [
+			"    div.fk-foot-follow {display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding:26px 30px;border-radius:20px} m{padding:22px}",
+			"      div $stack {gap:6px;max-width:520px}",
+			f"        p {t(S('footer_follow_title'))} {{font-family:Poppins;font-size:21px;font-weight:700;color:#ffffff}}",
+			f"        p {t(S('footer_follow_text'))} {{font-size:15px;line-height:1.6;color:rgba(255,255,255,.7)}}",
+			"      div.fk-socs {display:flex;gap:10px;flex-wrap:wrap}",
+			*[f"        a.fk-soc.fk-soc-pill.fk-soc-{icon} [href={q(url)} target=_blank rel=noopener title={q(label)}] {t(label)}" for label, url, icon in info.socials],
+		]
 	columns = [
 		"div $stack {gap:18px}",
 		*indent(brand(50, footer=True), 1),
-		f"  p {t(info.footer_blurb)} {{font-size:15px;line-height:1.75;color:rgba(255,255,255,.7);max-width:380px}}",
-		*(["  div.fk-socs {display:flex;gap:10px;flex-wrap:wrap}"] if info.socials else []),
-		*[f"    a.fk-soc.fk-soc-{icon} [href={q(url)} target=_blank rel=noopener aria-label={q(label)} title={q(label)}]" for label, url, icon in info.socials],
+		f"  p {t(info.footer_blurb)} {{font-size:15px;line-height:1.75;color:rgba(255,255,255,.68);max-width:400px}}",
 	]
 	if info.footer_links:
-		columns += ["div $stack {gap:12px}", f"  p {t(S('footer_explore'))} {head}", *[f"  a [href={q(href)}{new_tab(href)}] {t(label)} {link}" for label, href in info.footer_links]]
-	if involve:
-		columns += ["div $stack {gap:12px}", f"  p {t(S('footer_involved'))} {head}", *[f"  a [href={q(href)}{new_tab(href)}] {t(label)} {link}" for label, href in involve]]
-	reach = [("mail", info.email, f"mailto:{info.email}" if info.email else None), ("phone", info.phone, None), ("pin", ", ".join(filter(None, [info.city, info.country])), None)]
+		columns += ["div $stack {gap:12px}", f"  p {t(S('footer_explore'))} {head}", *[f"  a.fk-flink [href={q(href)}{new_tab(href)}] {t(label)} {link}" for label, href in info.footer_links]]
+	reach = [("mail", info.email, f"mailto:{info.email}" if info.email else None), ("phone", info.phone, f"tel:{info.phone}" if info.phone else None), ("pin", ", ".join(filter(None, [info.city, info.country])), None)]
 	reach = [r for r in reach if r[1]]
-	if reach:
+	if reach or involve or info.propose_event_link:
 		columns += ["div $stack {gap:12px}", f"  p {t(S('footer_contact'))} {head}"]
 		for icon, value, href in reach:
 			tag = f"a [href={q(href)}]" if href else "p"
-			columns += [f"  {tag}.fk-reach.fk-i-{icon} {t(value)} {link}"]
-	return [
-		SETS,
-		f"footer.fk-foot {{display:flex;justify-content:center;width:100%;padding:64px 0 28px;background:{INK}}} m{{padding:44px 0 24px}} // Footer",
-		"  div $wrap $stack {gap:40px;position:relative;z-index:1}",
-		"    div.fk-foot-cols {display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px} t{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px} m{grid-template-columns:minmax(0,1fr);gap:28px}",
+			columns.append(f"  {tag}.fk-reach.fk-i-{icon} {t(value)} {link}")
+		columns += [f"  a.fk-flink [href={q(href)}{new_tab(href)}] {t(label)} {link}" for label, href in involve]
+		if info.propose_event_link:
+			columns.append(f"  a.fk-foot-btn [href={q(info.propose_event_link)}{new_tab(info.propose_event_link)}] {t(S('footer_propose'))}")
+	rows += [
+		"    div.fk-foot-cols {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr);gap:48px} t{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px} m{grid-template-columns:minmax(0,1fr);gap:28px}",
 		*indent(columns, 3),
 		"    div {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}",
 		f"      p {t(S('copyright', year=frappe.utils.nowdate()[:4]))} {{font-size:14px;color:rgba(255,255,255,.55)}}",
-		f"      p {t(S('footer_note'))} {{font-size:14px;color:rgba(255,255,255,.55)}}",
+		"      div {display:flex;align-items:center;gap:22px;flex-wrap:wrap}",
+		f"        p {t(S('footer_note'))} {{font-size:14px;color:rgba(255,255,255,.55)}}",
+		f"        a.fk-top [href={q('#')}] {t(S('back_to_top'))}",
 	]
+	return rows
 
 
 def announcement_bar():
@@ -518,7 +529,7 @@ def past_section(p, tint):
 def why_join_section(p, tint):
 	if not p.get("cards"):
 		return []
-	return plain_section([*section_head(PS(p, "why_eyebrow"), PS(p, "why_title"), PS(p, "why_lead")), *icon_cards(p["cards"])], tint=tint, label="Why join")
+	return plain_section([*section_head(PS(p, "why_eyebrow"), PS(p, "why_title"), PS(p, "why_lead"), center=True), *icon_cards(p["cards"], center=True)], tint=tint, label="Why join")
 
 
 def about_section(p, tint):
@@ -588,11 +599,11 @@ def app_grid(items, level=2):
 def discover_section(p, tint):
 	"""What Frappe is, with the apps ticked for the home page and a link to the Products page."""
 	items = d.apps(featured=True)
-	rows = [*section_head(PS(p, "discover_eyebrow"), PS(p, "discover_title"), PS(p, "discover_lead"))]
+	rows = [*section_head(PS(p, "discover_eyebrow"), PS(p, "discover_title"), PS(p, "discover_lead"), center=True)]
 	if items:
 		rows += app_grid(items)
 	if "products" in d.site_pages() and p["route"] != "products":
-		rows.append(f"    {button(S('discover_button'), '/products', extra=' {align-self:flex-start}')}")
+		rows.append(f"    {button(S('discover_button'), '/products', extra=' {align-self:center}')}")
 	section = plain_section(rows, tint=tint, label="Discover Frappe", anchor="frappe")
 	section[0] = section[0].replace("section.fk-reveal", "section.fk-reveal.fk-dark", 1)
 	return section
@@ -736,8 +747,38 @@ def chosen_sections(route, page):
 	return page.get("sections") or DEFAULT_SECTIONS[page_kind(route)]
 
 
+ROTATION_ROWS = 4
+
+
+def app_rotation(apps, event, level=2):
+	"""Rows of app tiles sliding past, each row the other way, and a card for the next (or latest)
+	event below them. Each row holds its apps twice, so the slide loops without a gap; the second
+	copy is hidden from screen readers and the keyboard."""
+	rows = ["div.fk-rot-wrap {display:flex;flex-direction:column;gap:22px;min-width:0}", "  div.fk-rot"]
+	for index in range(ROTATION_ROWS):
+		chunk = apps[index::ROTATION_ROWS]
+		if not chunk:
+			continue
+		rows += [f"    div.fk-rot-row{'.fk-rot-rev' if index % 2 else ''}", "      div.fk-rot-track"]
+		for copy in (False, True):
+			for a in chunk:
+				hidden = " aria-hidden=true tabindex=-1" if copy else ""
+				tag = f"a.fk-rot-tile [href={q(a.link)}{new_tab(a.link)}{hidden}]" if a.link else f"div.fk-rot-tile{' [aria-hidden=true]' if copy else ''}"
+				rows += [f"        {tag}", f"          {app_logo(a, 44)}", f"          span {t(a.app_name)}"]
+	if event:
+		label = S("spotlight_badge") if event.upcoming else S("latest_event_badge")
+		rows += [
+			f"  a.fk-float [href={q(event.href)}]",
+			f"    span.fk-float-label {t(label)}",
+			f"    span.fk-float-title {t(event.title)}",
+			f"    span.fk-float-date {t(event.date)}",
+		]
+	return indent(rows, level)
+
+
 def home_hero(p):
-	"""The home page's top: the community's pitch on the left, the next event (or a photo) on the right."""
+	"""The home page's top: the Frappe apps sliding past on the left, with the next or latest event,
+	and the community's pitch on the right. Without enough apps: the next event, or the page's photo."""
 	info = d.details()
 	e = d.spotlight()
 	# The second button joins the community when there is a link for it, else opens the Products page.
@@ -749,7 +790,7 @@ def home_hero(p):
 	rows = [
 		f"section.fk-hero $section {{background:{TINT};padding:72px 0}} t{{padding:52px 0}} m{{padding:36px 0}} // Hero",
 		"  div $wrap {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;position:relative;z-index:1} t{grid-template-columns:minmax(0,1fr);gap:40px}",
-		"    div $stack {gap:20px}",
+		"    div.fk-hero-text $stack {gap:20px}",
 		*([f"      p.fk-pill {t(p['eyebrow'])} $eyebrow"] if p.get("eyebrow") else []),
 		f"      h1 {t(p['h1'])} {{font-family:Poppins;font-size:56px;letter-spacing:-.02em;font-weight:700;line-height:1.08;color:{INK}}} t{{font-size:44px}} m{{font-size:34px}}",
 		*[f"      p {t(text)} $lead" for text in d.paragraphs(p["lead"])],
@@ -762,7 +803,12 @@ def home_hero(p):
 			f"          p {t(label)} {{font-size:13.5px;font-weight:600;color:{MUTED}}}",
 		)],
 	]
-	if e:
+	apps = [a for a in d.apps() + d.apps(community=True)]
+	if len(apps) >= 8:
+		# The apps go first, so they sit on the left; the text column keeps its place on small screens.
+		rows[1] = rows[1].replace("minmax(0,1.1fr) minmax(0,1fr)", "minmax(0,1fr) minmax(0,1.05fr)")
+		rows[2:2] = app_rotation(apps, e or next(iter(d.past_events()), None))
+	elif e:
 		register = e.links.register
 		rows += [
 			"    a.fk-spot [href=" + q(e.href) + "] {display:flex;flex-direction:column;background:#ffffff;border-radius:24px;overflow:hidden;text-decoration:none}",
