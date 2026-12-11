@@ -67,7 +67,23 @@
     "link": "/about"
    }
   ],
-  "social_links": [],
+  "social_links": [
+   {
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/company/frappe-kenya-community",
+    "icon": "linkedin"
+   },
+   {
+    "label": "Instagram",
+    "url": "https://www.instagram.com/frappekenyaconnect/",
+    "icon": "instagram"
+   },
+   {
+    "label": "X",
+    "url": "https://x.com/frappekenya",
+    "icon": "x"
+   }
+  ],
   "primary_color": "#0289F7",
   "accent_color": "#0289F7",
   "heading_color": "#171717",
