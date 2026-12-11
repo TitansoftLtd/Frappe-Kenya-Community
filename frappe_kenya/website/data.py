@@ -187,12 +187,12 @@ def announcement(doc):
 # The colours and fonts the layout was designed with. build.py writes these into the pages and the
 # stylesheet; Community Details > Design replaces them.
 THEME_DEFAULTS = {
-	"primary_color": "#0270C9",
+	"primary_color": "#0289F7",
 	"accent_color": "#0289F7",
-	"heading_color": "#111827",
-	"text_color": "#4B5563",
-	"border_color": "#E3E8EF",
-	"tint_color": "#F3F8FE",
+	"heading_color": "#171717",
+	"text_color": "#171717",
+	"border_color": "#D9EDFE",
+	"tint_color": "#F2F9FF",
 	"heading_font": "Poppins",
 	"body_font": "Open Sans",
 }

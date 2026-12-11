@@ -173,7 +173,7 @@ def products_menu(link):
 		"    div.fk-mega-inner",
 		"      div.fk-mega-side",
 		"        div.fk-mega-intro",
-		f"          p {t(S('menu_eyebrow'))} {{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7CC4FF}}",
+		f"          p {t(S('menu_eyebrow'))} {{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0289F7}}",
 		f"          p.fk-mega-title {t(S('menu_title'))}",
 		f"          p.fk-mega-text {t(S('menu_text'))}",
 		*indent(tabs, 5),
@@ -216,11 +216,11 @@ def footer_markup():
 	]
 	involve = [(label, href) for label, href in involve if href]
 	head = "{font-family:Poppins;font-size:15px;font-weight:700;letter-spacing:.04em;color:#ffffff}"
-	link = "{font-size:15px;color:#C5CFDD;text-decoration:none;line-height:1.5} :hover{color:#ffffff}"
+	link = "{font-size:15px;color:rgba(255,255,255,.75);text-decoration:none;line-height:1.5} :hover{color:#ffffff}"
 	columns = [
 		"div $stack {gap:18px}",
 		*indent(brand(50, footer=True), 1),
-		f"  p {t(info.footer_blurb)} {{font-size:15px;line-height:1.75;color:#AAB6C8;max-width:380px}}",
+		f"  p {t(info.footer_blurb)} {{font-size:15px;line-height:1.75;color:rgba(255,255,255,.7);max-width:380px}}",
 		*(["  div.fk-socs {display:flex;gap:10px;flex-wrap:wrap}"] if info.socials else []),
 		*[f"    a.fk-soc.fk-soc-{icon} [href={q(url)} target=_blank rel=noopener aria-label={q(label)} title={q(label)}]" for label, url, icon in info.socials],
 	]
@@ -242,8 +242,8 @@ def footer_markup():
 		"    div.fk-foot-cols {display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px} t{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px} m{grid-template-columns:minmax(0,1fr);gap:28px}",
 		*indent(columns, 3),
 		"    div {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}",
-		f"      p {t(S('copyright', year=frappe.utils.nowdate()[:4]))} {{font-size:14px;color:#8B98AC}}",
-		f"      p {t(S('footer_note'))} {{font-size:14px;color:#8B98AC}}",
+		f"      p {t(S('copyright', year=frappe.utils.nowdate()[:4]))} {{font-size:14px;color:rgba(255,255,255,.55)}}",
+		f"      p {t(S('footer_note'))} {{font-size:14px;color:rgba(255,255,255,.55)}}",
 	]
 
 
@@ -460,9 +460,9 @@ def cta(p=None):
 		f"section.fk-cta $section {{background:{INK};padding:80px 0}} m{{padding:52px 0}} // Call to action",
 		"  div $wrap {position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:36px} t{flex-direction:column;align-items:flex-start}",
 		"    div $stack {gap:12px;flex:1;max-width:720px}",
-		f"      p {t(PS(p, 'cta_eyebrow'))} $eyebrow {{color:#7CC8FF}}",
+		f"      p {t(PS(p, 'cta_eyebrow'))} $eyebrow {{color:#0289F7}}",
 		f"      h2 {t(PS(p, 'cta_title'))} $h2 {{color:#ffffff}}",
-		f"      p {t(PS(p, 'cta_text'))} $lead {{color:#C9D6E8}}",
+		f"      p {t(PS(p, 'cta_text'))} $lead {{color:rgba(255,255,255,.8)}}",
 		"    div {display:flex;flex-wrap:wrap;gap:12px;flex:none}",
 		*[
 			f"      {button(label, href, primary=True, extra=' {background:#ffffff;color:' + INK + '}') if index == 0 else button(label, href, primary=False, extra=' {background:transparent;color:#ffffff;border-color:rgba(255,255,255,.35)}')}"
