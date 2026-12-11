@@ -1,0 +1,57 @@
+{
+ "actions": [],
+ "creation": "2026-12-11 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "start_time",
+  "item_title",
+  "speaker",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Data",
+   "label": "Time",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "As visitors read it, e.g. 09:00."
+  },
+  {
+   "fieldname": "item_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "speaker",
+   "fieldtype": "Link",
+   "label": "Speaker",
+   "options": "Community Speaker",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "in_list_view": 1,
+   "columns": 3
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-11 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Kenya Website",
+ "name": "Event Agenda Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

@@ -1,0 +1,394 @@
+{
+ "actions": [],
+ "creation": "2026-12-11 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_community",
+  "community_name",
+  "short_name",
+  "tagline",
+  "footer_blurb",
+  "description",
+  "section_logo_and_icons",
+  "logo",
+  "show_name_in_header",
+  "column_logo",
+  "favicon",
+  "share_image",
+  "tab_contact",
+  "email",
+  "phone",
+  "column_contact",
+  "city",
+  "country",
+  "country_code",
+  "tab_links",
+  "section_buttons",
+  "join_link",
+  "propose_event_link",
+  "column_buttons",
+  "sponsor_link",
+  "speak_link",
+  "section_menus",
+  "menu_items",
+  "footer_links",
+  "social_links",
+  "tab_design",
+  "section_colours",
+  "primary_color",
+  "accent_color",
+  "heading_color",
+  "column_colours",
+  "text_color",
+  "border_color",
+  "tint_color",
+  "section_fonts",
+  "heading_font",
+  "column_fonts",
+  "body_font",
+  "section_announcement_bar",
+  "announcement_text",
+  "announcement_link_label",
+  "announcement_link",
+  "column_announcement",
+  "announcement_from",
+  "announcement_until",
+  "tab_search_and_ai",
+  "llms_summary",
+  "robots_txt",
+  "tab_shared_text",
+  "shared_texts"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_community",
+   "fieldtype": "Tab Break",
+   "label": "Community"
+  },
+  {
+   "fieldname": "community_name",
+   "fieldtype": "Data",
+   "label": "Community Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "short_name",
+   "fieldtype": "Data",
+   "label": "Short Name",
+   "description": "Used where space is tight. Defaults to the community name."
+  },
+  {
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Tagline"
+  },
+  {
+   "fieldname": "footer_blurb",
+   "fieldtype": "Small Text",
+   "label": "Footer Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 1,
+   "description": "One or two sentences for search engines and link previews."
+  },
+  {
+   "fieldname": "section_logo_and_icons",
+   "fieldtype": "Section Break",
+   "label": "Logo and Icons"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo Mark",
+   "description": "A square mark, shown left of the community name in the header and footer. Upload as a public file."
+  },
+  {
+   "fieldname": "show_name_in_header",
+   "fieldtype": "Check",
+   "label": "Show the Name Beside the Logo",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_logo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "favicon",
+   "fieldtype": "Attach Image",
+   "label": "Browser Tab Icon"
+  },
+  {
+   "fieldname": "share_image",
+   "fieldtype": "Attach Image",
+   "label": "Link Preview Image",
+   "description": "Shown when a page without its own picture is shared, 1200 × 630 pixels."
+  },
+  {
+   "fieldname": "tab_contact",
+   "fieldtype": "Tab Break",
+   "label": "Contact"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "column_contact",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "reqd": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Data",
+   "label": "Country",
+   "reqd": 1
+  },
+  {
+   "fieldname": "country_code",
+   "fieldtype": "Data",
+   "label": "Country Code",
+   "reqd": 1,
+   "description": "Two letters, e.g. KE."
+  },
+  {
+   "fieldname": "tab_links",
+   "fieldtype": "Tab Break",
+   "label": "Links"
+  },
+  {
+   "fieldname": "section_buttons",
+   "fieldtype": "Section Break",
+   "label": "Buttons"
+  },
+  {
+   "fieldname": "join_link",
+   "fieldtype": "Data",
+   "label": "Join the Community Link",
+   "description": "The invite to the community group or mailing list. A full address (https://…), an email link (mailto:…) or a page of this site (/events). Leave empty to hide the button."
+  },
+  {
+   "fieldname": "propose_event_link",
+   "fieldtype": "Data",
+   "label": "Propose an Event Link",
+   "description": "A full address (https://…), an email link (mailto:…) or a page of this site (/events). Leave empty to hide the button."
+  },
+  {
+   "fieldname": "column_buttons",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sponsor_link",
+   "fieldtype": "Data",
+   "label": "Become a Sponsor Link",
+   "description": "Used on the Partners page and when an event has no sponsor link of its own. A full address (https://…), an email link (mailto:…) or a page of this site (/events). Leave empty to hide the button."
+  },
+  {
+   "fieldname": "speak_link",
+   "fieldtype": "Data",
+   "label": "Speak at an Event Link",
+   "description": "Used on the Speakers page. A full address (https://…), an email link (mailto:…) or a page of this site (/events). Leave empty to hide the button."
+  },
+  {
+   "fieldname": "section_menus",
+   "fieldtype": "Section Break",
+   "label": "Menus"
+  },
+  {
+   "fieldname": "menu_items",
+   "fieldtype": "Table",
+   "label": "Main Menu",
+   "options": "Community Menu Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "footer_links",
+   "fieldtype": "Table",
+   "label": "Footer Links",
+   "options": "Community Menu Item"
+  },
+  {
+   "fieldname": "social_links",
+   "fieldtype": "Table",
+   "label": "Social Links",
+   "options": "Community Social Link"
+  },
+  {
+   "fieldname": "tab_design",
+   "fieldtype": "Tab Break",
+   "label": "Design"
+  },
+  {
+   "fieldname": "section_colours",
+   "fieldtype": "Section Break",
+   "label": "Colours"
+  },
+  {
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary"
+  },
+  {
+   "fieldname": "accent_color",
+   "fieldtype": "Color",
+   "label": "Accent"
+  },
+  {
+   "fieldname": "heading_color",
+   "fieldtype": "Color",
+   "label": "Headings"
+  },
+  {
+   "fieldname": "column_colours",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "text_color",
+   "fieldtype": "Color",
+   "label": "Body Text"
+  },
+  {
+   "fieldname": "border_color",
+   "fieldtype": "Color",
+   "label": "Borders"
+  },
+  {
+   "fieldname": "tint_color",
+   "fieldtype": "Color",
+   "label": "Tinted Backgrounds"
+  },
+  {
+   "fieldname": "section_fonts",
+   "fieldtype": "Section Break",
+   "label": "Fonts",
+   "description": "Any Google Fonts family name. Poppins and Open Sans are served from this site."
+  },
+  {
+   "fieldname": "heading_font",
+   "fieldtype": "Data",
+   "label": "Heading Font"
+  },
+  {
+   "fieldname": "column_fonts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "body_font",
+   "fieldtype": "Data",
+   "label": "Body Font"
+  },
+  {
+   "fieldname": "section_announcement_bar",
+   "fieldtype": "Section Break",
+   "label": "Announcement Bar",
+   "description": "A line above the menu on every page, between the two dates."
+  },
+  {
+   "fieldname": "announcement_text",
+   "fieldtype": "Data",
+   "label": "Text"
+  },
+  {
+   "fieldname": "announcement_link_label",
+   "fieldtype": "Data",
+   "label": "Link Text"
+  },
+  {
+   "fieldname": "announcement_link",
+   "fieldtype": "Data",
+   "label": "Link"
+  },
+  {
+   "fieldname": "column_announcement",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "announcement_from",
+   "fieldtype": "Date",
+   "label": "Show From"
+  },
+  {
+   "fieldname": "announcement_until",
+   "fieldtype": "Date",
+   "label": "Show Until"
+  },
+  {
+   "fieldname": "tab_search_and_ai",
+   "fieldtype": "Tab Break",
+   "label": "Search and AI"
+  },
+  {
+   "fieldname": "llms_summary",
+   "fieldtype": "Small Text",
+   "label": "Summary for AI Assistants",
+   "reqd": 1,
+   "description": "The opening of /llms.txt."
+  },
+  {
+   "fieldname": "robots_txt",
+   "fieldtype": "Code",
+   "label": "robots.txt",
+   "reqd": 1,
+   "description": "{url} becomes the site's address."
+  },
+  {
+   "fieldname": "tab_shared_text",
+   "fieldtype": "Tab Break",
+   "label": "Shared Text"
+  },
+  {
+   "fieldname": "shared_texts",
+   "fieldtype": "Table",
+   "label": "Shared Text",
+   "options": "Community Text",
+   "description": "Wording the layout uses on every page. {community} becomes the community name."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-11 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Kenya Website",
+ "name": "Community Details",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "role": "System Manager",
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "role": "Website Manager",
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1,
+ "description": "The community's name, contact details, menus, colours and the wording the website layout uses. Saving rebuilds the website pages within a minute."
+}

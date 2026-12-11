@@ -1,0 +1,55 @@
+app_name = "frappe_kenya"
+app_title = "Frappe Kenya"
+app_publisher = "Frappe Kenya Community"
+app_description = "Website and events for the Frappe Kenya Community"
+app_email = "info@titansoft.africa"
+app_license = "gpl-3.0"
+
+# builder hosts the public pages, which website/build.py generates from the desk records.
+required_apps = ["builder"]
+
+# Frappe Kenya on the apps screen opens its workspace, whose sidebar lists the website's doctypes
+# (see frappe_kenya_website/sidebar and dock/).
+app_home = "/desk/frappe-kenya"
+app_logo_url = "/assets/frappe_kenya/images/logo-mark.svg"
+
+# The workspace's number cards live in frappe_kenya_website/number_card; Frappe only imports that
+# folder when an app names it here.
+importable_doctypes = ["Number Card"]
+
+add_to_apps_screen = [
+	{
+		"name": "frappe_kenya",
+		"logo": "/assets/frappe_kenya/images/logo-mark.svg",
+		"title": "Frappe Kenya",
+		"route": "/desk/frappe-kenya",
+		"has_permission": "frappe_kenya.api.has_app_permission",
+	}
+]
+
+# Installation
+# ------------
+# Fill the doctypes from website/seed.json, then build the pages from them.
+after_install = ["frappe_kenya.website.seed.run", "frappe_kenya.website.build.rebuild"]
+# Add layout text new in this version, then rebuild, so a deploy keeps the site current.
+after_migrate = [
+	"frappe_kenya.website.seed.sync_texts",
+	"frappe_kenya.website.build.rebuild",
+]
+
+# Scheduled Tasks
+# ---------------
+# Pages are pre-built. An event moves from "upcoming" to "past" when it ends, so check every hour
+# and rebuild only when one has. The announcement bar starts and ends by date: rebuild daily too.
+scheduler_events = {
+	"hourly": ["frappe_kenya.website.data.rebuild_if_events_moved"],
+	"daily": ["frappe_kenya.website.data.queue_rebuild"],
+}
+
+# Builder pages are not a web-view doctype, so Frappe's own sitemap never lists them. These serve
+# /sitemap.xml, /llms.txt and a calendar file for each event (/events/<slug>.ics).
+page_renderer = [
+	"frappe_kenya.seo.SitemapPage",
+	"frappe_kenya.seo.LlmsTxtPage",
+	"frappe_kenya.seo.EventCalendarPage",
+]

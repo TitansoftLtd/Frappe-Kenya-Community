@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "creation": "2026-12-11 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "route",
+  "page_title",
+  "meta_description",
+  "section_top_of_the_page",
+  "eyebrow",
+  "heading",
+  "lead",
+  "column_hero",
+  "hero_image",
+  "hero_image_alt",
+  "section_page_sections",
+  "sections",
+  "section_cards",
+  "highlights",
+  "cards",
+  "section_frequently_asked_questions",
+  "faqs",
+  "tab_section_text",
+  "texts"
+ ],
+ "fields": [
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Page Address",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "home, events, speakers, partners and about have their own layouts. Any other address shows its cards and FAQ."
+  },
+  {
+   "fieldname": "page_title",
+   "fieldtype": "Data",
+   "label": "Browser Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "meta_description",
+   "fieldtype": "Small Text",
+   "label": "Search Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_top_of_the_page",
+   "fieldtype": "Section Break",
+   "label": "Top of the Page"
+  },
+  {
+   "fieldname": "eyebrow",
+   "fieldtype": "Data",
+   "label": "Label Above the Heading"
+  },
+  {
+   "fieldname": "heading",
+   "fieldtype": "Data",
+   "label": "Heading",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lead",
+   "fieldtype": "Small Text",
+   "label": "Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_hero",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hero_image",
+   "fieldtype": "Attach Image",
+   "label": "Picture",
+   "description": "On the home page it shows when no event is coming up."
+  },
+  {
+   "fieldname": "hero_image_alt",
+   "fieldtype": "Data",
+   "label": "Describe the Picture"
+  },
+  {
+   "fieldname": "section_page_sections",
+   "fieldtype": "Section Break",
+   "label": "Page Sections",
+   "description": "The sections below the top of the page, in order. Leave empty for the page's usual sections."
+  },
+  {
+   "fieldname": "sections",
+   "fieldtype": "Table",
+   "label": "Page Sections",
+   "options": "Community Page Section"
+  },
+  {
+   "fieldname": "section_cards",
+   "fieldtype": "Section Break",
+   "label": "Cards"
+  },
+  {
+   "fieldname": "highlights",
+   "fieldtype": "Table",
+   "label": "Highlights",
+   "options": "Community Card",
+   "description": "The strip of short points under the top of the page."
+  },
+  {
+   "fieldname": "cards",
+   "fieldtype": "Table",
+   "label": "Cards",
+   "options": "Community Card",
+   "description": "Why join on the home page, the cards of an about or custom page."
+  },
+  {
+   "fieldname": "section_frequently_asked_questions",
+   "fieldtype": "Section Break",
+   "label": "Frequently Asked Questions"
+  },
+  {
+   "fieldname": "faqs",
+   "fieldtype": "Table",
+   "label": "Questions",
+   "options": "Community FAQ"
+  },
+  {
+   "fieldname": "tab_section_text",
+   "fieldtype": "Tab Break",
+   "label": "Section Text"
+  },
+  {
+   "fieldname": "texts",
+   "fieldtype": "Table",
+   "label": "Section Text",
+   "options": "Community Text"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-11 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Kenya Website",
+ "name": "Community Page",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Website Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:route",
+ "description": "A fixed page of the website: home, events, speakers, partners, about, or a page of your own. Saving rebuilds the website pages within a minute.",
+ "title_field": "heading",
+ "naming_rule": "By fieldname",
+ "allow_import": 1,
+ "track_changes": 1
+}

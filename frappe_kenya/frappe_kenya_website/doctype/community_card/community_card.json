@@ -1,0 +1,47 @@
+{
+ "actions": [],
+ "creation": "2026-12-11 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "card_title",
+  "description",
+  "icon"
+ ],
+ "fields": [
+  {
+   "fieldname": "card_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Text",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "icon",
+   "fieldtype": "Select",
+   "label": "Icon",
+   "in_list_view": 1,
+   "options": "award\nbook\ncalendar\nchart\nclock\ncode\ndatabase\nglobe\nheart\nlayers\nlink\nmap\nmessage\nmic\npin\nrocket\nshield\nstar\ntool\ntrending\nusers\nvideo\nzap",
+   "default": "zap"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-11 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Kenya Website",
+ "name": "Community Card",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

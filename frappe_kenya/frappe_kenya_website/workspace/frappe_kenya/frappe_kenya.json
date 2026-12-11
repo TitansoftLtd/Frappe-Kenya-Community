@@ -1,0 +1,225 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"fk-nc-0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Events on Website\", \"col\": 4}}, {\"id\": \"fk-nc-1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Speakers on Website\", \"col\": 4}}, {\"id\": \"fk-nc-2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Partners on Website\", \"col\": 4}}, {\"id\": \"fk-sp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"fk-head\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Website content</b></span>\", \"col\": 12}}, {\"id\": \"fk-sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Events\", \"col\": 4}}, {\"id\": \"fk-sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Speakers\", \"col\": 4}}, {\"id\": \"fk-sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Partners\", \"col\": 4}}, {\"id\": \"fk-sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pages\", \"col\": 4}}, {\"id\": \"fk-sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Community Details\", \"col\": 4}}, {\"id\": \"fk-sc-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"View Website\", \"col\": 4}}, {\"id\": \"fk-sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"fk-head2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>All links</b></span>\", \"col\": 12}}, {\"id\": \"fk-card-0\", \"type\": \"card\", \"data\": {\"card_name\": \"Events and People\", \"col\": 4}}, {\"id\": \"fk-card-1\", \"type\": \"card\", \"data\": {\"card_name\": \"Website\", \"col\": 4}}, {\"id\": \"fk-card-2\", \"type\": \"card\", \"data\": {\"card_name\": \"Builder\", \"col\": 4}}]",
+ "creation": "2026-12-11 09:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "calendar",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Frappe Kenya",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Events and People",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Community Event",
+   "link_count": 0,
+   "link_to": "Community Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Community Speaker",
+   "link_count": 0,
+   "link_to": "Community Speaker",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Community Partner",
+   "link_count": 0,
+   "link_to": "Community Partner",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Website",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Community Page",
+   "link_count": 0,
+   "link_to": "Community Page",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Community Details",
+   "link_count": 0,
+   "link_to": "Community Details",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Website Settings",
+   "link_count": 0,
+   "link_to": "Website Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Builder",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Builder Page",
+   "link_count": 0,
+   "link_to": "Builder Page",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Builder Component",
+   "link_count": 0,
+   "link_to": "Builder Component",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Builder Settings",
+   "link_count": 0,
+   "link_to": "Builder Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-11 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Kenya Website",
+ "name": "Frappe Kenya",
+ "number_cards": [
+  {
+   "label": "Events on Website",
+   "number_card_name": "Events on Website"
+  },
+  {
+   "label": "Speakers on Website",
+   "number_card_name": "Speakers on Website"
+  },
+  {
+   "label": "Partners on Website",
+   "number_card_name": "Partners on Website"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Website Manager"
+  }
+ ],
+ "sequence_id": 50.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Events",
+   "link_to": "Community Event",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Speakers",
+   "link_to": "Community Speaker",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Partners",
+   "link_to": "Community Partner",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Pages",
+   "link_to": "Community Page",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Community Details",
+   "link_to": "Community Details",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "View Website",
+   "link_to": "",
+   "stats_filter": "[]",
+   "type": "URL",
+   "url": "/"
+  }
+ ],
+ "standard": 1,
+ "title": "Frappe Kenya",
+ "type": "Workspace"
+}

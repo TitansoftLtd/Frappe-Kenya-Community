@@ -1,0 +1,919 @@
+{
+ "details": {
+  "community_name": "Frappe Kenya Community",
+  "short_name": "Frappe Kenya",
+  "tagline": "Kenya's open-source ERPNext and Frappe community",
+  "footer_blurb": "A volunteer-run community for everyone who builds, implements and runs businesses on Frappe and ERPNext in Kenya. Meetups, conferences and webinars, open to all.",
+  "description": "The Frappe Kenya Community brings developers, ERP consultants and businesses using Frappe and ERPNext together through meetups, conferences and webinars.",
+  "logo": "/assets/frappe_kenya/images/logo-mark.svg",
+  "show_name_in_header": 1,
+  "favicon": "/assets/frappe_kenya/images/logo-mark.svg",
+  "share_image": "/assets/frappe_kenya/images/og-share.jpg",
+  "city": "Nairobi",
+  "country": "Kenya",
+  "country_code": "KE",
+  "propose_event_link": "https://events.frappecommunity.africa/b/event-proposal",
+  "menu_items": [
+   {
+    "label": "Home",
+    "link": "/"
+   },
+   {
+    "label": "Events",
+    "link": "/events"
+   },
+   {
+    "label": "Speakers",
+    "link": "/speakers"
+   },
+   {
+    "label": "Partners",
+    "link": "/partners"
+   },
+   {
+    "label": "About",
+    "link": "/about"
+   }
+  ],
+  "footer_links": [
+   {
+    "label": "Upcoming events",
+    "link": "/events#upcoming"
+   },
+   {
+    "label": "Past events",
+    "link": "/events#past"
+   },
+   {
+    "label": "Speakers",
+    "link": "/speakers"
+   },
+   {
+    "label": "Partners",
+    "link": "/partners"
+   },
+   {
+    "label": "About",
+    "link": "/about"
+   }
+  ],
+  "social_links": [],
+  "primary_color": "#0270C9",
+  "accent_color": "#0289F7",
+  "heading_color": "#111827",
+  "text_color": "#4B5563",
+  "border_color": "#E3E8EF",
+  "tint_color": "#F3F8FE",
+  "heading_font": "Poppins",
+  "body_font": "Open Sans",
+  "llms_summary": "The Frappe Kenya Community is a volunteer-run community in Nairobi, Kenya, for developers, ERP consultants and businesses that use the open-source Frappe framework and ERPNext. It runs meetups, conferences and webinars on ERPNext, Frappe HR and payroll, Kenyan compliance and other Frappe apps.",
+  "robots_txt": "User-agent: *\nAllow: /\nDisallow: /app\nDisallow: /desk\nDisallow: /api\nDisallow: /login\nDisallow: /update-password\nDisallow: /private\nDisallow: /builder\n\nSitemap: {url}/sitemap.xml\n",
+  "shared_texts": [
+   {
+    "text_key": "header_button",
+    "description": "Header: button (opens Propose an Event Link, else the events page)",
+    "text": "Propose an event"
+   },
+   {
+    "text_key": "footer_explore",
+    "description": "Footer: links column heading",
+    "text": "Explore"
+   },
+   {
+    "text_key": "footer_involved",
+    "description": "Footer: get involved column heading",
+    "text": "Get involved"
+   },
+   {
+    "text_key": "footer_contact",
+    "description": "Footer: contact column heading",
+    "text": "Contact"
+   },
+   {
+    "text_key": "footer_join",
+    "description": "Footer: join link",
+    "text": "Join the community"
+   },
+   {
+    "text_key": "footer_propose",
+    "description": "Footer: propose an event link",
+    "text": "Propose an event"
+   },
+   {
+    "text_key": "footer_speak",
+    "description": "Footer: speak link",
+    "text": "Speak at an event"
+   },
+   {
+    "text_key": "footer_sponsor",
+    "description": "Footer: sponsor link",
+    "text": "Become a sponsor"
+   },
+   {
+    "text_key": "copyright",
+    "description": "Footer: copyright line. {year} is the current year",
+    "text": "© {year} {community}. Built with Frappe."
+   },
+   {
+    "text_key": "footer_note",
+    "description": "Footer: line beside the copyright",
+    "text": "Open source. Built in Kenya, for Africa."
+   },
+   {
+    "text_key": "announcement_label",
+    "description": "Announcement bar: label for screen readers",
+    "text": "Announcement"
+   },
+   {
+    "text_key": "breadcrumb_home",
+    "description": "Search engines: breadcrumb name of the home page",
+    "text": "Home"
+   },
+   {
+    "text_key": "breadcrumb_events",
+    "description": "Event pages and search engines: breadcrumb name of the events page",
+    "text": "Events"
+   },
+   {
+    "text_key": "hero_events_button",
+    "description": "Home page: first button at the top",
+    "text": "Explore events"
+   },
+   {
+    "text_key": "join_button",
+    "description": "Buttons: join the community (shown when the Join the Community Link is set)",
+    "text": "Join the community"
+   },
+   {
+    "text_key": "propose_event",
+    "description": "Buttons: propose an event",
+    "text": "Propose an event"
+   },
+   {
+    "text_key": "sponsor_button",
+    "description": "Buttons: become a sponsor",
+    "text": "Become a sponsor"
+   },
+   {
+    "text_key": "speak_button",
+    "description": "Speakers page: button under the speakers (Speak at an Event Link)",
+    "text": "Speak at an event"
+   },
+   {
+    "text_key": "spotlight_badge",
+    "description": "Home page: badge on the next event",
+    "text": "Next event"
+   },
+   {
+    "text_key": "spotlight_link",
+    "description": "Home page: link text on the next event when it has no register link",
+    "text": "See the details →"
+   },
+   {
+    "text_key": "online",
+    "description": "Events: what the place says for an online event",
+    "text": "Online"
+   },
+   {
+    "text_key": "upcoming_badge",
+    "description": "Event pages: badge for an event still to come",
+    "text": "Upcoming"
+   },
+   {
+    "text_key": "past_badge",
+    "description": "Event cards and pages: badge for an event that has ended",
+    "text": "Past event"
+   },
+   {
+    "text_key": "event_card_link",
+    "description": "Event cards: link text",
+    "text": "View event"
+   },
+   {
+    "text_key": "stat_events",
+    "description": "Highlights: label under the number of events held",
+    "text": "events held"
+   },
+   {
+    "text_key": "stat_speakers",
+    "description": "Highlights: label under the number of speakers",
+    "text": "community speakers"
+   },
+   {
+    "text_key": "stat_partners",
+    "description": "Highlights: label under the number of partners",
+    "text": "partners and sponsors"
+   },
+   {
+    "text_key": "upcoming_eyebrow",
+    "description": "Upcoming events section: label",
+    "text": "What's next"
+   },
+   {
+    "text_key": "upcoming_title",
+    "description": "Upcoming events section: heading",
+    "text": "Upcoming events"
+   },
+   {
+    "text_key": "upcoming_lead",
+    "description": "Upcoming events section: text",
+    "text": "Meetups, conferences and webinars run by and for the community."
+   },
+   {
+    "text_key": "upcoming_empty_title",
+    "description": "Upcoming events section: heading while nothing is scheduled",
+    "text": "The next event is being planned"
+   },
+   {
+    "text_key": "upcoming_empty_text",
+    "description": "Upcoming events section: text while nothing is scheduled",
+    "text": "Nothing is scheduled right now. Have a topic, a venue or a story to share? Propose an event and help shape what comes next."
+   },
+   {
+    "text_key": "past_eyebrow",
+    "description": "Past events section: label",
+    "text": "Catch up"
+   },
+   {
+    "text_key": "past_title",
+    "description": "Past events section: heading",
+    "text": "Past events"
+   },
+   {
+    "text_key": "past_lead",
+    "description": "Past events section: text",
+    "text": "What we have learned together so far."
+   },
+   {
+    "text_key": "all_events",
+    "description": "Links: to the events page",
+    "text": "All events"
+   },
+   {
+    "text_key": "why_eyebrow",
+    "description": "Why join section: label",
+    "text": "Why join"
+   },
+   {
+    "text_key": "why_title",
+    "description": "Why join section: heading",
+    "text": "Built by the people who use it"
+   },
+   {
+    "text_key": "why_lead",
+    "description": "Why join section: text",
+    "text": "{community} brings together everyone who builds, implements and runs businesses on Frappe and ERPNext in Kenya."
+   },
+   {
+    "text_key": "about_eyebrow",
+    "description": "About section: label",
+    "text": "About us"
+   },
+   {
+    "text_key": "about_title",
+    "description": "About section: heading",
+    "text": "An open community, run by volunteers"
+   },
+   {
+    "text_key": "speakers_eyebrow",
+    "description": "Speakers section: label",
+    "text": "Speakers"
+   },
+   {
+    "text_key": "speakers_title",
+    "description": "Speakers section: heading",
+    "text": "Learn from people who do the work"
+   },
+   {
+    "text_key": "speakers_lead",
+    "description": "Speakers section: text",
+    "text": "Developers, consultants and business owners sharing what they have built and learned."
+   },
+   {
+    "text_key": "all_speakers",
+    "description": "Links: to the speakers page",
+    "text": "All speakers"
+   },
+   {
+    "text_key": "partners_eyebrow",
+    "description": "Partners section: label",
+    "text": "Partners"
+   },
+   {
+    "text_key": "partners_title",
+    "description": "Partners section: heading",
+    "text": "Supported by the ecosystem"
+   },
+   {
+    "text_key": "partners_lead",
+    "description": "Partners section: text",
+    "text": "The companies whose support keeps our events open to everyone."
+   },
+   {
+    "text_key": "partners_sponsors",
+    "description": "Partners page: heading over the sponsors",
+    "text": "Sponsors"
+   },
+   {
+    "text_key": "partners_partners",
+    "description": "Partners page: heading over the partners",
+    "text": "Partners"
+   },
+   {
+    "text_key": "partners_members",
+    "description": "Partners page: heading over the member companies",
+    "text": "Member companies"
+   },
+   {
+    "text_key": "faq_eyebrow",
+    "description": "FAQ section: label",
+    "text": "FAQ"
+   },
+   {
+    "text_key": "faq_title",
+    "description": "FAQ section: heading",
+    "text": "Questions, answered"
+   },
+   {
+    "text_key": "cta_eyebrow",
+    "description": "Call to action band: label",
+    "text": "Get involved"
+   },
+   {
+    "text_key": "cta_title",
+    "description": "Call to action band: heading",
+    "text": "Host, speak or sponsor the next event"
+   },
+   {
+    "text_key": "cta_text",
+    "description": "Call to action band: text",
+    "text": "Every meetup and webinar starts with someone who wants to share. Propose a topic, offer a venue or support the community."
+   },
+   {
+    "text_key": "register",
+    "description": "Event pages: register button (an event's Register Button Text replaces it)",
+    "text": "Register"
+   },
+   {
+    "text_key": "propose_talk",
+    "description": "Event pages: propose a talk button",
+    "text": "Propose a talk"
+   },
+   {
+    "text_key": "watch_recording",
+    "description": "Past event pages: recording button",
+    "text": "Watch the recording"
+   },
+   {
+    "text_key": "view_slides",
+    "description": "Past event pages: slides button",
+    "text": "View the slides"
+   },
+   {
+    "text_key": "give_feedback",
+    "description": "Past event pages: feedback button",
+    "text": "Give feedback"
+   },
+   {
+    "text_key": "about_event_eyebrow",
+    "description": "Event pages: label over the description",
+    "text": "About"
+   },
+   {
+    "text_key": "about_event_title",
+    "description": "Event pages: heading over the description",
+    "text": "About this event"
+   },
+   {
+    "text_key": "agenda_title",
+    "description": "Event pages: heading over the agenda",
+    "text": "Agenda"
+   },
+   {
+    "text_key": "details_title",
+    "description": "Event pages: heading of the details card",
+    "text": "Event details"
+   },
+   {
+    "text_key": "details_when",
+    "description": "Event pages: details card, when",
+    "text": "When"
+   },
+   {
+    "text_key": "details_where",
+    "description": "Event pages: details card, where",
+    "text": "Where"
+   },
+   {
+    "text_key": "details_host",
+    "description": "Event pages: details card, host",
+    "text": "Hosted by"
+   },
+   {
+    "text_key": "open_map",
+    "description": "Event pages: map link",
+    "text": "Open in Maps"
+   },
+   {
+    "text_key": "add_to_calendar",
+    "description": "Event pages: calendar links heading",
+    "text": "Add to calendar"
+   },
+   {
+    "text_key": "google_calendar",
+    "description": "Event pages: Google Calendar link",
+    "text": "Google Calendar"
+   },
+   {
+    "text_key": "ics_calendar",
+    "description": "Event pages: calendar file link",
+    "text": "Outlook / Apple"
+   },
+   {
+    "text_key": "share",
+    "description": "Event pages: share buttons label",
+    "text": "Share"
+   },
+   {
+    "text_key": "share_whatsapp",
+    "description": "Event pages: share on WhatsApp, for screen readers",
+    "text": "Share on WhatsApp"
+   },
+   {
+    "text_key": "share_linkedin",
+    "description": "Event pages: share on LinkedIn, for screen readers",
+    "text": "Share on LinkedIn"
+   },
+   {
+    "text_key": "share_x",
+    "description": "Event pages: share on X, for screen readers",
+    "text": "Share on X"
+   },
+   {
+    "text_key": "share_copy",
+    "description": "Event pages: copy link button, for screen readers",
+    "text": "Copy the link"
+   },
+   {
+    "text_key": "share_copied",
+    "description": "Event pages: message after copying the link",
+    "text": "Link copied"
+   },
+   {
+    "text_key": "recording_eyebrow",
+    "description": "Past event pages: recording label",
+    "text": "Recording"
+   },
+   {
+    "text_key": "recording_title",
+    "description": "Past event pages: recording heading",
+    "text": "Watch the session"
+   },
+   {
+    "text_key": "event_speakers_eyebrow",
+    "description": "Event pages: speakers label",
+    "text": "Speakers"
+   },
+   {
+    "text_key": "event_speakers_title",
+    "description": "Event pages: speakers heading, before the event",
+    "text": "Who you'll hear from"
+   },
+   {
+    "text_key": "event_speakers_title_past",
+    "description": "Event pages: speakers heading, after the event",
+    "text": "Who spoke"
+   },
+   {
+    "text_key": "event_sponsors_eyebrow",
+    "description": "Event pages: sponsors label",
+    "text": "Sponsors"
+   },
+   {
+    "text_key": "event_sponsors_title",
+    "description": "Event pages: sponsors heading",
+    "text": "Made possible by"
+   },
+   {
+    "text_key": "photos_eyebrow",
+    "description": "Past event pages: photos label",
+    "text": "Photos"
+   },
+   {
+    "text_key": "photos_title",
+    "description": "Past event pages: photos heading",
+    "text": "On the day"
+   },
+   {
+    "text_key": "more_events_eyebrow",
+    "description": "Event pages: label over other events",
+    "text": "More events"
+   },
+   {
+    "text_key": "more_events_title",
+    "description": "Event pages: heading over other events",
+    "text": "You might also like"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "route": "home",
+   "page_title": "{community} | ERPNext and Frappe meetups, conferences and webinars",
+   "meta_description": "Meetups, conferences and webinars for developers, ERP consultants and businesses using Frappe and ERPNext in Kenya. See what's coming up and join in.",
+   "eyebrow": "Frappe Kenya Community",
+   "heading": "Where Kenya's Frappe and ERPNext builders meet",
+   "lead": "Meetups, conferences and webinars for developers, consultants and the businesses that run on open-source ERP. Learn what others have built, share your own, and meet the people behind it.",
+   "hero_image": "/assets/frappe_kenya/images/events/frappe-kenya-community-meetup.webp",
+   "hero_image_alt": "Members of the Frappe Kenya Community at a meetup in Nairobi",
+   "highlights": [
+    {
+     "card_title": "Open to everyone",
+     "description": "Developers, consultants, students and business owners all welcome.",
+     "icon": "users"
+    },
+    {
+     "card_title": "Practical and local",
+     "description": "Kenyan compliance, payroll and real implementation stories.",
+     "icon": "pin"
+    }
+   ],
+   "cards": [
+    {
+     "card_title": "Learn from practitioners",
+     "description": "Talks and live demos from the developers and consultants who build and run Frappe systems every day.",
+     "icon": "mic"
+    },
+    {
+     "card_title": "Meet the ecosystem",
+     "description": "Connect with implementation partners, product teams and businesses already running on ERPNext.",
+     "icon": "users"
+    },
+    {
+     "card_title": "Built for Kenya",
+     "description": "Sessions on KRA compliance, Kenyan payroll and the localisations local businesses need.",
+     "icon": "shield"
+    },
+    {
+     "card_title": "Share what you build",
+     "description": "Show an app, a customisation or a lesson learned. Every speaker started as an attendee.",
+     "icon": "code"
+    },
+    {
+     "card_title": "Grow your career",
+     "description": "Find collaborators, mentors, clients and your next role in a growing open-source ecosystem.",
+     "icon": "trending"
+    },
+    {
+     "card_title": "Open source at heart",
+     "description": "Everything we talk about is free to use, study and improve, and so is joining the community.",
+     "icon": "heart"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Who are the events for?",
+     "answer": "Anyone who builds, implements or uses Frappe and ERPNext: developers, ERP consultants, finance and operations teams, business owners and students who are curious about open-source ERP."
+    },
+    {
+     "question": "How do I register for an event?",
+     "answer": "Open the event and press Register. Each event shows its date, time and venue, or the link to join if it is online."
+    },
+    {
+     "question": "Can I speak at an event?",
+     "answer": "Yes. Upcoming events that take talks have a Propose a talk button. You can also propose a whole event of your own with Propose an event."
+    },
+    {
+     "question": "Can my company sponsor or host an event?",
+     "answer": "Yes. Use Become a sponsor on an upcoming event, or propose an event if you would like to host one at your offices."
+    }
+   ],
+   "texts": []
+  },
+  {
+   "route": "events",
+   "page_title": "Events | {community}",
+   "meta_description": "Upcoming and past meetups, conferences and webinars from the Frappe Kenya Community, on ERPNext, Frappe HR, compliance and more.",
+   "eyebrow": "Events",
+   "heading": "Meetups, conferences and webinars",
+   "lead": "Meetups, conferences and webinars from our community, in Nairobi and online.",
+   "texts": []
+  },
+  {
+   "route": "speakers",
+   "page_title": "Speakers | {community}",
+   "meta_description": "The developers, consultants and business leaders who have spoken at Frappe Kenya Community events.",
+   "eyebrow": "Speakers",
+   "heading": "The people who share what they know",
+   "lead": "Developers, consultants and business leaders who have taken the stage at our meetups, conferences and webinars.",
+   "texts": []
+  },
+  {
+   "route": "partners",
+   "page_title": "Partners and sponsors | {community}",
+   "meta_description": "The companies that sponsor and support Frappe Kenya Community events.",
+   "eyebrow": "Partners",
+   "heading": "Our partners and sponsors",
+   "lead": "These companies give their time, venues and support so that our events stay open to everyone.",
+   "texts": []
+  },
+  {
+   "route": "about",
+   "page_title": "About | {community}",
+   "meta_description": "The Frappe Kenya Community is a volunteer-run community for people who build and use Frappe and ERPNext in Kenya.",
+   "eyebrow": "About",
+   "heading": "A community for open-source ERP in Kenya",
+   "lead": "We bring together the people who build, implement and use Frappe and ERPNext, so that knowledge is shared and every business can benefit from open-source software.",
+   "cards": [
+    {
+     "card_title": "What we do",
+     "description": "We run meetups, conferences and webinars where members share what they have built, demo new apps and talk through real implementations.",
+     "icon": "calendar"
+    },
+    {
+     "card_title": "Who it's for",
+     "description": "Developers, ERP consultants, finance and operations teams, business owners and students: anyone using or curious about Frappe and ERPNext.",
+     "icon": "users"
+    },
+    {
+     "card_title": "How it runs",
+     "description": "The community is volunteer-run and supported by partner companies who sponsor events and lend their venues and speakers.",
+     "icon": "heart"
+    },
+    {
+     "card_title": "How to take part",
+     "description": "Come to an event, propose a talk, host a meetup or sponsor one. Every contribution keeps the community growing.",
+     "icon": "rocket"
+    }
+   ],
+   "texts": [
+    {
+     "text_key": "why_eyebrow",
+     "description": "Why join section: label (this page)",
+     "text": "Why it matters"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "Who are the events for?",
+     "answer": "Anyone who builds, implements or uses Frappe and ERPNext: developers, ERP consultants, finance and operations teams, business owners and students who are curious about open-source ERP."
+    },
+    {
+     "question": "How do I register for an event?",
+     "answer": "Open the event and press Register. Each event shows its date, time and venue, or the link to join if it is online."
+    },
+    {
+     "question": "Can I speak at an event?",
+     "answer": "Yes. Upcoming events that take talks have a Propose a talk button. You can also propose a whole event of your own with Propose an event."
+    },
+    {
+     "question": "Can my company sponsor or host an event?",
+     "answer": "Yes. Use Become a sponsor on an upcoming event, or propose an event if you would like to host one at your offices."
+    }
+   ],
+   "sections": [
+    {
+     "section": "About"
+    },
+    {
+     "section": "FAQ"
+    },
+    {
+     "section": "Call to action"
+    }
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "organisation_name": "Titansoft",
+   "partner_type": "Sponsor",
+   "website": "https://titansoft.africa/",
+   "logo": "/assets/frappe_kenya/images/partners/titansoft.png",
+   "sort_order": 1
+  },
+  {
+   "organisation_name": "Navari",
+   "partner_type": "Sponsor",
+   "website": "https://navari.co.ke",
+   "logo": "/assets/frappe_kenya/images/partners/navari.png",
+   "sort_order": 2
+  },
+  {
+   "organisation_name": "Cecypo",
+   "partner_type": "Sponsor",
+   "website": "https://cecypo.com",
+   "logo": "/assets/frappe_kenya/images/partners/cecypo.png",
+   "sort_order": 3
+  }
+ ],
+ "speakers": [
+  {
+   "full_name": "Charles Livuza",
+   "role": "Co-Founder",
+   "company": "Titansoft",
+   "photo": "/assets/frappe_kenya/images/speakers/charles-livuza.webp",
+   "sort_order": 1
+  },
+  {
+   "full_name": "Kipngetich Ngeno",
+   "role": "Co-Founder",
+   "company": "Titansoft",
+   "photo": "/assets/frappe_kenya/images/speakers/kipngetich-ngeno.webp",
+   "sort_order": 2
+  },
+  {
+   "full_name": "Muchai Gateru",
+   "role": "Director",
+   "company": "Navari",
+   "photo": "/assets/frappe_kenya/images/speakers/muchai-gateru.webp",
+   "sort_order": 3
+  },
+  {
+   "full_name": "Kushal Patel",
+   "role": "Director",
+   "company": "Cecypo",
+   "photo": "/assets/frappe_kenya/images/speakers/kushal-patel.webp",
+   "sort_order": 4
+  },
+  {
+   "full_name": "Joseph Mania",
+   "role": "Lead Software Engineer",
+   "company": "Beveren Software",
+   "photo": "/assets/frappe_kenya/images/speakers/joseph-mania.webp",
+   "sort_order": 5
+  },
+  {
+   "full_name": "Emilio Cliff",
+   "role": "Software Engineer",
+   "company": "Navari",
+   "photo": "/assets/frappe_kenya/images/speakers/emilio-cliff.webp",
+   "sort_order": 6
+  },
+  {
+   "full_name": "John Mukuna",
+   "role": "Software Engineer",
+   "company": "Navari",
+   "photo": "/assets/frappe_kenya/images/speakers/john-mukuna.webp",
+   "sort_order": 7
+  },
+  {
+   "full_name": "Simon Muchemi",
+   "role": "Software Engineer",
+   "company": "Navari",
+   "photo": "/assets/frappe_kenya/images/speakers/simon-muchemi.webp",
+   "sort_order": 8
+  },
+  {
+   "full_name": "James Mwangi",
+   "role": "ERP Consultant",
+   "company": "Navari",
+   "photo": "/assets/frappe_kenya/images/speakers/james-mwangi.webp",
+   "sort_order": 9
+  },
+  {
+   "full_name": "Armelle Tafempa",
+   "role": "ERP Consultant",
+   "company": "Navari",
+   "photo": "/assets/frappe_kenya/images/speakers/armelle-tafempa.webp",
+   "sort_order": 10
+  }
+ ],
+ "events": [
+  {
+   "event_title": "Build, Automate & Grow with ERPNext & Frappe",
+   "route": "events/build-automate-grow-with-erpnext-frappe",
+   "event_type": "Conference",
+   "start": "2026-11-21 09:00:00",
+   "end": "2026-11-21 15:00:00",
+   "time_zone": "Africa/Nairobi",
+   "venue": "Sarit Expo Centre",
+   "address": "Westlands, Nairobi",
+   "summary": "Frappe Kenya Connect: a day for business leaders, developers and ERP professionals to see how Frappe and ERPNext automate, integrate and grow businesses.",
+   "banner_image": "/assets/frappe_kenya/images/events/build-automate-grow.webp",
+   "banner_image_alt": "Build, Automate & Grow with ERPNext & Frappe event banner",
+   "about": "<p>Frappe Kenya Connect is a community-driven event bringing together business leaders, entrepreneurs, developers, ERP professionals, technology enthusiasts and Frappe users.</p><p>Through talks and demos, speakers from across the ecosystem show how the Frappe Framework and ERPNext applications help organisations automate their processes, integrate their systems and grow.</p><p>Whether you already run ERPNext, are evaluating it, or build on Frappe, come and learn from the people doing the work, and meet the community behind it.</p>",
+   "register_link": "https://events.frappecommunity.africa/b/register/build-automate-grow-with-erpnext-frappe",
+   "propose_talk_link": "https://events.frappecommunity.africa/b/build-automate-grow-with-erpnext-frappe/propose-talk",
+   "sponsor_link": "https://events.frappecommunity.africa/b/build-automate-grow-with-erpnext-frappe/enquire-sponsorship",
+   "speakers": [
+    {
+     "speaker": "Joseph Mania"
+    },
+    {
+     "speaker": "Emilio Cliff"
+    },
+    {
+     "speaker": "John Mukuna"
+    },
+    {
+     "speaker": "Kushal Patel"
+    },
+    {
+     "speaker": "Charles Livuza"
+    },
+    {
+     "speaker": "Kipngetich Ngeno"
+    },
+    {
+     "speaker": "Muchai Gateru"
+    },
+    {
+     "speaker": "Simon Muchemi"
+    }
+   ],
+   "sponsors": [
+    {
+     "partner": "Titansoft"
+    },
+    {
+     "partner": "Navari"
+    },
+    {
+     "partner": "Cecypo"
+    }
+   ]
+  },
+  {
+   "event_title": "Vuna Livestock",
+   "route": "events/vuna-livestock",
+   "event_type": "Webinar",
+   "start": "2026-11-18 14:00:00",
+   "end": "2026-11-18 15:00:00",
+   "time_zone": "Africa/Nairobi",
+   "is_online": 1,
+   "venue": "Online",
+   "host": "Navari",
+   "summary": "Manage your flock, know its value: a webinar on Vuna Livestock, the ERPNext app that connects farm operations to accounting under IAS 41.",
+   "banner_image": "/assets/frappe_kenya/images/events/vuna-livestock.webp",
+   "banner_image_alt": "Vuna Livestock: Manage Your Flock, Know Its Value",
+   "about": "<p>Most farms know how many animals they have. Far fewer can say what those animals are worth.</p><p>This webinar introduces <strong>Vuna Livestock</strong>, an ERPNext app that connects day-to-day farm operations to accounting, including biological asset valuation under IAS 41.</p><ul><li><strong>Centralise daily farm records:</strong> feeding, mortality, weighing and egg collection.</li><li><strong>Monitor performance:</strong> survival rate, feed conversion, weights and egg production against age-based targets.</li><li><strong>Manage health and reproduction:</strong> veterinary records, treatments, breeding, pregnancy checks and offspring.</li><li><strong>Connect operations to accounting:</strong> capitalise feed and treatment costs into the value of your livestock.</li></ul><p>Alerts flag unusual mortality, below-target weights and overdue activities. For farm operators, farm managers, vets and accountants.</p><p>Learn more in the <a href=\"https://docs.navari.co.ke/livestock-management/1-getting-started/overview\">Vuna Livestock documentation</a>.</p>",
+   "register_link": "https://events.frappecommunity.africa/b/register/vuna-livestock",
+   "speakers": [
+    {
+     "speaker": "James Mwangi"
+    }
+   ]
+  },
+  {
+   "event_title": "CSF Ohada Webinar",
+   "route": "events/csf-ohada-webinar",
+   "event_type": "Webinar",
+   "start": "2026-10-30 10:30:00",
+   "end": "2026-10-30 11:30:00",
+   "time_zone": "UTC",
+   "is_online": 1,
+   "venue": "Google Meet",
+   "host": "Navari",
+   "summary": "Automatiser la comptabilité OHADA avec ERPNext: a French-language webinar on CSF OHADA, the ERPNext app for accounting in the OHADA zone.",
+   "banner_image": "/assets/frappe_kenya/images/events/csf-ohada-webinar.webp",
+   "banner_image_alt": "CSF Ohada Webinar banner",
+   "about": "<p><strong>Automatiser la comptabilité OHADA avec ERPNext.</strong> Ce webinaire présente CSF OHADA, une application ERPNext pour la comptabilité dans l'espace OHADA.</p><ul><li>Configuration de la comptabilité OHADA</li><li>Plan comptable SYSCOHADA</li><li>Catégorisation des comptes</li><li>États financiers</li><li>Démonstration en direct</li><li>Questions et réponses</li></ul><p>Pour les directeurs financiers, comptables, consultants et développeurs ERPNext, dirigeants d'entreprise et organisations de l'espace OHADA.</p>",
+   "register_link": "https://events.frappecommunity.africa/b/register/csf-ohada-webinar",
+   "speakers": [
+    {
+     "speaker": "Armelle Tafempa"
+    }
+   ]
+  },
+  {
+   "event_title": "Nigeria Compliance Via DigiTax",
+   "route": "events/nigeria-compliance-via-digitax",
+   "event_type": "Webinar",
+   "start": "2026-08-17 13:30:00",
+   "end": "2026-08-17 14:30:00",
+   "time_zone": "Africa/Nairobi",
+   "is_online": 1,
+   "venue": "Online",
+   "summary": "Nigeria Revenue Service (NRS) e-invoicing with ERPNext: set up, sync, submit and track e-invoices from ERPNext.",
+   "banner_image": "/assets/frappe_kenya/images/events/nigeria-compliance-via-digitax.webp",
+   "banner_image_alt": "Nigeria Compliance Via DigiTax webinar banner",
+   "about": "<p>A virtual webinar on <strong>Nigeria Revenue Service (NRS) e-invoicing with ERPNext</strong>.</p><ul><li>Setting up NRS e-invoicing in ERPNext</li><li>Company-level NRS settings</li><li>Automatic sync of customers and items</li><li>Issuing and submitting invoices electronically</li><li>Tracking submission status</li><li>Retry scheduling</li><li>Real-time reporting</li></ul><p>For administrators, finance leads and business owners in Nigeria.</p>",
+   "register_link": "https://events.frappecommunity.africa/b/register/nigeria-compliance-via-digitax"
+  },
+  {
+   "event_title": "Frappe Kenya Community Meetup",
+   "route": "events/frappe-kenya-community-meetup",
+   "event_type": "Meetup",
+   "start": "2026-05-29 11:00:00",
+   "end": "2026-05-29 18:00:00",
+   "time_zone": "Africa/Nairobi",
+   "venue": "Sarit Expo Centre",
+   "address": "Westlands, Nairobi",
+   "summary": "A day with Kenya's Frappe community: ERPNext end to end, Frappe HR and payroll for Kenyan businesses, local compliance and customer success stories.",
+   "banner_image": "/assets/frappe_kenya/images/events/frappe-kenya-community-meetup.webp",
+   "banner_image_alt": "Frappe Kenya Community Meetup: members of the community at a meetup",
+   "about": "<p><strong>Join us at the Frappe Kenya Meetup!</strong> A day for everyone using and building on Frappe and ERPNext in Kenya.</p><ul><li>ERPNext for end-to-end business management</li><li>Frappe HR and payroll for Kenyan businesses</li><li>Kenyan localisations for compliance</li><li>Customer success stories</li></ul><p>Meet implementation partners and other users, learn from real projects, and help grow the open-source Frappe community in Kenya.</p>",
+   "register_link": "https://events.frappecommunity.africa/b/register/frappe-kenya-community-meetup",
+   "feedback_link": "https://events.frappecommunity.africa/b/frappe-kenya-community-meetup/feedback",
+   "sponsors": [
+    {
+     "partner": "Titansoft"
+    },
+    {
+     "partner": "Navari"
+    }
+   ]
+  }
+ ]
+}
