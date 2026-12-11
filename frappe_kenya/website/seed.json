@@ -20,8 +20,7 @@
    },
    {
     "label": "Events",
-    "link": "/events",
-    "highlight_for": "/speakers"
+    "link": "/events"
    },
    {
     "label": "Upcoming events",
@@ -31,11 +30,6 @@
    {
     "label": "Past events",
     "link": "/events#past",
-    "shown_under": "Events"
-   },
-   {
-    "label": "Speakers",
-    "link": "/speakers",
     "shown_under": "Events"
    },
    {
@@ -63,10 +57,6 @@
    {
     "label": "Frappe products",
     "link": "/products"
-   },
-   {
-    "label": "Speakers",
-    "link": "/speakers"
    },
    {
     "label": "Partners",
@@ -173,11 +163,6 @@
     "text_key": "sponsor_button",
     "description": "Buttons: become a sponsor",
     "text": "Become a sponsor"
-   },
-   {
-    "text_key": "speak_button",
-    "description": "Speakers page: button under the speakers (Speak at an Event Link)",
-    "text": "Speak at an event"
    },
    {
     "text_key": "spotlight_badge",
@@ -293,26 +278,6 @@
     "text_key": "about_title",
     "description": "About section: heading",
     "text": "An open community, run by volunteers"
-   },
-   {
-    "text_key": "speakers_eyebrow",
-    "description": "Speakers section: label",
-    "text": "Speakers"
-   },
-   {
-    "text_key": "speakers_title",
-    "description": "Speakers section: heading",
-    "text": "Learn from people who do the work"
-   },
-   {
-    "text_key": "speakers_lead",
-    "description": "Speakers section: text",
-    "text": "Developers, consultants and business owners sharing what they have built and learned."
-   },
-   {
-    "text_key": "all_speakers",
-    "description": "Links: to the speakers page",
-    "text": "All speakers"
    },
    {
     "text_key": "partners_eyebrow",
@@ -823,15 +788,6 @@
      "text": "Why businesses across Africa choose Frappe"
     }
    ]
-  },
-  {
-   "route": "speakers",
-   "page_title": "Speakers | {community}",
-   "meta_description": "The developers, consultants and business leaders who have spoken at Frappe Kenya Community events.",
-   "eyebrow": "Speakers",
-   "heading": "The people who share what they know",
-   "lead": "Developers, consultants and business leaders who have taken the stage at our meetups, conferences and webinars.",
-   "texts": []
   },
   {
    "route": "partners",

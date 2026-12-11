@@ -385,7 +385,7 @@ def icon_cards(items, columns="$grid3", level=2):
 	return indent(rows, level)
 
 
-def speaker_card(s, with_events=False):
+def speaker_card(s):
 	if s.photo:
 		face = [
 			"  div.fk-avatar",
@@ -401,9 +401,6 @@ def speaker_card(s, with_events=False):
 		*([f"  p.fk-company {t(s.company)}"] if s.company else []),
 		*([f"  p {t(s.talk)} {{font-size:14px;line-height:1.5;color:{INK};font-style:italic;margin-top:6px}}"] if s.get("talk") else []),
 	]
-	if with_events and s.events:
-		rows.append("  div {display:flex;flex-direction:column;gap:4px;margin-top:8px}")
-		rows += [f"    a.fk-spoke [href={q(e.href)}] {t(e.title)}" for e in s.events[:3]]
 	socials = [("linkedin", s.linkedin, "LinkedIn"), ("x", s.x_profile, "X")]
 	socials = [x for x in socials if x[1]]
 	if socials:
@@ -412,8 +409,8 @@ def speaker_card(s, with_events=False):
 	return rows
 
 
-def speaker_grid(people, with_events=False, level=2):
-	return indent(["div.fk-speakers $grid4", *indent([row for s in people for row in speaker_card(s, with_events)], 1)], level)
+def speaker_grid(people, level=2):
+	return indent(["div.fk-speakers $grid4", *indent([row for s in people for row in speaker_card(s)], 1)], level)
 
 
 def logo_box(org, cls="fk-logo"):
@@ -529,18 +526,6 @@ def about_section(p, tint):
 		return []
 	columns = "$grid2" if len(p["cards"]) in (2, 4) else "$grid3"
 	return plain_section([*section_head(PS(p, "about_eyebrow"), PS(p, "about_title")), *icon_cards(p["cards"], columns)], tint=tint, label="About")
-
-
-def speakers_section(p, tint):
-	people = d.speakers()
-	if not people:
-		return []
-	home = p["route"] != "speakers"
-	link = (S("all_speakers"), "/speakers") if home and len(people) > 8 and "speakers" in d.site_pages() else None
-	body = speaker_grid(people[:8] if home else people, with_events=not home)
-	speak = d.details().speak_link
-	tail = [f"    {button(S('speak_button'), speak, primary=False, icon='mic', extra=' {align-self:center}')}"] if speak and not home else []
-	return plain_section([*section_head(PS(p, "speakers_eyebrow"), PS(p, "speakers_title"), PS(p, "speakers_lead"), link=link), *body, *tail], tint=tint, label="Speakers")
 
 
 # The Partners page: the hosts of the published Buzz events, then their sponsors.
@@ -673,7 +658,6 @@ SECTIONS = {
 	"Frappe apps": frappe_apps_section,
 	"Community apps": community_apps_section,
 	"About": about_section,
-	"Speakers": speakers_section,
 	"Partners": partners_section,
 	"FAQ": faq_section,
 	"Call to action": lambda p, tint: cta(p),
@@ -681,10 +665,9 @@ SECTIONS = {
 BANDED = {"Highlights", "Call to action"}
 # Each kind's usual sections, used while its Page Sections table is empty.
 DEFAULT_SECTIONS = {
-	"home": ["Highlights", "Upcoming events", "Why join", "Discover Frappe", "Past events", "Speakers", "Partners", "FAQ", "Call to action"],
+	"home": ["Highlights", "Upcoming events", "Why join", "Discover Frappe", "Past events", "Partners", "FAQ", "Call to action"],
 	"products": ["About", "Frappe apps", "Community apps", "FAQ", "Call to action"],
 	"events": ["Upcoming events", "Past events", "Call to action"],
-	"speakers": ["Speakers", "Call to action"],
 	"partners": ["Partners", "Call to action"],
 	"about": ["About", "Discover Frappe", "Why join", "FAQ", "Call to action"],
 	"custom": ["About", "FAQ", "Call to action"],

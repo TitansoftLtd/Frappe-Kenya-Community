@@ -63,6 +63,9 @@ _rebuild = {
 	"on_trash": "frappe_kenya.website.data.on_buzz_change",
 	"after_rename": "frappe_kenya.website.data.on_buzz_change",
 }
+# The speakers page was removed: speakers are shown on their event's page.
+website_redirects = [{"source": "/speakers", "target": "/events"}]
+
 doc_events = {
 	"Buzz Event": {**_rebuild, "validate": "frappe_kenya.website.buzz.check_photos"},
 	"Speaker Profile": _rebuild,

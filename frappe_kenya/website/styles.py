@@ -193,8 +193,6 @@ a.fk-card:hover,.fk-speaker:hover{transform:translateY(-4px);border-color:rgba(2
 .fk-initials::before{z-index:-2}
 .fk-initials::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#F3F8FE;border:4px solid #ffffff;z-index:-1}
 .fk-company{display:inline-flex;padding:4px 12px;border-radius:999px;background:rgba(2,137,247,.1);color:#0270C9;font-size:13px;font-weight:700}
-.fk-spoke{font-size:13.5px;font-weight:600;color:#0270C9;text-decoration:none;line-height:1.4}
-.fk-spoke:hover{text-decoration:underline}
 /* Partner logos. */
 .fk-logo{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:220px;height:116px;padding:18px 22px;box-sizing:border-box;background:#ffffff;border:1px solid #E3E8EF;border-radius:18px;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 @media (max-width:576px){.fk-logo{width:calc(50% - 8px);height:96px;padding:14px}}
