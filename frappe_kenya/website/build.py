@@ -313,7 +313,7 @@ def hero(p):
 		"  div $wrap {display:flex;align-items:center;gap:56px;position:relative;z-index:1} t{flex-direction:column;align-items:flex-start;gap:36px}",
 		"    div $stack {flex:1;gap:18px;align-items:center;text-align:center;max-width:860px;margin:0 auto}" if not image else "    div $stack {flex:1.1;gap:18px}",
 		*([f"      p.fk-pill {t(p['eyebrow'])} $eyebrow"] if p.get("eyebrow") else []),
-		f"      h1 {t(p['h1'])} {{font-family:Poppins;font-size:50px;letter-spacing:-.02em;font-weight:700;line-height:1.1;color:{INK}}} t{{font-size:40px}} m{{font-size:32px}}",
+		*([f"      h1 {t(p['h1'])} {{font-family:Poppins;font-size:50px;letter-spacing:-.02em;font-weight:700;line-height:1.1;color:{INK}}} t{{font-size:40px}} m{{font-size:32px}}"] if p["h1"] else []),
 		*[f"      p {t(text)} $lead" for text in d.paragraphs(p["lead"])],
 	]
 	if image:
@@ -743,10 +743,9 @@ def chosen_sections(route, page):
 ROTATION_ROWS = 4
 
 
-def app_rotation(apps, event, level=2):
-	"""Rows of app tiles sliding past, each row the other way, and a card for the next (or latest)
-	event below them. Each row holds its apps twice, so the slide loops without a gap; the second
-	copy is hidden from screen readers and the keyboard."""
+def app_rotation(apps, level=2):
+	"""Rows of app tiles sliding past, each row the other way. Each row holds its apps twice, so the
+	slide loops without a gap; the second copy is hidden from screen readers and the keyboard."""
 	rows = ["div.fk-rot-wrap {display:flex;flex-direction:column;gap:22px;min-width:0}", "  div.fk-rot"]
 	for index in range(ROTATION_ROWS):
 		chunk = apps[index::ROTATION_ROWS]
@@ -758,14 +757,6 @@ def app_rotation(apps, event, level=2):
 				hidden = " aria-hidden=true tabindex=-1" if copy else ""
 				tag = f"a.fk-rot-tile [href={q(a.link)}{new_tab(a.link)}{hidden}]" if a.link else f"div.fk-rot-tile{' [aria-hidden=true]' if copy else ''}"
 				rows += [f"        {tag}", f"          {app_logo(a, 44)}", f"          span {t(a.app_name)}"]
-	if event:
-		label = S("spotlight_badge") if event.upcoming else S("latest_event_badge")
-		rows += [
-			f"  a.fk-float [href={q(event.href)}]",
-			f"    span.fk-float-label {t(label)}",
-			f"    span.fk-float-title {t(event.title)}",
-			f"    span.fk-float-date {t(event.date)}",
-		]
 	return indent(rows, level)
 
 
@@ -781,18 +772,28 @@ def home_hero(p):
 	rows = [
 		f"section.fk-hero $section {{background:{TINT};padding:72px 0}} t{{padding:52px 0}} m{{padding:36px 0}} // Hero",
 		"  div $wrap {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;position:relative;z-index:1} t{grid-template-columns:minmax(0,1fr);gap:40px}",
-		"    div.fk-hero-text $stack {gap:20px}",
-		*([f"      p.fk-pill {t(p['eyebrow'])} $eyebrow"] if p.get("eyebrow") else []),
-		f"      h1 {t(p['h1'])} {{font-family:Poppins;font-size:56px;letter-spacing:-.02em;font-weight:700;line-height:1.08;color:{INK}}} t{{font-size:44px}} m{{font-size:34px}}",
+		# Without a heading, the label is the page's heading and the text is centred under it.
+		*(
+			[
+				"    div.fk-hero-text $stack {gap:20px}",
+				*([f"      p.fk-pill {t(p['eyebrow'])} $eyebrow"] if p.get("eyebrow") else []),
+				f"      h1 {t(p['h1'])} {{font-family:Poppins;font-size:56px;letter-spacing:-.02em;font-weight:700;line-height:1.08;color:{INK}}} t{{font-size:44px}} m{{font-size:34px}}",
+			]
+			if p["h1"]
+			else [
+				"    div.fk-hero-text.fk-hero-text-centre $stack {gap:22px;align-items:center;text-align:center}",
+				f"      h1.fk-pill {t(p.get('eyebrow') or info.name)} $eyebrow {{font-size:15px;padding:9px 18px 9px 14px}}",
+			]
+		),
 		*[f"      p {t(text)} $lead" for text in d.paragraphs(p["lead"])],
-		"      div {display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}",
+		"      div {display:flex;flex-wrap:wrap;gap:12px;margin-top:6px" + ("" if p["h1"] else ";justify-content:center") + "}",
 		*[f"        {button(label, href, primary)}" for label, href, primary in buttons if href],
 	]
 	apps = [a for a in d.apps() + d.apps(community=True)]
 	if len(apps) >= 8:
 		# The apps go first, so they sit on the left; the text column keeps its place on small screens.
 		rows[1] = rows[1].replace("minmax(0,1.1fr) minmax(0,1fr)", "minmax(0,1fr) minmax(0,1.05fr)")
-		rows[2:2] = app_rotation(apps, e or next(iter(d.past_events()), None))
+		rows[2:2] = app_rotation(apps)
 	elif e:
 		register = e.links.register
 		rows += [

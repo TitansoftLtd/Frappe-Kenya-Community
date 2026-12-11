@@ -145,7 +145,7 @@ a.fk-card:hover,.fk-speaker:hover{transform:translateY(-4px);border-color:rgba(2
 /* Top of the page: soft blue light and a dotted grid. */
 .fk-hero{position:relative;overflow:hidden;background:radial-gradient(760px 420px at 8% 0%,rgba(2,137,247,.16),transparent 60%),radial-gradient(760px 420px at 96% 10%,rgba(2,137,247,.12),transparent 60%),linear-gradient(180deg,#F3F8FE 0%,rgba(2,137,247,.08) 100%)!important}
 .fk-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(2,112,201,.15) 1.2px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:linear-gradient(to right,#000,rgba(17,24,39,.2) 50%,#000);mask-image:linear-gradient(to right,#000,rgba(17,24,39,.2) 50%,#000)}
-.fk-hero-centre .fk-pill{align-self:center}
+.fk-hero-centre .fk-pill,.fk-hero-text-centre .fk-pill{align-self:center}
 .fk-pill{display:inline-flex!important;align-items:center;gap:8px;align-self:flex-start;padding:7px 14px 7px 12px;border-radius:999px;background:#ffffff;border:1px solid rgba(2,137,247,.22);box-shadow:0 4px 14px -8px rgba(2,112,201,.35)}
 .fk-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#0289F7;box-shadow:0 0 0 4px rgba(2,137,247,.18)}
 .fk-hero-img,.fk-cover{box-shadow:0 40px 80px -36px rgba(17,24,39,.5)}
@@ -169,7 +169,6 @@ a.fk-card:hover,.fk-speaker:hover{transform:translateY(-4px);border-color:rgba(2
 .fk-rot-tile:hover{border-color:#0270C9;transform:translateY(-2px)}
 .fk-rot-tile img{border-radius:10px}
 .fk-rot-tile .fk-app-ico{width:44px;height:44px;border-radius:11px}
-.fk-rot-wrap .fk-float{position:relative;left:auto;bottom:auto;align-self:center;max-width:340px}
 .fk-rot-wrap{animation:fk-up 1s cubic-bezier(.2,.7,.2,1) .25s both}
 @media (max-width:1023px){.fk-rot-wrap{order:2}}
 @media (prefers-reduced-motion: reduce){.fk-rot-track{animation:none}.fk-rot-row{overflow-x:auto}}
