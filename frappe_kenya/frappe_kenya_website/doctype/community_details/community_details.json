@@ -12,6 +12,7 @@
   "description",
   "section_logo_and_icons",
   "logo",
+  "logo_on_dark",
   "show_name_in_header",
   "column_logo",
   "favicon",
@@ -104,14 +105,21 @@
   {
    "fieldname": "logo",
    "fieldtype": "Attach Image",
-   "label": "Logo Mark",
-   "description": "A square mark, shown left of the community name in the header and footer. Upload as a public file."
+   "label": "Logo",
+   "description": "Shown in the header. A full logo with the name in it, or a square mark with Show the Name ticked. Upload as a public file."
+  },
+  {
+   "fieldname": "logo_on_dark",
+   "fieldtype": "Attach Image",
+   "label": "Logo on Dark Backgrounds",
+   "description": "Shown in the dark footer. Leave empty to use the logo above."
   },
   {
    "fieldname": "show_name_in_header",
    "fieldtype": "Check",
    "label": "Show the Name Beside the Logo",
-   "default": "1"
+   "default": "0",
+   "description": "Tick when the logo is only a mark, without the name."
   },
   {
    "fieldname": "column_logo",

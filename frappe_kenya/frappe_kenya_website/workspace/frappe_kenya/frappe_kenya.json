@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"fk-nc-0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Events on Website\", \"col\": 4}}, {\"id\": \"fk-nc-1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Speakers on Website\", \"col\": 4}}, {\"id\": \"fk-nc-2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Partners on Website\", \"col\": 4}}, {\"id\": \"fk-sp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"fk-head\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Website content</b></span>\", \"col\": 12}}, {\"id\": \"fk-sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Events\", \"col\": 4}}, {\"id\": \"fk-sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Speakers\", \"col\": 4}}, {\"id\": \"fk-sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Partners\", \"col\": 4}}, {\"id\": \"fk-sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pages\", \"col\": 4}}, {\"id\": \"fk-sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Community Details\", \"col\": 4}}, {\"id\": \"fk-sc-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"View Website\", \"col\": 4}}, {\"id\": \"fk-sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"fk-head2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>All links</b></span>\", \"col\": 12}}, {\"id\": \"fk-card-0\", \"type\": \"card\", \"data\": {\"card_name\": \"Events and People\", \"col\": 4}}, {\"id\": \"fk-card-1\", \"type\": \"card\", \"data\": {\"card_name\": \"Website\", \"col\": 4}}, {\"id\": \"fk-card-2\", \"type\": \"card\", \"data\": {\"card_name\": \"Builder\", \"col\": 4}}]",
+ "content": "[{\"id\": \"fk-nc-0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Events on Website\", \"col\": 4}}, {\"id\": \"fk-nc-1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Speakers on Website\", \"col\": 4}}, {\"id\": \"fk-nc-2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Partners on Website\", \"col\": 4}}, {\"id\": \"fk-sp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"fk-head\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Website content</b></span>\", \"col\": 12}}, {\"id\": \"fk-sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Events\", \"col\": 4}}, {\"id\": \"fk-sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Speakers\", \"col\": 4}}, {\"id\": \"fk-sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Partners\", \"col\": 4}}, {\"id\": \"fk-sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Frappe Apps\", \"col\": 4}}, {\"id\": \"fk-sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pages\", \"col\": 4}}, {\"id\": \"fk-sc-5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Community Details\", \"col\": 4}}, {\"id\": \"fk-sc-6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"View Website\", \"col\": 4}}, {\"id\": \"fk-sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"fk-head2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>All links</b></span>\", \"col\": 12}}, {\"id\": \"fk-card-0\", \"type\": \"card\", \"data\": {\"card_name\": \"Events and People\", \"col\": 4}}, {\"id\": \"fk-card-1\", \"type\": \"card\", \"data\": {\"card_name\": \"Website\", \"col\": 4}}, {\"id\": \"fk-card-2\", \"type\": \"card\", \"data\": {\"card_name\": \"Builder\", \"col\": 4}}]",
  "creation": "2026-12-11 09:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -57,7 +57,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Website",
-   "link_count": 3,
+   "link_count": 5,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -68,6 +68,28 @@
    "label": "Community Page",
    "link_count": 0,
    "link_to": "Community Page",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Community App",
+   "link_count": 0,
+   "link_to": "Community App",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Community App Category",
+   "link_count": 0,
+   "link_to": "Community App Category",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -190,6 +212,14 @@
    "doc_view": "List",
    "label": "Partners",
    "link_to": "Community Partner",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Frappe Apps",
+   "link_to": "Community App",
    "stats_filter": "[]",
    "type": "DocType"
   },

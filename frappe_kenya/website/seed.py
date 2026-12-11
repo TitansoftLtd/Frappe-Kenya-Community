@@ -1,5 +1,5 @@
 """Fill the website's doctypes with their first content from seed.json: Community Details, the
-Community Pages, partners, speakers and events.
+Community Pages, the Frappe apps, partners, speakers and events.
 
 Runs on install. Records that already exist are left alone, so edits made in the desk are never
 overwritten; after this, change the website's content in the desk, not here. To add records from a
@@ -17,6 +17,8 @@ from frappe_kenya.website.data import APP, APP_FILES
 
 # (doctype, field that identifies a record, seed.json key), in the order links need them created.
 RECORDS = [
+	("Community App Category", "category_name", "app_categories"),
+	("Community App", "app_name", "apps"),
 	("Community Page", "route", "pages"),
 	("Community Partner", "organisation_name", "partners"),
 	("Community Speaker", "full_name", "speakers"),

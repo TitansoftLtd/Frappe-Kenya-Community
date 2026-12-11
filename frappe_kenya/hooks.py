@@ -11,7 +11,7 @@ required_apps = ["builder"]
 # Frappe Kenya on the apps screen opens its workspace, whose sidebar lists the website's doctypes
 # (see frappe_kenya_website/sidebar and dock/).
 app_home = "/desk/frappe-kenya"
-app_logo_url = "/assets/frappe_kenya/images/logo-mark.svg"
+app_logo_url = "/assets/frappe_kenya/images/brand/fkc-icon-blue-tile.svg"
 
 # The workspace's number cards live in frappe_kenya_website/number_card; Frappe only imports that
 # folder when an app names it here.
@@ -20,7 +20,7 @@ importable_doctypes = ["Number Card"]
 add_to_apps_screen = [
 	{
 		"name": "frappe_kenya",
-		"logo": "/assets/frappe_kenya/images/logo-mark.svg",
+		"logo": "/assets/frappe_kenya/images/brand/fkc-icon-blue-tile.svg",
 		"title": "Frappe Kenya",
 		"route": "/desk/frappe-kenya",
 		"has_permission": "frappe_kenya.api.has_app_permission",

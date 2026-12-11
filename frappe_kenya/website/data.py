@@ -93,6 +93,22 @@ def paragraphs(text):
 	return [p.strip() for p in re.split(r"\n\s*\n", text or "") if p.strip()]
 
 
+def menu(rows):
+	"""[(label, link, [(label, link), …])]: the main menu, each item with the items Shown Under it.
+	An item Shown Under a label that is not in the menu stays on its own."""
+	tops = [r for r in rows if not (r.get("shown_under") or "").strip()]
+	labels = {r.label.strip().lower() for r in tops}
+	under = {}
+	for r in rows:
+		parent = (r.get("shown_under") or "").strip().lower()
+		if parent and parent in labels:
+			under.setdefault(parent, []).append((r.label, r.link))
+		elif parent:
+			tops.append(r)  # its parent is gone: keep it reachable
+	tops.sort(key=lambda r: r.idx)
+	return [(r.label, r.link, under.get(r.label.strip().lower(), [])) for r in tops]
+
+
 def details():
 	"""The community's details from the Community Details record, with the forms the pages need."""
 	doc = frappe.get_cached_doc("Community Details")
@@ -103,6 +119,7 @@ def details():
 		footer_blurb=doc.footer_blurb,
 		description=doc.description,
 		logo=doc.logo or None,
+		logo_on_dark=doc.logo_on_dark or doc.logo or None,
 		show_name=bool(doc.show_name_in_header),
 		favicon=doc.favicon or None,
 		share_image=doc.share_image or None,
@@ -115,7 +132,7 @@ def details():
 		propose_event_link=(doc.propose_event_link or "").strip() or None,
 		sponsor_link=(doc.sponsor_link or "").strip() or None,
 		speak_link=(doc.speak_link or "").strip() or None,
-		nav=[(r.label, r.link) for r in doc.menu_items],
+		nav=menu(doc.menu_items),
 		# {menu link: addresses that highlight it}, for site.js
 		nav_highlight={r.link: [r.link, *lines(r.highlight_for)] for r in doc.menu_items},
 		footer_links=[(r.label, r.link) for r in doc.footer_links],
@@ -338,6 +355,32 @@ def partners(partner_type=None):
 	"""Organisations shown on the Partners page, in Sort Order; of one type with `partner_type`."""
 	filters = {"partner_type": partner_type} if partner_type else {}
 	return [partner(r.name) for r in _visible("Community Partner", ["name"], filters)]
+
+
+# ---------------------------------------------------------------- apps
+
+
+def apps(community=False, featured=False):
+	"""Community Apps shown on the website: the Frappe apps, or with `community` those the community
+	built; with `featured` only those ticked for the home page."""
+	filters = {"built_by_community": 1 if community else 0}
+	if featured:
+		filters["featured"] = 1
+	rows = _visible("Community App", ["app_name", "category", "app_link", "summary", "built_by", "logo", "icon"], filters)
+	for row in rows:
+		row.logo = row.logo or None
+		row.link = row.app_link or None
+		row.external = bool(row.link and row.link.startswith("http"))
+	return rows
+
+
+def app_groups():
+	"""[(category, apps)] of the Frappe apps in category order; apps without a category come last."""
+	items = apps()
+	order = frappe.get_all("Community App Category", order_by="sort_order asc, creation asc", pluck="name")
+	groups = [(name, [a for a in items if a.category == name]) for name in order]
+	groups.append((None, [a for a in items if a.category not in order]))
+	return [(name, rows) for name, rows in groups if rows]
 
 
 # ---------------------------------------------------------------- events

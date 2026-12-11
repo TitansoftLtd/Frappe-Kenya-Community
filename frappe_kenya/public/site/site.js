@@ -5,11 +5,25 @@
 	var sections = window.fkNav || {};
 	document.addEventListener("DOMContentLoaded", function () {
 		var path = location.pathname.replace(/\/+$/, "") || "/";
-		document.querySelectorAll(".fk-nav > a").forEach(function (link) {
+		document.querySelectorAll(".fk-nav > a, .fk-drop > a, .fk-menu-link").forEach(function (link) {
 			var prefixes = sections[link.getAttribute("href")] || [];
 			var on = prefixes.some(function (p) { return path === p || (p !== "/" && path.indexOf(p + "/") === 0); });
 			link.classList.toggle("fk-active", on);
 			if (on) link.setAttribute("aria-current", "page");
+		});
+	});
+	// Products panel: pointing at a button shows its apps; clicking it opens that part of the Products page.
+	document.addEventListener("DOMContentLoaded", function () {
+		document.querySelectorAll(".fk-mega-tab").forEach(function (tab) {
+			var show = function () {
+				var mega = tab.closest(".fk-mega");
+				mega.querySelectorAll(".fk-mega-tab").forEach(function (t) { t.classList.toggle("fk-on", t === tab); });
+				mega.querySelectorAll("[data-fk-pane]").forEach(function (pane) {
+					pane.classList.toggle("fk-off", pane.getAttribute("data-fk-pane") !== tab.getAttribute("data-fk-tab"));
+				});
+			};
+			tab.addEventListener("mouseenter", show);
+			tab.addEventListener("focus", show);
 		});
 	});
 	// Announcement bar: shown only between its Show From and Show Until days (the visitor's own date).

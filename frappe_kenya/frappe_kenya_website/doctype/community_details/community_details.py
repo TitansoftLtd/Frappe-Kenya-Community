@@ -7,4 +7,4 @@ from frappe_kenya.website.records import CommunityRecord
 
 
 class CommunityDetails(CommunityRecord, Document):
-	image_fields = ("logo", "favicon", "share_image")
+	image_fields = ("logo", "logo_on_dark", "favicon", "share_image")

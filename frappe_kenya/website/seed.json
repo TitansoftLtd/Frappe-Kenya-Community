@@ -2,12 +2,12 @@
  "details": {
   "community_name": "Frappe Kenya Community",
   "short_name": "Frappe Kenya",
-  "tagline": "Kenya's open-source ERPNext and Frappe community",
-  "footer_blurb": "A volunteer-run community for everyone who builds, implements and runs businesses on Frappe and ERPNext in Kenya. Meetups, conferences and webinars, open to all.",
-  "description": "The Frappe Kenya Community brings developers, ERP consultants and businesses using Frappe and ERPNext together through meetups, conferences and webinars.",
-  "logo": "/assets/frappe_kenya/images/logo-mark.svg",
-  "show_name_in_header": 1,
-  "favicon": "/assets/frappe_kenya/images/logo-mark.svg",
+  "tagline": "The Frappe and ERPNext community in Kenya and across Africa",
+  "footer_blurb": "A volunteer-run community for everyone who builds, implements and runs businesses on Frappe and ERPNext, in Kenya and across Africa. Meetups, conferences and webinars, open to all.",
+  "description": "The Frappe Kenya Community brings Frappe and ERPNext to Kenya and Africa: meetups, conferences and webinars for developers, ERP consultants and the businesses that run on open-source software.",
+  "logo": "/assets/frappe_kenya/images/brand/fkc-logo-blue-tile.svg",
+  "show_name_in_header": 0,
+  "favicon": "/assets/frappe_kenya/images/brand/fkc-icon-blue-tile.svg",
   "share_image": "/assets/frappe_kenya/images/og-share.jpg",
   "city": "Nairobi",
   "country": "Kenya",
@@ -20,11 +20,27 @@
    },
    {
     "label": "Events",
-    "link": "/events"
+    "link": "/events",
+    "highlight_for": "/speakers"
+   },
+   {
+    "label": "Upcoming events",
+    "link": "/events#upcoming",
+    "shown_under": "Events"
+   },
+   {
+    "label": "Past events",
+    "link": "/events#past",
+    "shown_under": "Events"
    },
    {
     "label": "Speakers",
-    "link": "/speakers"
+    "link": "/speakers",
+    "shown_under": "Events"
+   },
+   {
+    "label": "Products",
+    "link": "/products"
    },
    {
     "label": "Partners",
@@ -45,6 +61,10 @@
     "link": "/events#past"
    },
    {
+    "label": "Frappe products",
+    "link": "/products"
+   },
+   {
     "label": "Speakers",
     "link": "/speakers"
    },
@@ -58,15 +78,15 @@
    }
   ],
   "social_links": [],
-  "primary_color": "#0270C9",
-  "accent_color": "#0289F7",
-  "heading_color": "#111827",
+  "primary_color": "#0289F7",
+  "accent_color": "#0270C9",
+  "heading_color": "#171717",
   "text_color": "#4B5563",
   "border_color": "#E3E8EF",
   "tint_color": "#F3F8FE",
   "heading_font": "Poppins",
   "body_font": "Open Sans",
-  "llms_summary": "The Frappe Kenya Community is a volunteer-run community in Nairobi, Kenya, for developers, ERP consultants and businesses that use the open-source Frappe framework and ERPNext. It runs meetups, conferences and webinars on ERPNext, Frappe HR and payroll, Kenyan compliance and other Frappe apps.",
+  "llms_summary": "The Frappe Kenya Community is a volunteer-run community based in Nairobi, Kenya, for developers, ERP consultants and businesses in Kenya and across Africa that use the open-source Frappe Framework, ERPNext and the other Frappe apps. It runs meetups, conferences and webinars, and its website introduces the Frappe products (ERPNext, Frappe HR, CRM, Helpdesk, Lending, Insights, Builder and more) to new users.",
   "robots_txt": "User-agent: *\nAllow: /\nDisallow: /app\nDisallow: /desk\nDisallow: /api\nDisallow: /login\nDisallow: /update-password\nDisallow: /private\nDisallow: /builder\n\nSitemap: {url}/sitemap.xml\n",
   "shared_texts": [
    {
@@ -262,7 +282,7 @@
    {
     "text_key": "why_lead",
     "description": "Why join section: text",
-    "text": "{community} brings together everyone who builds, implements and runs businesses on Frappe and ERPNext in Kenya."
+    "text": "{community} brings together everyone who builds, implements and runs businesses on Frappe and ERPNext, in Kenya and across Africa."
    },
    {
     "text_key": "about_eyebrow",
@@ -513,17 +533,128 @@
     "text_key": "more_events_title",
     "description": "Event pages: heading over other events",
     "text": "You might also like"
+   },
+   {
+    "text_key": "discover_eyebrow",
+    "description": "Discover Frappe section: label",
+    "text": "Discover Frappe"
+   },
+   {
+    "text_key": "discover_title",
+    "description": "Discover Frappe section: heading",
+    "text": "Open-source software for every part of a business"
+   },
+   {
+    "text_key": "discover_lead",
+    "description": "Discover Frappe section: text",
+    "text": "Frappe makes ERPNext and a family of open-source apps on one framework: accounting, stock, HR and payroll, sales, support and more. They are free to use, and businesses across Kenya and Africa already run on them."
+   },
+   {
+    "text_key": "discover_button",
+    "description": "Discover Frappe section: button to the Products page",
+    "text": "Explore all Frappe products"
+   },
+   {
+    "text_key": "apps_eyebrow",
+    "description": "Frappe apps section: label",
+    "text": "Frappe products"
+   },
+   {
+    "text_key": "apps_title",
+    "description": "Frappe apps section: heading",
+    "text": "The Frappe app family"
+   },
+   {
+    "text_key": "apps_lead",
+    "description": "Frappe apps section: text",
+    "text": "Every app is open source and built on the Frappe Framework, so they can run side by side on one site and share the same data, users and permissions."
+   },
+   {
+    "text_key": "app_link",
+    "description": "App card: link to a page of this site",
+    "text": "Learn more →"
+   },
+   {
+    "text_key": "app_link_external",
+    "description": "App card: link to another website",
+    "text": "Learn more ↗"
+   },
+   {
+    "text_key": "app_built_by",
+    "description": "App card: who built a community app ({maker})",
+    "text": "By {maker}"
+   },
+   {
+    "text_key": "community_apps_eyebrow",
+    "description": "Community apps section: label",
+    "text": "Built in Africa"
+   },
+   {
+    "text_key": "community_apps_title",
+    "description": "Community apps section: heading",
+    "text": "Custom solutions"
+   },
+   {
+    "text_key": "community_apps_lead",
+    "description": "Community apps section: text",
+    "text": "Apps that companies in the {community} have built on Frappe for businesses in Kenya and across Africa: tax compliance, payments, point of sale, farming, biometric attendance and more."
+   },
+   {
+    "text_key": "community_apps_empty_title",
+    "description": "Community apps section: heading while there are none",
+    "text": "Built something on Frappe?"
+   },
+   {
+    "text_key": "community_apps_empty_text",
+    "description": "Community apps section: text while there are none",
+    "text": "Show your app at a meetup or webinar and we will list it here, so businesses and developers across Africa can find it."
+   },
+   {
+    "text_key": "community_apps_button",
+    "description": "Community apps section: button",
+    "text": "Share your app"
+   },
+   {
+    "text_key": "menu_eyebrow",
+    "description": "Products menu panel: label",
+    "text": "Frappe ecosystem"
+   },
+   {
+    "text_key": "menu_title",
+    "description": "Products menu panel: heading",
+    "text": "Open-source apps for every business"
+   },
+   {
+    "text_key": "menu_text",
+    "description": "Products menu panel: text",
+    "text": "ERPNext, HR, CRM, Helpdesk, Lending and more, plus ecosystem apps built across Africa."
+   },
+   {
+    "text_key": "menu_button",
+    "description": "Products menu panel: button",
+    "text": "Explore Frappe products →"
+   },
+   {
+    "text_key": "community_apps_more",
+    "description": "Custom solutions section: line under the apps",
+    "text": "Built an app on Frappe? Show it at a meetup and we will list it here."
+   },
+   {
+    "text_key": "menu_eco_button",
+    "description": "Products menu panel: button that shows the ecosystem apps",
+    "text": "Explore Ecosystem Apps →"
    }
-  ]
+  ],
+  "logo_on_dark": "/assets/frappe_kenya/images/brand/fkc-logo-blue-tile-for-dark-backgrounds.svg"
  },
  "pages": [
   {
    "route": "home",
-   "page_title": "{community} | ERPNext and Frappe meetups, conferences and webinars",
-   "meta_description": "Meetups, conferences and webinars for developers, ERP consultants and businesses using Frappe and ERPNext in Kenya. See what's coming up and join in.",
+   "page_title": "{community} | Frappe and ERPNext in Kenya and Africa",
+   "meta_description": "The Frappe and ERPNext community in Kenya and across Africa. Discover the open-source Frappe apps and join our meetups, conferences and webinars.",
    "eyebrow": "Frappe Kenya Community",
-   "heading": "Where Kenya's Frappe and ERPNext builders meet",
-   "lead": "Meetups, conferences and webinars for developers, consultants and the businesses that run on open-source ERP. Learn what others have built, share your own, and meet the people behind it.",
+   "heading": "Frappe and ERPNext, in Kenya and across Africa",
+   "lead": "Meet the developers, consultants and businesses that run on Frappe's open-source apps. Discover what ERPNext, Frappe HR, CRM and the rest of the family can do, learn from people who use them every day, and share what you build.",
    "hero_image": "/assets/frappe_kenya/images/events/frappe-kenya-community-meetup.webp",
    "hero_image_alt": "Members of the Frappe Kenya Community at a meetup in Nairobi",
    "highlights": [
@@ -572,6 +703,14 @@
    ],
    "faqs": [
     {
+     "question": "What is Frappe?",
+     "answer": "Frappe is the company and the open-source Frappe Framework behind ERPNext, Frappe HR, CRM, Helpdesk and many more apps. The framework is written in Python and JavaScript, and businesses and developers use it to build their own apps too."
+    },
+    {
+     "question": "Are ERPNext and the Frappe apps free?",
+     "answer": "Yes. They are open source, so anyone can download, use and change them without licence fees. You only pay for the hosting, implementation or support you choose, from Frappe Cloud, a partner or your own team."
+    },
+    {
      "question": "Who are the events for?",
      "answer": "Anyone who builds, implements or uses Frappe and ERPNext: developers, ERP consultants, finance and operations teams, business owners and students who are curious about open-source ERP."
     },
@@ -596,8 +735,99 @@
    "meta_description": "Upcoming and past meetups, conferences and webinars from the Frappe Kenya Community, on ERPNext, Frappe HR, compliance and more.",
    "eyebrow": "Events",
    "heading": "Meetups, conferences and webinars",
-   "lead": "Meetups, conferences and webinars from our community, in Nairobi and online.",
+   "lead": "Meetups, conferences and webinars from our community, in Nairobi, across Africa and online.",
    "texts": []
+  },
+  {
+   "route": "products",
+   "page_title": "Frappe products: ERPNext, Frappe HR, CRM and more | {community}",
+   "meta_description": "Discover the open-source Frappe products: ERPNext, Frappe HR, CRM, Helpdesk, Lending, Insights, Builder and the Frappe Framework, used by businesses in Kenya and across Africa.",
+   "eyebrow": "Frappe products",
+   "heading": "Open-source apps that run whole businesses",
+   "lead": "ERPNext and the Frappe apps cover accounting, stock, manufacturing, HR and payroll, sales, support and more. All of them are open source, built on the Frappe Framework, and supported by a growing community in Kenya and across Africa.",
+   "sections": [
+    {
+     "section": "About"
+    },
+    {
+     "section": "Frappe apps"
+    },
+    {
+     "section": "Community apps"
+    },
+    {
+     "section": "FAQ"
+    },
+    {
+     "section": "Call to action"
+    }
+   ],
+   "cards": [
+    {
+     "card_title": "Open source, no licence fees",
+     "description": "Download, use and change every app freely. Your money goes to the implementation, hosting and support you choose, not to per-user licences.",
+     "icon": "shield"
+    },
+    {
+     "card_title": "One platform, many apps",
+     "description": "Accounting, HR, CRM and support share one site, one login and one set of data, so teams stop copying figures between systems.",
+     "icon": "layers"
+    },
+    {
+     "card_title": "Built to be changed",
+     "description": "Add fields, forms, reports, workflows and print formats from the browser, or build whole new apps on the Frappe Framework.",
+     "icon": "code"
+    },
+    {
+     "card_title": "Your data, your hosting",
+     "description": "Run it on your own server, on Frappe Cloud or with a local partner, and keep full control of your data.",
+     "icon": "database"
+    },
+    {
+     "card_title": "Ready for local needs",
+     "description": "Multi-currency accounting, taxes and payroll you can set up for your country, with apps from Kenyan partners for KRA eTIMS, M-Pesa and statutory payroll.",
+     "icon": "pin"
+    },
+    {
+     "card_title": "A community to lean on",
+     "description": "Developers, consultants and users across Africa and the world answer questions, share apps and improve the code together.",
+     "icon": "users"
+    }
+   ],
+   "faqs": [
+    {
+     "question": "What is Frappe?",
+     "answer": "Frappe is the company and the open-source Frappe Framework behind ERPNext, Frappe HR, CRM, Helpdesk and many more apps. The framework is written in Python and JavaScript, and businesses and developers use it to build their own apps too."
+    },
+    {
+     "question": "Are ERPNext and the Frappe apps free?",
+     "answer": "Yes. They are open source, so anyone can download, use and change them without licence fees. You only pay for the hosting, implementation or support you choose, from Frappe Cloud, a partner or your own team."
+    },
+    {
+     "question": "Where can I run ERPNext and the Frappe apps?",
+     "answer": "On your own server, installed with Bench, the command-line tool for Frappe sites; on Frappe Cloud, the managed hosting from the team behind Frappe; or with an implementation partner who hosts it for you."
+    },
+    {
+     "question": "Does ERPNext work for businesses in Kenya?",
+     "answer": "Yes. ERPNext handles multi-currency accounting, taxes and payroll that you set up for your country, and Kenyan partners build and maintain apps for KRA eTIMS, M-Pesa payments and statutory payroll."
+    },
+    {
+     "question": "How do I start learning Frappe?",
+     "answer": "Try the free courses on Frappe School and the documentation at docs.frappe.io, ask questions on the Frappe Forum, and come to one of our meetups or webinars to learn from people who use it every day."
+    }
+   ],
+   "texts": [
+    {
+     "text_key": "about_eyebrow",
+     "description": "About section: label",
+     "text": "Why Frappe"
+    },
+    {
+     "text_key": "about_title",
+     "description": "About section: heading",
+     "text": "Why businesses across Africa choose Frappe"
+    }
+   ]
   },
   {
    "route": "speakers",
@@ -620,10 +850,10 @@
   {
    "route": "about",
    "page_title": "About | {community}",
-   "meta_description": "The Frappe Kenya Community is a volunteer-run community for people who build and use Frappe and ERPNext in Kenya.",
+   "meta_description": "The Frappe Kenya Community is a volunteer-run community for people who build and use Frappe and ERPNext in Kenya and across Africa.",
    "eyebrow": "About",
-   "heading": "A community for open-source ERP in Kenya",
-   "lead": "We bring together the people who build, implement and use Frappe and ERPNext, so that knowledge is shared and every business can benefit from open-source software.",
+   "heading": "Bringing Frappe to Kenya and Africa",
+   "lead": "We bring together the people who build, implement and use Frappe and ERPNext, so that knowledge is shared and every business in Kenya and across Africa can benefit from open-source software.",
    "cards": [
     {
      "card_title": "What we do",
@@ -655,6 +885,14 @@
    ],
    "faqs": [
     {
+     "question": "What is Frappe?",
+     "answer": "Frappe is the company and the open-source Frappe Framework behind ERPNext, Frappe HR, CRM, Helpdesk and many more apps. The framework is written in Python and JavaScript, and businesses and developers use it to build their own apps too."
+    },
+    {
+     "question": "Are ERPNext and the Frappe apps free?",
+     "answer": "Yes. They are open source, so anyone can download, use and change them without licence fees. You only pay for the hosting, implementation or support you choose, from Frappe Cloud, a partner or your own team."
+    },
+    {
      "question": "Who are the events for?",
      "answer": "Anyone who builds, implements or uses Frappe and ERPNext: developers, ERP consultants, finance and operations teams, business owners and students who are curious about open-source ERP."
     },
@@ -674,6 +912,9 @@
    "sections": [
     {
      "section": "About"
+    },
+    {
+     "section": "Discover Frappe"
     },
     {
      "section": "FAQ"
@@ -914,6 +1155,436 @@
      "partner": "Navari"
     }
    ]
+  }
+ ],
+ "app_categories": [
+  {
+   "category_name": "Business apps",
+   "sort_order": 0
+  },
+  {
+   "category_name": "Developer tools",
+   "sort_order": 1
+  },
+  {
+   "category_name": "Hosting and tools",
+   "sort_order": 2
+  },
+  {
+   "category_name": "Libraries",
+   "sort_order": 3
+  },
+  {
+   "category_name": "Custom Solutions",
+   "sort_order": 4
+  }
+ ],
+ "apps": [
+  {
+   "app_name": "ERPNext",
+   "category": "Business apps",
+   "summary": "Accounting, stock, buying, selling, manufacturing, projects and assets in one open-source ERP.",
+   "app_link": "https://frappe.io/erpnext",
+   "icon": "layers",
+   "featured": 1,
+   "logo": "/assets/frappe_kenya/images/apps/erpnext.png",
+   "sort_order": 0
+  },
+  {
+   "app_name": "Frappe HR",
+   "category": "Business apps",
+   "summary": "Employees, leave, attendance, shifts, expense claims and payroll, from hiring to exit.",
+   "app_link": "https://frappe.io/hr",
+   "icon": "users",
+   "featured": 1,
+   "logo": "/assets/frappe_kenya/images/apps/frappe-hr.png",
+   "sort_order": 1
+  },
+  {
+   "app_name": "Frappe CRM",
+   "category": "Business apps",
+   "summary": "Leads, deals, contacts and follow-ups in a fast, modern sales pipeline.",
+   "app_link": "https://frappe.io/crm",
+   "icon": "trending",
+   "featured": 1,
+   "logo": "/assets/frappe_kenya/images/apps/crm.png",
+   "sort_order": 2
+  },
+  {
+   "app_name": "Helpdesk",
+   "category": "Business apps",
+   "summary": "Customer tickets, service levels and a knowledge base for support teams.",
+   "app_link": "https://frappe.io/helpdesk",
+   "icon": "message",
+   "featured": 1,
+   "logo": "/assets/frappe_kenya/images/apps/helpdesk.png",
+   "sort_order": 3
+  },
+  {
+   "app_name": "Lending",
+   "category": "Business apps",
+   "summary": "Loan applications, disbursements, repayments and interest for lenders, microfinance and SACCOs.",
+   "app_link": "https://frappe.io/lending",
+   "icon": "chart",
+   "featured": 1,
+   "logo": "/assets/frappe_kenya/images/apps/lending.png",
+   "sort_order": 4
+  },
+  {
+   "app_name": "Insights",
+   "category": "Business apps",
+   "summary": "Explore your data with queries and build interactive dashboards, without a separate BI tool.",
+   "app_link": "https://frappe.io/insights",
+   "icon": "chart",
+   "featured": 1,
+   "logo": "/assets/frappe_kenya/images/apps/insights.png",
+   "sort_order": 5
+  },
+  {
+   "app_name": "Learning",
+   "category": "Business apps",
+   "summary": "Build courses, quizzes and certificates to train staff, customers or students online.",
+   "app_link": "https://frappe.io/learning",
+   "icon": "book",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/learning.png",
+   "sort_order": 6
+  },
+  {
+   "app_name": "Gameplan",
+   "category": "Business apps",
+   "summary": "Discussions, tasks and updates for remote teams, written down instead of lost in chat.",
+   "app_link": "https://frappe.io/gameplan",
+   "icon": "message",
+   "featured": 0,
+   "sort_order": 7
+  },
+  {
+   "app_name": "Frappe Books",
+   "category": "Business apps",
+   "summary": "Free desktop accounting for freelancers and small businesses, with invoices and reports that work offline.",
+   "app_link": "https://frappe.io/books",
+   "icon": "book",
+   "featured": 0,
+   "sort_order": 8
+  },
+  {
+   "app_name": "Frappe Framework",
+   "category": "Developer tools",
+   "summary": "The low-code, full-stack Python and JavaScript framework behind ERPNext and every Frappe app.",
+   "app_link": "https://frappe.io/framework",
+   "icon": "code",
+   "featured": 1,
+   "logo": "/assets/frappe_kenya/images/apps/framework.png",
+   "sort_order": 9
+  },
+  {
+   "app_name": "Builder",
+   "category": "Developer tools",
+   "summary": "Design websites and pages visually, connected to your Frappe data. This site is built with it.",
+   "app_link": "https://frappe.io/builder",
+   "icon": "layers",
+   "featured": 1,
+   "logo": "/assets/frappe_kenya/images/apps/builder.png",
+   "sort_order": 10
+  },
+  {
+   "app_name": "Frappe UI",
+   "category": "Developer tools",
+   "summary": "Vue components and utilities for building modern Frappe app interfaces quickly.",
+   "app_link": "https://ui.frappe.io",
+   "icon": "code",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/frappe-ui.png",
+   "sort_order": 11
+  },
+  {
+   "app_name": "Frappe Cloud",
+   "category": "Hosting and tools",
+   "summary": "Managed hosting for Frappe sites from the team behind Frappe: updates, backups and scaling handled for you.",
+   "app_link": "https://frappe.io/cloud",
+   "icon": "globe",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/cloud.png",
+   "sort_order": 12
+  },
+  {
+   "app_name": "Press",
+   "category": "Hosting and tools",
+   "summary": "The open-source hosting platform that runs Frappe Cloud, for teams that host many sites.",
+   "app_link": "https://github.com/frappe/press",
+   "icon": "database",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/press.svg",
+   "sort_order": 13
+  },
+  {
+   "app_name": "Bench",
+   "category": "Hosting and tools",
+   "summary": "The command-line tool for installing, updating and managing Frappe sites and apps.",
+   "app_link": "https://github.com/frappe/bench",
+   "icon": "tool",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/bench.svg",
+   "sort_order": 14
+  },
+  {
+   "app_name": "Frappe Charts",
+   "category": "Libraries",
+   "summary": "A lightweight, dependency-free JavaScript library for clean, interactive charts.",
+   "app_link": "https://frappe.io/charts",
+   "icon": "chart",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/charts.svg",
+   "sort_order": 15
+  },
+  {
+   "app_name": "Frappe DataTable",
+   "category": "Libraries",
+   "summary": "A fast JavaScript table for large data sets, with sorting, filtering and inline editing.",
+   "app_link": "https://frappe.io/datatable",
+   "icon": "database",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/datatable.svg",
+   "sort_order": 16
+  },
+  {
+   "app_name": "Frappe Gantt",
+   "category": "Libraries",
+   "summary": "A simple JavaScript Gantt chart for interactive project timelines.",
+   "app_link": "https://frappe.io/gantt",
+   "icon": "clock",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/gantt.svg",
+   "sort_order": 17
+  },
+  {
+   "app_name": "VunaPOS",
+   "category": "Custom Solutions",
+   "summary": "Flexible point of sale for ERPNext.",
+   "app_link": "https://navari.co.ke/solutions/vunapos",
+   "icon": "layers",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/vunapos.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 18
+  },
+  {
+   "app_name": "OHADA-EN",
+   "category": "Custom Solutions",
+   "summary": "English-language OHADA accounting customisations for ERPNext.",
+   "app_link": "https://navari.co.ke/solutions/ohada-en",
+   "icon": "book",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/ohada.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 19
+  },
+  {
+   "app_name": "OHADA-FR",
+   "category": "Custom Solutions",
+   "summary": "Personnalisations comptables OHADA en français pour ERPNext.",
+   "app_link": "https://navari.co.ke/solutions/ohada-fr",
+   "icon": "book",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/ohada.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 20
+  },
+  {
+   "app_name": "Frappoint",
+   "category": "Custom Solutions",
+   "summary": "Appointment booking for services, teams, and shared resources.",
+   "app_link": "https://navari.co.ke/solutions/frappoint",
+   "icon": "calendar",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/frappoint.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 21
+  },
+  {
+   "app_name": "Vuna Sourcing",
+   "category": "Custom Solutions",
+   "summary": "A shared ERPNext portal for suppliers and customers.",
+   "app_link": "https://navari.co.ke/solutions/vuna-sourcing",
+   "icon": "users",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/vuna-sourcing.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 22
+  },
+  {
+   "app_name": "Vuna Livestock",
+   "category": "Custom Solutions",
+   "summary": "Connect livestock records and everyday farm operations.",
+   "app_link": "https://navari.co.ke/solutions/vuna-livestock",
+   "icon": "heart",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/vuna-livestock.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 23
+  },
+  {
+   "app_name": "Vuna Transport",
+   "category": "Custom Solutions",
+   "summary": "Plan transport and manage deliveries with ERPNext.",
+   "app_link": "https://navari.co.ke/solutions/vuna-transport",
+   "icon": "map",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/vuna-transport.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 24
+  },
+  {
+   "app_name": "Kenya Compliance",
+   "category": "Custom Solutions",
+   "summary": "Connect ERPNext invoicing to Kenya’s eTIMS via Slade360.",
+   "app_link": "https://navari.co.ke/solutions/kenya-compliance",
+   "icon": "shield",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/kenya-compliance.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 25
+  },
+  {
+   "app_name": "NL Piece Rate Pay",
+   "category": "Custom Solutions",
+   "summary": "Manage casual worker payments based on completed activities.",
+   "app_link": "https://navari.co.ke/solutions/nl-piece-rate-pay",
+   "icon": "users",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/nl-piece-rate-pay.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 26
+  },
+  {
+   "app_name": "Zambia Compliance",
+   "category": "Custom Solutions",
+   "summary": "Connect ERPNext invoicing to Zambia’s Smart Invoice System.",
+   "app_link": "https://navari.co.ke/solutions/zambia-compliance",
+   "icon": "shield",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/zambia-compliance.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 27
+  },
+  {
+   "app_name": "Burundi Compliance",
+   "category": "Custom Solutions",
+   "summary": "Automate invoice and stock reporting for Burundi’s OBR.",
+   "app_link": "https://navari.co.ke/solutions/burundi-compliance",
+   "icon": "shield",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/burundi-compliance.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 28
+  },
+  {
+   "app_name": "Frappe Mpesa Payments",
+   "category": "Custom Solutions",
+   "summary": "Collect and disburse M-Pesa payments from ERPNext.",
+   "app_link": "https://navari.co.ke/solutions/mpesa-payments",
+   "icon": "zap",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/mpesa-payments.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 29
+  },
+  {
+   "app_name": "TIMs INCOTEX Integration",
+   "category": "Custom Solutions",
+   "summary": "Connect ERPNext to INCOTEX electronic tax invoice devices.",
+   "app_link": "https://navari.co.ke/solutions/tims-incotex",
+   "icon": "link",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/tims-incotex.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 30
+  },
+  {
+   "app_name": "CAMs Biometric Integration",
+   "category": "Custom Solutions",
+   "summary": "Sync CAMS biometric attendance with Frappe HR.",
+   "app_link": "https://navari.co.ke/solutions/cams-biometric",
+   "icon": "clock",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/cams-biometric.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 31
+  },
+  {
+   "app_name": "ZKTeco Biometric Integration",
+   "category": "Custom Solutions",
+   "summary": "Connect ZKTeco attendance devices to Frappe HR.",
+   "app_link": "https://navari.co.ke/solutions/zkteco-biometric",
+   "icon": "clock",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/zkteco-biometric.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 32
+  },
+  {
+   "app_name": "TIMS Tevin Type-C Integration",
+   "category": "Custom Solutions",
+   "summary": "Connect ERPNext invoicing to Kenya’s Tevin Type-C TIMS device.",
+   "app_link": "https://navari.co.ke/solutions/tims-tevin",
+   "icon": "link",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/tims-tevin.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 33
+  },
+  {
+   "app_name": "Suprema Biostar Biometric Integration",
+   "category": "Custom Solutions",
+   "summary": "Connect Suprema Biostar access and attendance to Frappe HR.",
+   "app_link": "https://navari.co.ke/solutions/suprema-biostar",
+   "icon": "clock",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/suprema-biostar.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 34
+  },
+  {
+   "app_name": "Nigeria Compliance",
+   "category": "Custom Solutions",
+   "summary": "Connect ERPNext invoicing to Nigeria Revenue Service.",
+   "app_link": "https://navari.co.ke/solutions/nigeria-compliance",
+   "icon": "shield",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/nigeria-compliance.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 35
+  },
+  {
+   "app_name": "Utility Billing",
+   "category": "Custom Solutions",
+   "summary": "Property management and utility billing for ERPNext: properties, leases, meter reading billing and a tenant portal.",
+   "app_link": "https://navari.co.ke/solutions/utility-billing",
+   "icon": "layers",
+   "featured": 0,
+   "logo": "/assets/frappe_kenya/images/apps/navari/utility-billing.webp",
+   "built_by_community": 1,
+   "built_by": "Navari",
+   "sort_order": 36
   }
  ]
 }

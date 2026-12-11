@@ -16,7 +16,9 @@ import re
 
 import frappe
 from builder.ai.page_writer import expand_page_markup
+from builder.builder.component_versions import pin_block, walk_blocks
 from frappe.utils import escape_html
+from frappe.utils.synchronization import filelock
 from frappe.website.utils import clear_website_cache
 
 from frappe_kenya.website import data as d
@@ -103,27 +105,93 @@ def dimensions(src):
 
 
 def brand(size=40, footer=False):
-	"""The logo mark and the community's name, linking to the home page."""
+	"""The logo, linking to the home page; with Show the Name ticked, the name beside it. The footer
+	uses the logo for dark backgrounds. The logo keeps its own shape, `size` pixels high."""
 	info = d.details()
 	colour = "#ffffff" if footer else INK
+	logo = info.logo_on_dark if footer else info.logo
 	rows = [f"a.fk-brand [href=/ aria-label={q(info.name + ' home')}] {{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}}"]
-	if info.logo:
-		rows.append(f"  img [src={q(info.logo)} alt={q(info.name + ' logo')} width={size} height={size}] {{width:{size}px;height:{size}px;border-radius:10px;display:block}}")
-	if info.show_name or not info.logo:
+	if logo:
+		box = d.image_size(logo) or (1, 1)
+		width = round(size * box[0] / box[1]) if box[1] else size
+		small = round(width * 0.85), round(size * 0.85)
+		rows.append(
+			f"  img [src={q(logo)} alt={q(info.name)} width={width} height={size}] {{width:{width}px;height:{size}px;display:block}} m{{width:{small[0]}px;height:{small[1]}px}}"
+		)
+	if info.show_name or not logo:
 		rows.append(f"  span {t(info.name)} {{font-family:Poppins;font-size:{17 if not footer else 18}px;font-weight:700;line-height:1.2;color:{colour};max-width:200px}} m{{font-size:15px;max-width:150px}}")
 	return rows
 
 
+def dropdown(link, children):
+	"""A menu item with the items Shown Under it in a small panel that opens on hover. Phones have no
+	hover, so there the items follow it in the menu row instead."""
+	rows = [
+		"div.fk-drop.fk-drop-small",
+		"  " + link.replace("a [href=", "a.fk-drop-link [aria-haspopup=true href=", 1),
+		"  div.fk-menu",
+		"    div.fk-menu-inner",
+		*[f"      a.fk-menu-link [href={q(href)}{new_tab(href)}] {t(label)}" for label, href in children],
+	]
+	rows += [f"a.fk-nav-sub [href={q(href)}{new_tab(href)}] {t(label)} $navlink" for label, href in children]
+	return rows
+
+
+def products_menu(link):
+	"""The Products menu item with the panel that opens under it, as on Titan's site: what Frappe is
+	on the left with two buttons, and app tiles on the right. Pointing at Explore Frappe products
+	shows the Frappe apps ticked Feature on the Home Page; pointing at Explore Ecosystem Apps shows
+	the apps built by the community (featured ones, else the first eight). Just the link while
+	there are no apps or no Products page."""
+	frappe_apps = d.apps(featured=True)
+	eco = d.apps(community=True, featured=True) or d.apps(community=True)[:8]
+	if not (frappe_apps or eco) or "products" not in d.site_pages():
+		return [link]
+	panes = [("frappe", S("menu_button"), "/products#apps", frappe_apps), ("eco", S("menu_eco_button"), "/products#community-apps", eco)]
+	panes = [x for x in panes if x[3]]
+	tabs = ["div.fk-mega-tabs"]
+	grids = []
+	for i, (key, label, href, items) in enumerate(panes):
+		on = ".fk-on" if i == 0 else ""
+		tabs.append(f"  a.fk-mega-btn.fk-mega-tab{on} [href={q(href)} data-fk-tab={key}] {t(label)}")
+		grids.append(f"div.fk-mega-grid{'' if i == 0 else '.fk-off'} [data-fk-pane={key}]")
+		for a in items:
+			target = a.link or href
+			grids += [f"  a.fk-mega-tile [href={q(target)}{new_tab(target)}]", f"    {app_logo(a, size=36)}", f"    span {t(a.app_name)}"]
+	return [
+		"div.fk-drop",
+		"  " + link.replace("a [href=", "a.fk-drop-link [aria-haspopup=true href=", 1),
+		"  div.fk-mega",
+		"    div.fk-mega-inner",
+		"      div.fk-mega-side",
+		"        div.fk-mega-intro",
+		f"          p {t(S('menu_eyebrow'))} {{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7CC4FF}}",
+		f"          p.fk-mega-title {t(S('menu_title'))}",
+		f"          p.fk-mega-text {t(S('menu_text'))}",
+		*indent(tabs, 5),
+		"        div.fk-mega-panes",
+		*indent(grids, 5),
+	]
+
+
 def header_markup():
 	info = d.details()
-	nav = [f"a [href={q(href)}{new_tab(href)}] {t(label)} $navlink :hover{{color:{BLUE}}}" for label, href in info.nav]
+	nav = []
+	for label, href, children in info.nav:
+		link = f"a [href={q(href)}{new_tab(href)}] {t(label)} $navlink :hover{{color:{BLUE}}}"
+		if href.rstrip("/") == "/products":
+			nav += products_menu(link)
+		elif children:
+			nav += dropdown(link, children)
+		else:
+			nav.append(link)
 	action = info.propose_event_link or f"/{d.EVENT_HUB}"
 	return [
 		SETS,
 		f"header.fk-header {{display:flex;flex-direction:column;align-items:center;width:100%;background:#ffffff;border-bottom:1px solid {LINE};position:sticky;top:0;z-index:50}} // Header",
 		"  div.fk-flag",
 		"  div {display:flex;align-items:center;justify-content:space-between;gap:28px;width:100%;max-width:1280px;padding:12px 32px;box-sizing:border-box} m{flex-wrap:wrap;padding:10px 16px;gap:10px}",
-		*indent(brand(), 2),
+		*indent(brand(46), 2),
 		'    nav.fk-nav [aria-label="Main"] {display:flex;align-items:center;gap:28px} t{gap:20px} m{order:3;width:100%;gap:20px;overflow-x:auto;padding-bottom:4px}',
 		*indent(nav, 3),
 		f"    {button(S('header_button'), action, extra=' {padding:10px 18px;font-size:14.5px;flex:none}')}",
@@ -143,7 +211,7 @@ def footer_markup():
 	link = "{font-size:15px;color:#C5CFDD;text-decoration:none;line-height:1.5} :hover{color:#ffffff}"
 	columns = [
 		"div $stack {gap:18px}",
-		*indent(brand(44, footer=True), 1),
+		*indent(brand(50, footer=True), 1),
 		f"  p {t(info.footer_blurb)} {{font-size:15px;line-height:1.75;color:#AAB6C8;max-width:380px}}",
 		*(["  div.fk-socs {display:flex;gap:10px;flex-wrap:wrap}"] if info.socials else []),
 		*[f"    a.fk-soc.fk-soc-{icon} [href={q(url)} target=_blank rel=noopener aria-label={q(label)} title={q(label)}]" for label, url, icon in info.socials],
@@ -202,7 +270,7 @@ def wrap_page(sections):
 
 def section_head(eyebrow, title, lead=None, level=2, center=False, link=None):
 	"""A section's label, heading and text; `link` (label, href) adds a link on the right."""
-	align = ";align-items:center;text-align:center" if center else ""
+	align = ";align-items:center;text-align:center;margin:0 auto" if center else ""
 	head = [f"div $stack {{gap:12px{align};max-width:760px}}", f"  p {t(eyebrow)} $eyebrow", f"  h2 {t(title)} $h2"]
 	if lead:
 		head.append(f"  p {t(lead)} $lead")
@@ -270,7 +338,7 @@ def event_card(e):
 		f"a.fk-event{'' if e.upcoming else '.fk-past'} [href={q(e.href)}] $card {{padding:0;gap:0;overflow:hidden;text-decoration:none}}",
 		"  div.fk-event-media",
 		*indent(banner(e), 2),
-		*indent(date_badge(e), 2),
+		*(indent(date_badge(e), 2) if not e.banner else []),
 		"  div $stack {gap:10px;padding:22px 24px 24px;flex:1} m{padding:20px}",
 		"    div {display:flex;flex-wrap:wrap;gap:8px}",
 		f"      span.fk-chip {t(e.kind)}",
@@ -499,6 +567,91 @@ def faq_section(p, tint):
 	return plain_section([*section_head(PS(p, "faq_eyebrow"), PS(p, "faq_title"), center=True), "    div {display:flex;justify-content:center;width:100%}", *faq(p["faqs"], level=3)], tint=tint, label="FAQ")
 
 
+# ---------------------------------------------------------------- Frappe apps
+
+
+def app_logo(a, size=48):
+	"""An app's logo, or its icon in a blue tile when it has none."""
+	if a.logo:
+		return f"img [src={q(a.logo)} alt={q(a.app_name + ' logo')} width={size} height={size} loading=lazy] {{width:{size}px;height:{size}px;object-fit:contain;display:block;flex:none}}"
+	return f"span.fk-icon.fk-app-ico.fk-i-{a.icon or 'layers'}"
+
+
+def app_card(a, more=True):
+	"""An app's card: logo, name, what it does and, when it has a link, where it leads."""
+	tag = f"a.fk-app [href={q(a.link)}{new_tab(a.link)}]" if a.link else "div.fk-app"
+	rows = [
+		f"{tag} $card {{gap:10px;padding:24px;text-decoration:none}}",
+		f"  {app_logo(a)}",
+		f"  h3 {t(a.app_name)} $h3 {{font-size:18px;margin-top:6px}}",
+	]
+	if a.get("built_by"):
+		rows.append(f"  p {t(S('app_built_by', maker=a.built_by))} {{font-size:13.5px;font-weight:600;color:{SKY}}}")
+	if a.summary:
+		rows.append(f"  p {t(a.summary)} $body {{font-size:15px;line-height:1.6}}")
+	if a.link and more:
+		rows.append(f"  p.fk-app-more {t(S('app_link_external') if a.external else S('app_link'))} {{font-size:14.5px;font-weight:700;color:{BLUE};margin-top:auto;padding-top:4px}}")
+	return rows
+
+
+def app_grid(items, level=2):
+	return indent(["div $grid4 {gap:18px}", *indent([row for a in items for row in app_card(a)], 1)], level)
+
+
+def discover_section(p, tint):
+	"""What Frappe is, with the apps ticked for the home page and a link to the Products page."""
+	items = d.apps(featured=True)
+	rows = [*section_head(PS(p, "discover_eyebrow"), PS(p, "discover_title"), PS(p, "discover_lead"))]
+	if items:
+		rows += app_grid(items)
+	if "products" in d.site_pages() and p["route"] != "products":
+		rows.append(f"    {button(S('discover_button'), '/products', extra=' {align-self:flex-start}')}")
+	return plain_section(rows, tint=tint, label="Discover Frappe", anchor="frappe")
+
+
+def frappe_apps_section(p, tint):
+	"""The Frappe apps by category, as on Titan's products page."""
+	groups = d.app_groups()
+	if not groups:
+		return []
+	rows = [*section_head(PS(p, "apps_eyebrow"), PS(p, "apps_title"), PS(p, "apps_lead"))]
+	for category, items in groups:
+		block = ["div $stack {gap:16px}"]
+		if category:
+			block.append(f"  h3.fk-app-group {t(category)}")
+		rows += indent(block, 2) + app_grid(items, 3)
+	return plain_section(rows, tint=tint, label="Frappe apps", anchor="apps")
+
+
+def community_apps_section(p, tint):
+	"""Apps the community built on Frappe; while there are none, an invitation to share one."""
+	items = d.apps(community=True)
+	rows = [*section_head(PS(p, "community_apps_eyebrow"), PS(p, "community_apps_title"), PS(p, "community_apps_lead"))]
+	share = d.details().propose_event_link
+	if items:
+		groups = {}
+		for a in items:
+			groups.setdefault(a.category or "", []).append(a)
+		for category, apps in groups.items():
+			if len(groups) > 1 and category:
+				rows.append(f"    h3.fk-app-group {t(category)}")
+			rows += app_grid(apps)
+		rows += [
+			"    div {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;text-align:center}",
+			f"      p {t(PS(p, 'community_apps_more'))} $body",
+			*([f"      {button(S('community_apps_button'), share, primary=False)}"] if share else []),
+		]
+	else:
+		rows += [
+			f"    div.fk-empty $stack {{gap:12px;align-items:center;text-align:center;padding:40px 28px;border:1.5px dashed {LINE};border-radius:20px;background:#ffffff}}",
+			"      span.fk-icon.fk-i-code",
+			f"      h3 {t(PS(p, 'community_apps_empty_title'))} $h3",
+			f"      p {t(PS(p, 'community_apps_empty_text'))} $body {{max-width:560px}}",
+			*([f"      {button(S('community_apps_button'), share)}"] if share else []),
+		]
+	return plain_section(rows, tint=tint, label="Community apps", anchor="community-apps")
+
+
 # Sections, by the name chosen in a page's Page Sections table. Each takes the page and whether its
 # background is tinted. Banded sections have a background of their own, so white and tinted keep
 # alternating around them.
@@ -507,6 +660,9 @@ SECTIONS = {
 	"Upcoming events": upcoming_section,
 	"Past events": past_section,
 	"Why join": why_join_section,
+	"Discover Frappe": discover_section,
+	"Frappe apps": frappe_apps_section,
+	"Community apps": community_apps_section,
 	"About": about_section,
 	"Speakers": speakers_section,
 	"Partners": partners_section,
@@ -516,11 +672,12 @@ SECTIONS = {
 BANDED = {"Highlights", "Call to action"}
 # Each kind's usual sections, used while its Page Sections table is empty.
 DEFAULT_SECTIONS = {
-	"home": ["Highlights", "Upcoming events", "Why join", "Past events", "Speakers", "Partners", "FAQ", "Call to action"],
+	"home": ["Highlights", "Upcoming events", "Why join", "Discover Frappe", "Past events", "Speakers", "Partners", "FAQ", "Call to action"],
+	"products": ["About", "Frappe apps", "Community apps", "FAQ", "Call to action"],
 	"events": ["Upcoming events", "Past events", "Call to action"],
 	"speakers": ["Speakers", "Call to action"],
 	"partners": ["Partners", "Call to action"],
-	"about": ["About", "Why join", "FAQ", "Call to action"],
+	"about": ["About", "Discover Frappe", "Why join", "FAQ", "Call to action"],
 	"custom": ["About", "FAQ", "Call to action"],
 }
 
@@ -862,8 +1019,9 @@ def themed(markup):
 	swaps = {default.upper(): theme[field] for field, (default, _var) in THEME_COLOURS.items() if theme[field] != default.upper()}
 	if swaps:
 		markup = re.sub(r"#[0-9A-Fa-f]{6}\b", lambda m: swaps.get(m.group(0).upper(), m.group(0)), markup)
-		for default, colour in swaps.items():
-			markup = markup.replace(f"rgba({rgb(default)},", f"rgba({rgb(colour)},")
+		# One pass, so swapped colours (primary for accent and back) are not changed twice.
+		shades = {f"rgba({rgb(default)},": f"rgba({rgb(colour)}," for default, colour in swaps.items()}
+		markup = re.sub("|".join(map(re.escape, shades)), lambda m: shades[m.group(0)], markup)
 	for field, written, _var in THEME_FONTS:
 		markup = markup.replace(written, f"font-family:{font_value(theme[field])}")
 	return markup
@@ -1110,7 +1268,13 @@ def upsert_component(component_id, name, markup):
 
 def upsert_page(route, page):
 	info = d.details()
-	blocks = json.dumps(to_block(page_markup(route, page)))
+	blocks = to_block(page_markup(route, page))
+	# Pin the header and footer versions saved just now. Builder renders a page with the component
+	# versions pinned in its blocks, so without this a change to the header alone (a menu item, the
+	# logo) would leave every page showing the header it was last saved with.
+	pins = {}
+	walk_blocks(blocks, lambda block: pin_block(block, set(), pins))
+	blocks = json.dumps(blocks)
 	name = frappe.db.get_value("Builder Page", {"route": route})
 	if name:
 		frappe.clear_document_cache("Builder Page", name)
@@ -1168,6 +1332,14 @@ BUILT_KEY = "frappe_kenya_built_routes"
 
 
 def run():
+	"""Build every page. One build at a time: a migrate and a queued rebuild that overlap would both
+	save the header and pages, and the second would fail on the records the first just changed."""
+	with filelock("frappe_kenya_rebuild", timeout=300):
+		frappe.db.commit()  # read what the build before this one saved, not an older snapshot
+		_run()
+
+
+def _run():
 	pages = {**d.site_pages(), **d.event_pages()}
 	write_site_assets()
 	ensure_fonts()

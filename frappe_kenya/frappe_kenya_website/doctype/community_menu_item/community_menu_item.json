@@ -6,7 +6,8 @@
  "field_order": [
   "label",
   "link",
-  "highlight_for"
+  "highlight_for",
+  "shown_under"
  ],
  "fields": [
   {
@@ -30,6 +31,13 @@
    "label": "Also Highlight For",
    "in_list_view": 1,
    "description": "Other addresses, one per line, under which this menu item shows as the current one."
+  },
+  {
+   "fieldname": "shown_under",
+   "fieldtype": "Data",
+   "label": "Shown Under",
+   "in_list_view": 1,
+   "description": "The label of another item in this menu. This item then appears in that item's dropdown instead of on its own. Main menu only."
   }
  ],
  "links": [],

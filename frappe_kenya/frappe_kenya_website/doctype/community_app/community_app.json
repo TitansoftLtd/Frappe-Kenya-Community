@@ -1,0 +1,154 @@
+{
+ "actions": [],
+ "creation": "2026-12-11 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "app_name",
+  "category",
+  "app_link",
+  "summary",
+  "column_app",
+  "built_by_community",
+  "built_by",
+  "show_on_website",
+  "featured",
+  "sort_order",
+  "section_logo",
+  "logo",
+  "icon"
+ ],
+ "fields": [
+  {
+   "fieldname": "app_name",
+   "fieldtype": "Data",
+   "label": "App",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "Community App Category",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "app_link",
+   "fieldtype": "Data",
+   "label": "Link",
+   "description": "A full address (https://…), an email link (mailto:…) or a page of this site (/events). Leave empty to hide the button."
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "Summary",
+   "description": "One sentence on what it does."
+  },
+  {
+   "fieldname": "column_app",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "built_by_community",
+   "fieldtype": "Check",
+   "label": "Built by the Community",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Shown under Built by the community instead of with the Frappe apps."
+  },
+  {
+   "fieldname": "built_by",
+   "fieldtype": "Data",
+   "label": "Built By",
+   "depends_on": "built_by_community",
+   "description": "The person or company that built it."
+  },
+  {
+   "fieldname": "show_on_website",
+   "fieldtype": "Check",
+   "label": "Show on Website",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "featured",
+   "fieldtype": "Check",
+   "label": "Feature on the Home Page",
+   "description": "Shown in the Discover Frappe section."
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order",
+   "default": "0",
+   "description": "Lower numbers come first."
+  },
+  {
+   "fieldname": "section_logo",
+   "fieldtype": "Section Break",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo",
+   "description": "A square logo. Upload as a public file. Without one an icon is shown."
+  },
+  {
+   "fieldname": "icon",
+   "fieldtype": "Select",
+   "label": "Icon",
+   "options": "award\nbook\ncalendar\nchart\nclock\ncode\ndatabase\nglobe\nheart\nlayers\nlink\nmap\nmessage\nmic\npin\nrocket\nshield\nstar\ntool\ntrending\nusers\nvideo\nzap",
+   "default": "layers",
+   "description": "Shown when there is no logo."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-11 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Kenya Website",
+ "name": "Community App",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Website Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
+ "states": [],
+ "autoname": "field:app_name",
+ "description": "A Frappe app shown on the Products page, or an app built by the community. Saving rebuilds the website pages within a minute.",
+ "title_field": "app_name",
+ "image_field": "logo",
+ "allow_rename": 1,
+ "naming_rule": "By fieldname",
+ "allow_import": 1,
+ "track_changes": 1
+}
