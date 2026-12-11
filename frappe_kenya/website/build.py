@@ -1387,12 +1387,13 @@ def upsert_page(route, page):
 	if name:
 		frappe.clear_document_cache("Builder Page", name)
 	doc = frappe.get_doc("Builder Page", name) if name else frappe.new_doc("Builder Page")
-	image = page.get("share_image") or (page.get("hero") or (None,))[0] or info.share_image
+	# Each event shows its own banner; every other page shares the site's branded card.
+	image = page.get("share_image") or info.share_image
 	doc.update(
 		{
 			"page_title": page["title"],
 			"route": route,
-			"project_folder": FOLDER,
+			"project_folder": folder_for(route),
 			"blocks": blocks,
 			"draft_blocks": None,
 			"published": 1,
@@ -1425,29 +1426,37 @@ def site_settings(pages):
 	website.save(ignore_permissions=True)
 
 
-# Pages this app builds live in this Builder project folder. Only they are ever changed or deleted
+# Pages this app builds live in these Builder project folders: the site pages in one, the event
+# pages in "Events" so they do not crowd the list. Only pages in them are ever changed or deleted
 # here: pages from Buzz (its events list and event page) and pages made by hand are left alone.
 FOLDER = "frappe_kenya"
+EVENTS_FOLDER = "Events"
+FOLDERS = [FOLDER, EVENTS_FOLDER]
+
+
+def folder_for(route):
+	return EVENTS_FOLDER if route.startswith("events/") else FOLDER
 
 
 def our_page(route):
 	"""The name of this app's Builder Page at `route`, or None. A page at the route outside every
 	project folder (built before folders were used) is adopted."""
-	name = frappe.db.get_value("Builder Page", {"route": route, "project_folder": FOLDER})
+	name = frappe.db.get_value("Builder Page", {"route": route, "project_folder": ["in", FOLDERS]})
 	if not name:
 		name = frappe.db.get_value("Builder Page", {"route": route, "project_folder": ["is", "not set"]})
 	return name
 
 
 def ensure_folder():
-	if not frappe.db.exists("Builder Project Folder", FOLDER):
-		frappe.get_doc({"doctype": "Builder Project Folder", "folder_name": FOLDER}).insert(ignore_permissions=True, ignore_if_duplicate=True)
+	for folder in FOLDERS:
+		if not frappe.db.exists("Builder Project Folder", folder):
+			frappe.get_doc({"doctype": "Builder Project Folder", "folder_name": folder}).insert(ignore_permissions=True, ignore_if_duplicate=True)
 
 
 def retire_pages(pages):
 	"""Delete this app's pages that are no longer built: an event unpublished, deleted or moved in
 	Buzz, or a Community Page deleted."""
-	for page in frappe.get_all("Builder Page", filters={"project_folder": FOLDER}, fields=["name", "route"]):
+	for page in frappe.get_all("Builder Page", filters={"project_folder": ["in", FOLDERS]}, fields=["name", "route"]):
 		if page.route not in pages:
 			frappe.delete_doc("Builder Page", page.name, ignore_permissions=True, force=True)
 
@@ -1456,7 +1465,7 @@ def remove_buzz_pages(pages):
 	"""Delete Buzz's own Builder pages at addresses this app builds: its events list at /events and
 	its dynamic event page at /events/:route. Builder restores them on every migrate, and this
 	build runs after, so they never stay in the Builder page list."""
-	for page in frappe.get_all("Builder Page", filters={"project_folder": ["!=", FOLDER]}, fields=["name", "route", "project_folder"]):
+	for page in frappe.get_all("Builder Page", filters={"project_folder": ["not in", FOLDERS]}, fields=["name", "route", "project_folder"]):
 		if page.project_folder and (page.route in pages or page.route.startswith("events/")):
 			frappe.delete_doc("Builder Page", page.name, ignore_permissions=True, force=True)
 
