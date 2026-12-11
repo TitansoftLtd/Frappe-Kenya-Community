@@ -572,8 +572,8 @@ def event_speakers(name):
 
 
 def stats():
-	"""Numbers for the home page: events held, hosts and sponsors, and apps on the Products page."""
-	return frappe._dict(events=len(past_events()), partners=len(partners()), apps=len(apps()) + len(apps(community=True)))
+	"""Numbers for the highlights strip: events held, and hosts and sponsors."""
+	return frappe._dict(events=len(past_events()), partners=len(partners()))
 
 
 def google_calendar_link(e):

@@ -207,8 +207,8 @@ def header_markup():
 
 
 def footer_markup():
-	"""The footer: a strip to follow the community, then the brand, the site's links and how to
-	reach the organisers, then the copyright line."""
+	"""The footer: the brand with its social links, the site's links and how to reach the organisers,
+	then the copyright line."""
 	info = d.details()
 	involve = [(S("footer_join"), info.join_link), (S("footer_speak"), info.speak_link)]
 	involve = [(label, href) for label, href in involve if href]
@@ -219,19 +219,12 @@ def footer_markup():
 		f"footer.fk-foot {{display:flex;justify-content:center;width:100%;padding:56px 0 28px;background:{INK}}} m{{padding:40px 0 24px}} // Footer",
 		"  div $wrap $stack {gap:44px;position:relative;z-index:1} m{gap:36px}",
 	]
-	if info.socials:
-		rows += [
-			"    div.fk-foot-follow {display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding:26px 30px;border-radius:20px} m{padding:22px}",
-			"      div $stack {gap:6px;max-width:520px}",
-			f"        p {t(S('footer_follow_title'))} {{font-family:Poppins;font-size:21px;font-weight:700;color:#ffffff}}",
-			f"        p {t(S('footer_follow_text'))} {{font-size:15px;line-height:1.6;color:rgba(255,255,255,.7)}}",
-			"      div.fk-socs {display:flex;gap:10px;flex-wrap:wrap}",
-			*[f"        a.fk-soc.fk-soc-pill.fk-soc-{icon} [href={q(url)} target=_blank rel=noopener title={q(label)}] {t(label)}" for label, url, icon in info.socials],
-		]
 	columns = [
 		"div $stack {gap:18px}",
 		*indent(brand(50, footer=True), 1),
 		f"  p {t(info.footer_blurb)} {{font-size:15px;line-height:1.75;color:rgba(255,255,255,.68);max-width:400px}}",
+		*(["  div.fk-socs {display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}"] if info.socials else []),
+		*[f"    a.fk-soc.fk-soc-{icon} [href={q(url)} target=_blank rel=noopener aria-label={q(label)} title={q(label)}]" for label, url, icon in info.socials],
 	]
 	if info.footer_links:
 		columns += ["div $stack {gap:12px}", f"  p {t(S('footer_explore'))} {head}", *[f"  a.fk-flink [href={q(href)}{new_tab(href)}] {t(label)} {link}" for label, href in info.footer_links]]
@@ -725,11 +718,11 @@ SECTIONS = {
 BANDED = {"Highlights", "Discover Frappe", "Call to action"}
 # Each kind's usual sections, used while its Page Sections table is empty.
 DEFAULT_SECTIONS = {
-	"home": ["Upcoming events", "Past events", "Why join", "Discover Frappe", "Partners", "FAQ", "Call to action"],
-	"products": ["Apps in tabs", "About", "FAQ", "Call to action"],
+	"home": ["Upcoming events", "Past events", "Why join", "Discover Frappe", "Partners", "Call to action"],
+	"products": ["Apps in tabs", "About", "Call to action"],
 	"events": ["Upcoming events", "Past events", "Call to action"],
 	"partners": ["Partners", "Call to action"],
-	"about": ["About", "Discover Frappe", "Why join", "FAQ", "Call to action"],
+	"about": ["About", "Discover Frappe", "Why join", "Call to action"],
 	"custom": ["About", "FAQ", "Call to action"],
 }
 
@@ -785,8 +778,6 @@ def home_hero(p):
 	products = "/products" if "products" in d.site_pages() else None
 	second = (S("join_button"), info.join_link, False) if info.join_link else (S("hero_products_button"), products, False)
 	buttons = [(S("hero_events_button"), f"/{d.EVENT_HUB}", True), second]
-	numbers = d.stats()
-	figures = [(numbers.events, S("stat_events")), (numbers.partners, S("stat_partners")), (numbers.apps, S("stat_apps"))]
 	rows = [
 		f"section.fk-hero $section {{background:{TINT};padding:72px 0}} t{{padding:52px 0}} m{{padding:36px 0}} // Hero",
 		"  div $wrap {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;position:relative;z-index:1} t{grid-template-columns:minmax(0,1fr);gap:40px}",
@@ -796,12 +787,6 @@ def home_hero(p):
 		*[f"      p {t(text)} $lead" for text in d.paragraphs(p["lead"])],
 		"      div {display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}",
 		*[f"        {button(label, href, primary)}" for label, href, primary in buttons if href],
-		"      div.fk-hero-stats {display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:18px;padding-top:22px;border-top:1px solid " + LINE + "} m{gap:14px 26px}",
-		*[row for value, label in figures if value for row in (
-			"        div $stack {gap:2px}",
-			f"          p.fk-stat {t(str(value))} {{font-size:34px}} m{{font-size:28px}}",
-			f"          p {t(label)} {{font-size:13.5px;font-weight:600;color:{MUTED}}}",
-		)],
 	]
 	apps = [a for a in d.apps() + d.apps(community=True)]
 	if len(apps) >= 8:

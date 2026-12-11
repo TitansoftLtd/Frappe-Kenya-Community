@@ -62,7 +62,19 @@ BRAND_MASKS = {name: fill_mask(path) for name, path in BRANDS.items()}
 BRAND_MASKS["instagram"] = svg_mask("<rect x='2' y='2' width='20' height='20' rx='5' ry='5'/><path d='M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z'/><path d='M17.5 6.5h.01'/>", "2.4")
 
 ICON_CSS = "".join(f".fk-i-{name}::before{{-webkit-mask-image:{svg_mask(body)};mask-image:{svg_mask(body)}}}" for name, body in ICONS.items())
-SOCIAL_CSS = "".join(f".fk-soc-{name}::before{{-webkit-mask-image:{mask};mask-image:{mask}}}" for name, mask in BRAND_MASKS.items())
+# Each network in its own colours, as people know its icon.
+BRAND_COLOURS = {
+	"linkedin": "#0A66C2",
+	"x": "#000000",
+	"youtube": "#FF0000",
+	"github": "#24292F",
+	"whatsapp": "#25D366",
+	"telegram": "#229ED9",
+	"instagram": "radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%)",
+}
+SOCIAL_CSS = "".join(f".fk-soc-{name}::before{{-webkit-mask-image:{mask};mask-image:{mask}}}" for name, mask in BRAND_MASKS.items()) + "".join(
+	f".fk-soc-{name}{{background:{colour}}}" for name, colour in BRAND_COLOURS.items()
+)
 MASK = "-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain"
 CHECK = svg_mask("<path d='M20 6L9 17l-5-5'/>", "3.5").replace("stroke='black'", "stroke='%230289F7'")
 PLUS = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='%230289F7' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E\")"
@@ -144,7 +156,6 @@ a.fk-card:hover,.fk-speaker:hover{transform:translateY(-4px);border-color:rgba(2
 .fk-float-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0289F7}
 .fk-float-title{font-family:Poppins;font-size:15.5px;font-weight:600;line-height:1.3;color:#111827}
 .fk-float-date{font-size:13px;font-weight:600;color:#4B5563}
-.fk-hero-stats .fk-stat{line-height:1}
 .fk-rot{display:flex!important;flex-direction:column;gap:14px;padding:10px 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent)}
 .fk-rot-row{overflow:hidden;padding:6px 0}
 .fk-rot-track{display:flex!important;gap:14px;width:max-content;animation:fk-rot 55s linear infinite}
@@ -167,7 +178,7 @@ a.fk-card:hover,.fk-speaker:hover{transform:translateY(-4px);border-color:rgba(2
 .fk-dark h2.__text_block__,.fk-dark .fk-app h3.__text_block__{color:#ffffff!important}
 .fk-dark .__text_block__{color:rgba(255,255,255,.72)!important}
 .fk-dark .__text_block__:first-child:not(.fk-app){color:#0289F7!important}
-.fk-dark .fk-app{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.12)!important}
+.fk-dark .fk-app{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.12)!important;align-items:center!important;text-align:center!important}
 .fk-dark a.fk-app:hover{background:rgba(255,255,255,.09)!important;border-color:#0289F7!important}
 .fk-dark .fk-app .fk-app-more{color:#ffffff!important}
 .fk-dark .fk-app img{background:#ffffff;border-radius:10px;padding:4px;box-sizing:border-box}
@@ -300,10 +311,9 @@ a.fk-app:hover .fk-app-more{text-decoration:underline}
 .fk-foot::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#0270C9,#0289F7,#0270C9)}
 .fk-reach{display:flex!important;align-items:center;gap:10px;overflow-wrap:normal;word-break:normal}
 .fk-foot{background:radial-gradient(700px 320px at 100% 0%,rgba(2,137,247,.22),transparent 65%),radial-gradient(500px 260px at 0% 100%,rgba(2,137,247,.1),transparent 60%),#111827!important}
-.fk-foot-follow{background:linear-gradient(120deg,rgba(2,137,247,.22),rgba(2,137,247,.06))!important;border:1px solid rgba(2,137,247,.35)}
-.fk-soc.fk-soc-pill{width:auto;height:auto;gap:9px;padding:10px 18px 10px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#ffffff;font-size:14.5px;font-weight:600;text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .2s ease}
-.fk-soc.fk-soc-pill:hover{background:#0289F7;border-color:#0289F7;filter:none}
-.fk-soc.fk-soc-pill::before{width:17px;height:17px}
+.fk-foot .fk-soc{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+.fk-foot .fk-soc::before{width:20px;height:20px}
+.fk-soc-x,.fk-soc-github{border:1px solid rgba(255,255,255,.22)}
 .fk-flink{transition:color .2s ease,transform .2s ease;display:inline-block;align-self:flex-start}
 .fk-flink:hover{transform:translateX(3px)}
 .fk-foot-btn{display:inline-flex!important;align-self:flex-start;align-items:center;margin-top:6px;padding:10px 18px;border-radius:999px;background:#0289F7;color:#ffffff!important;font-size:14.5px;font-weight:700;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
