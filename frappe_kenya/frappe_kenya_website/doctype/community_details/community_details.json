@@ -34,6 +34,8 @@
   "menu_items",
   "footer_links",
   "social_links",
+  "section_newsletter",
+  "newsletter_group",
   "tab_design",
   "section_colours",
   "primary_color",
@@ -231,6 +233,18 @@
    "options": "Community Social Link"
   },
   {
+   "fieldname": "section_newsletter",
+   "fieldtype": "Section Break",
+   "label": "Newsletter"
+  },
+  {
+   "fieldname": "newsletter_group",
+   "fieldtype": "Link",
+   "options": "Email Group",
+   "label": "Newsletter Email Group",
+   "description": "People who sign up in the website footer join this email group, once they confirm by clicking the link emailed to them. Send newsletters to it from the Newsletter app. Leave empty to hide the sign-up form."
+  },
+  {
    "fieldname": "tab_design",
    "fieldtype": "Tab Break",
    "label": "Design"
@@ -362,7 +376,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-11 09:00:00.000000",
+ "modified": "2026-12-11 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "Frappe Kenya Website",
  "name": "Community Details",

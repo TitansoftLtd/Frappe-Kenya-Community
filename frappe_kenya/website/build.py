@@ -238,6 +238,7 @@ def footer_markup():
 		columns += [f"  a.fk-flink [href={q(href)}{new_tab(href)}] {t(label)} {link}" for label, href in involve]
 		if info.propose_event_link:
 			columns.append(f"  a.fk-foot-btn [href={q(info.propose_event_link)}{new_tab(info.propose_event_link)}] {t(S('footer_propose'))}")
+	rows += newsletter_form(info)
 	rows += [
 		"    div.fk-foot-cols {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr);gap:48px} t{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px} m{grid-template-columns:minmax(0,1fr);gap:28px}",
 		*indent(columns, 3),
@@ -248,6 +249,25 @@ def footer_markup():
 		f"        a.fk-top [href={q('#')}] {t(S('back_to_top'))}",
 	]
 	return rows
+
+
+def newsletter_form(info):
+	"""The footer's sign-up: shown when Community Details names a Newsletter Email Group. site.js sends
+	it to frappe_kenya.api.subscribe, which emails a link to confirm."""
+	if not info.newsletter_group:
+		return []
+	messages = " ".join(f"data-{name}={q(S(key))}" for name, key in (("sending", "newsletter_sending"), ("thanks", "newsletter_thanks"), ("error", "newsletter_error")))
+	return [
+		"    div.fk-news-band {display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding:26px 30px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)} m{padding:22px 20px}",
+		"      div $stack {gap:6px;flex:1 1 320px}",
+		f"        h2 {t(S('newsletter_title'))} {{font-family:Poppins;font-size:20px;font-weight:700;line-height:1.3;color:#ffffff}}",
+		f"        p {t(S('newsletter_text'))} {{font-size:15px;line-height:1.6;color:rgba(255,255,255,.68)}}",
+		f"      form.fk-news [{messages} novalidate] {{display:flex;flex-direction:column;gap:8px;flex:1 1 360px;max-width:480px}}",
+		"        div.fk-news-row {display:flex;gap:10px} m{flex-direction:column}",
+		f"          input.fk-news-input [type=email name=email required autocomplete=email placeholder={q(S('newsletter_placeholder'))} aria-label={q(S('newsletter_label'))}]",
+		f"          button.fk-news-btn [type=submit] {t(S('newsletter_button'))}",
+		"        p.fk-news-msg [role=status aria-live=polite]",
+	]
 
 
 def announcement_bar():
@@ -298,6 +318,11 @@ def section_head(eyebrow, title, lead=None, level=2, center=False, link=None):
 	)
 
 
+# The Community Page at this address is the site's not-found page: Builder serves a published page
+# at /404 for every address that has no page.
+NOT_FOUND = "404"
+
+
 def plain_section(inner, tint=False, label=None, anchor=None):
 	background = TINT if tint else "#ffffff"
 	attrs = f" [id={anchor}]" if anchor else ""
@@ -316,6 +341,12 @@ def hero(p):
 		*([f"      h1 {t(p['h1'])} {{font-family:Poppins;font-size:50px;letter-spacing:-.02em;font-weight:700;line-height:1.1;color:{INK}}} t{{font-size:40px}} m{{font-size:32px}}"] if p["h1"] else []),
 		*[f"      p {t(text)} $lead" for text in d.paragraphs(p["lead"])],
 	]
+	if p["route"] == NOT_FOUND:
+		rows += [
+			"      div {display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}",
+			f"        {button(PS(p, 'not_found_home'), '/', True)}",
+			f"        {button(PS(p, 'not_found_events'), '/' + d.EVENT_HUB, False)}",
+		]
 	if image:
 		src, alt = image
 		rows += [
@@ -506,8 +537,15 @@ def highlights_section(p, tint):
 	return rows
 
 
+# Pages that skip the upcoming events section while nothing is scheduled, so it does not open on an
+# empty banner; the events page keeps it, to say when the next one is coming.
+SHORT_PAGES = {"home", NOT_FOUND}
+
+
 def upcoming_section(p, tint):
 	items = d.upcoming_events()
+	if not items and p["route"] in SHORT_PAGES:
+		return []
 	body = event_grid(items) if items else no_events(p)
 	return plain_section([*section_head(PS(p, "upcoming_eyebrow"), PS(p, "upcoming_title"), PS(p, "upcoming_lead")), *body], tint=tint, label="Upcoming events", anchor="upcoming")
 
@@ -516,7 +554,7 @@ def past_section(p, tint):
 	items = d.past_events()
 	if not items:
 		return []
-	home = p["route"] == "home"
+	home = p["route"] in SHORT_PAGES
 	link = (S("all_events"), f"/{d.EVENT_HUB}#past") if home and len(items) > 3 else None
 	items = items[:3] if home else items
 	return plain_section([*section_head(PS(p, "past_eyebrow"), PS(p, "past_title"), PS(p, "past_lead"), link=link), *event_grid(items)], tint=tint, label="Past events", anchor="past")
@@ -1404,7 +1442,8 @@ def upsert_page(route, page):
 			"favicon": info.favicon,
 			"language": "en",
 			"head_html": head_html(route, page),
-			"disable_indexing": 0,
+			# The not-found page is served for missing addresses only: never listed or indexed itself.
+			"disable_indexing": int(route == NOT_FOUND),
 		}
 	)
 	doc.save(ignore_permissions=True)

@@ -137,6 +137,8 @@ def details():
 		nav_highlight={r.link: [r.link, *lines(r.highlight_for)] for r in doc.menu_items},
 		footer_links=[(r.label, r.link) for r in doc.footer_links],
 		socials=[(r.label, r.url, r.icon) for r in doc.social_links],
+		# The footer sign-up needs the Newsletter app, which sends the email that confirms it.
+		newsletter_group=(doc.get("newsletter_group") or None) if "newsletter" in frappe.get_installed_apps() else None,
 		announcement=announcement(doc),
 		llms_summary=doc.llms_summary,
 		robots_txt=doc.robots_txt,

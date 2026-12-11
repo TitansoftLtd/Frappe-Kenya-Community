@@ -638,6 +638,46 @@
     "text_key": "menu_eco_button",
     "description": "Products menu panel: button that shows the ecosystem apps",
     "text": "Explore Ecosystem Apps →"
+   },
+   {
+    "text_key": "newsletter_title",
+    "description": "Footer sign-up: heading (shown when Community Details has a Newsletter Email Group)",
+    "text": "Get event updates by email"
+   },
+   {
+    "text_key": "newsletter_text",
+    "description": "Footer sign-up: text under the heading",
+    "text": "New meetups, webinars and recordings, straight to your inbox. Unsubscribe any time."
+   },
+   {
+    "text_key": "newsletter_label",
+    "description": "Footer sign-up: label of the email box, read by screen readers",
+    "text": "Email address"
+   },
+   {
+    "text_key": "newsletter_placeholder",
+    "description": "Footer sign-up: hint inside the email box",
+    "text": "you@example.com"
+   },
+   {
+    "text_key": "newsletter_button",
+    "description": "Footer sign-up: button",
+    "text": "Subscribe"
+   },
+   {
+    "text_key": "newsletter_sending",
+    "description": "Footer sign-up: shown while sending",
+    "text": "Sending…"
+   },
+   {
+    "text_key": "newsletter_thanks",
+    "description": "Footer sign-up: shown after signing up",
+    "text": "Almost done: check your inbox and click the link to confirm."
+   },
+   {
+    "text_key": "newsletter_error",
+    "description": "Footer sign-up: shown when signing up fails",
+    "text": "That didn't work. Check the address and try again in a minute."
    }
   ],
   "logo_on_dark": "/assets/frappe_kenya/images/brand/fkc-logo-blue-tile-for-dark-backgrounds.svg",
@@ -943,6 +983,40 @@
     }
    ],
    "texts": []
+  },
+  {
+   "route": "404",
+   "page_title": "Page not found | {community}",
+   "meta_description": "This page could not be found on the {community} website.",
+   "eyebrow": "Page not found",
+   "heading": "We couldn't find that page",
+   "lead": "It may have moved, or the address may be mistyped. Try the home page or our events, or see what the community has been up to below.",
+   "sections": [
+    {
+     "section": "Upcoming events",
+     "doctype": "Community Page Section"
+    },
+    {
+     "section": "Past events",
+     "doctype": "Community Page Section"
+    },
+    {
+     "section": "Call to action",
+     "doctype": "Community Page Section"
+    }
+   ],
+   "texts": [
+    {
+     "text_key": "not_found_home",
+     "description": "Not-found page: button to the home page",
+     "text": "Go to the home page"
+    },
+    {
+     "text_key": "not_found_events",
+     "description": "Not-found page: button to the events page",
+     "text": "See our events"
+    }
+   ]
   }
  ],
  "app_categories": [

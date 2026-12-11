@@ -125,6 +125,40 @@
 	});
 	if (!("IntersectionObserver" in window)) return;
 	document.documentElement.classList.add("fk-js");
+	// The footer sign-up: send the address, then say to check the inbox (the email has a confirm link).
+	// Pages are cached for everyone, so a signed-in visitor's CSRF token is fetched first; guests need none.
+	function csrfToken() {
+		var token = window.frappe && frappe.csrf_token;
+		if (token && token !== "None") return Promise.resolve(token);
+		return fetch("/api/method/frappe_kenya.api.csrf_token", { credentials: "same-origin" })
+			.then(function (r) { return r.ok ? r.json() : {}; })
+			.then(function (r) { return r.message || ""; })
+			.catch(function () { return ""; });
+	}
+	document.addEventListener("submit", function (event) {
+		var form = event.target.closest && event.target.closest("form.fk-news");
+		if (!form) return;
+		event.preventDefault();
+		var input = form.querySelector("input[type=email]"), button = form.querySelector("button"), msg = form.querySelector(".fk-news-msg");
+		var say = function (text, cls) { msg.textContent = text; msg.className = "fk-news-msg" + (cls ? " " + cls : ""); };
+		if (!input.value.trim() || !input.checkValidity()) { say(form.dataset.error, "fk-bad"); input.focus(); return; }
+		button.disabled = true;
+		say(form.dataset.sending);
+		csrfToken().then(function (token) {
+			return fetch("/api/method/frappe_kenya.api.subscribe", {
+				method: "POST",
+				credentials: "same-origin",
+				headers: { "Content-Type": "application/json", Accept: "application/json", "X-Frappe-CSRF-Token": token },
+				body: JSON.stringify({ email: input.value.trim() }),
+			});
+		}).then(function (r) {
+			if (!r.ok) throw new Error(r.status);
+			form.classList.add("fk-done");
+			say(form.dataset.thanks, "fk-ok");
+		}).catch(function () {
+			say(form.dataset.error, "fk-bad");
+		}).then(function () { button.disabled = false; });
+	});
 	document.addEventListener("DOMContentLoaded", function () {
 		var observer = new IntersectionObserver(function (entries) {
 			entries.forEach(function (entry) {

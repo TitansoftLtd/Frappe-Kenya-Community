@@ -6,3 +6,4 @@ frappe_kenya.patches.move_events_to_buzz
 # Patches added in this section will be executed after doctypes are migrated
 frappe_kenya.patches.remove_speakers_page
 frappe_kenya.patches.use_branded_share_image
+frappe_kenya.patches.add_newsletter_and_not_found_page

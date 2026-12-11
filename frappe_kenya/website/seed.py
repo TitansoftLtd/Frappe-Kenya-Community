@@ -38,8 +38,32 @@ def run():
 		for values in seed[part]:
 			if not frappe.db.exists(doctype, {key: values[key]}):
 				frappe.get_doc({"doctype": doctype, **values}).insert(ignore_permissions=True)
+	ensure_newsletter_group()
 	upload_images()
 	sync_texts()
+
+
+NEWSLETTER_GROUP = "Website Subscribers"
+
+
+def ensure_newsletter_group():
+	"""Give the footer sign-up its own email group, unless Community Details already names one."""
+	if "newsletter" not in frappe.get_installed_apps() or not frappe.db.get_single_value("Community Details", "community_name"):
+		return
+	if frappe.db.get_single_value("Community Details", "newsletter_group"):
+		return
+	if not frappe.db.exists("Email Group", NEWSLETTER_GROUP):
+		frappe.get_doc({"doctype": "Email Group", "title": NEWSLETTER_GROUP}).insert(ignore_permissions=True)
+	frappe.db.set_single_value("Community Details", "newsletter_group", NEWSLETTER_GROUP)
+	frappe.clear_document_cache("Community Details", "Community Details")
+
+
+def add_page(route):
+	"""Add the seed's page at `route`, if the site does not have it."""
+	if frappe.db.exists("Community Page", route):
+		return
+	page = next(p for p in load()["pages"] if p["route"] == route)
+	frappe.get_doc({"doctype": "Community Page", **page}).insert(ignore_permissions=True)
 
 
 def upload_images():
