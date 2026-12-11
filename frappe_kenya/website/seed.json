@@ -82,6 +82,11 @@
     "label": "X",
     "url": "https://x.com/frappekenya",
     "icon": "x"
+   },
+   {
+    "label": "YouTube",
+    "url": "https://www.youtube.com/@frappekenyacommunity",
+    "icon": "youtube"
    }
   ],
   "primary_color": "#0289F7",
@@ -209,6 +214,21 @@
     "text_key": "stat_partners",
     "description": "Highlights: label under the number of partners",
     "text": "partners and sponsors"
+   },
+   {
+    "text_key": "stat_apps",
+    "description": "Home page hero: label under the number of apps on the Products page",
+    "text": "apps to explore"
+   },
+   {
+    "text_key": "hero_products_button",
+    "description": "Home page hero: second button, to the Products page (when there is no Join the Community Link)",
+    "text": "Discover Frappe apps"
+   },
+   {
+    "text_key": "latest_event_badge",
+    "description": "Home page hero: label on the latest event, shown on the photo while no event is coming up",
+    "text": "Latest event"
    },
    {
     "text_key": "upcoming_eyebrow",

@@ -368,19 +368,21 @@ def no_events(p):
 	info = d.details()
 	links = [(S("propose_event"), info.propose_event_link, True), (S("join_button"), info.join_link, False)]
 	return [
-		f"    div.fk-empty $stack {{gap:12px;align-items:center;text-align:center;padding:44px 28px;border:1.5px dashed {LINE};border-radius:20px;background:#ffffff}}",
-		"      span.fk-icon.fk-i-calendar",
-		f"      h3 {t(PS(p, 'upcoming_empty_title'))} $h3",
-		f"      p {t(PS(p, 'upcoming_empty_text'))} $body {{max-width:560px}}",
-		"      div {display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}",
+		f"    div.fk-empty.fk-empty-row {{display:flex;align-items:center;gap:22px;padding:26px 30px;border:1px solid {LINE};border-radius:20px;background:#ffffff}} t{{flex-direction:column;align-items:flex-start}}",
+		"      span.fk-icon.fk-i-calendar {margin:0}",
+		"      div $stack {flex:1;gap:4px}",
+		f"        h3 {t(PS(p, 'upcoming_empty_title'))} $h3",
+		f"        p {t(PS(p, 'upcoming_empty_text'))} $body",
+		"      div {display:flex;flex-wrap:wrap;gap:12px;flex:none}",
 		*[f"        {button(label, href, primary)}" for label, href, primary in links if href],
 	]
 
 
-def icon_cards(items, columns="$grid3", level=2):
+def icon_cards(items, columns="$grid3", level=2, center=False):
 	rows = [f"div {columns}"]
+	card = "  div $card {gap:10px;align-items:center;text-align:center}" if center else "  div $card {gap:10px}"
 	for title, text, icon in items:
-		rows += ["  div $card {gap:10px}", f"    span.fk-icon.fk-i-{icon}", f"    h3 {t(title)} $h3", f"    p {t(text)} $body"]
+		rows += [card, f"    span.fk-icon.fk-i-{icon}", f"    h3 {t(title)} $h3", f"    p {t(text)} $body"]
 	return indent(rows, level)
 
 
@@ -508,8 +510,8 @@ def past_section(p, tint):
 	if not items:
 		return []
 	home = p["route"] == "home"
-	link = (S("all_events"), f"/{d.EVENT_HUB}#past") if home and len(items) > 6 else None
-	items = items[:6] if home else items
+	link = (S("all_events"), f"/{d.EVENT_HUB}#past") if home and len(items) > 3 else None
+	items = items[:3] if home else items
 	return plain_section([*section_head(PS(p, "past_eyebrow"), PS(p, "past_title"), PS(p, "past_lead"), link=link), *event_grid(items)], tint=tint, label="Past events", anchor="past")
 
 
@@ -524,7 +526,7 @@ def about_section(p, tint):
 	if not p.get("cards"):
 		return []
 	columns = "$grid2" if len(p["cards"]) in (2, 4) else "$grid3"
-	return plain_section([*section_head(PS(p, "about_eyebrow"), PS(p, "about_title")), *icon_cards(p["cards"], columns)], tint=tint, label="About")
+	return plain_section([*section_head(PS(p, "about_eyebrow"), PS(p, "about_title"), center=True), *icon_cards(p["cards"], columns, center=True)], tint=tint, label="About")
 
 
 # The hosts and sponsors of the published Buzz events, each company once.
@@ -591,7 +593,9 @@ def discover_section(p, tint):
 		rows += app_grid(items)
 	if "products" in d.site_pages() and p["route"] != "products":
 		rows.append(f"    {button(S('discover_button'), '/products', extra=' {align-self:flex-start}')}")
-	return plain_section(rows, tint=tint, label="Discover Frappe", anchor="frappe")
+	section = plain_section(rows, tint=tint, label="Discover Frappe", anchor="frappe")
+	section[0] = section[0].replace("section.fk-reveal", "section.fk-reveal.fk-dark", 1)
+	return section
 
 
 def frappe_apps_section(p, tint):
@@ -707,10 +711,10 @@ SECTIONS = {
 	"FAQ": faq_section,
 	"Call to action": lambda p, tint: cta(p),
 }
-BANDED = {"Highlights", "Call to action"}
+BANDED = {"Highlights", "Discover Frappe", "Call to action"}
 # Each kind's usual sections, used while its Page Sections table is empty.
 DEFAULT_SECTIONS = {
-	"home": ["Highlights", "Upcoming events", "Why join", "Discover Frappe", "Past events", "Partners", "FAQ", "Call to action"],
+	"home": ["Upcoming events", "Past events", "Why join", "Discover Frappe", "Partners", "FAQ", "Call to action"],
 	"products": ["Apps in tabs", "About", "FAQ", "Call to action"],
 	"events": ["Upcoming events", "Past events", "Call to action"],
 	"partners": ["Partners", "Call to action"],
@@ -736,7 +740,12 @@ def home_hero(p):
 	"""The home page's top: the community's pitch on the left, the next event (or a photo) on the right."""
 	info = d.details()
 	e = d.spotlight()
-	buttons = [(S("hero_events_button"), f"/{d.EVENT_HUB}", True), (S("join_button"), info.join_link, False)]
+	# The second button joins the community when there is a link for it, else opens the Products page.
+	products = "/products" if "products" in d.site_pages() else None
+	second = (S("join_button"), info.join_link, False) if info.join_link else (S("hero_products_button"), products, False)
+	buttons = [(S("hero_events_button"), f"/{d.EVENT_HUB}", True), second]
+	numbers = d.stats()
+	figures = [(numbers.events, S("stat_events")), (numbers.partners, S("stat_partners")), (numbers.apps, S("stat_apps"))]
 	rows = [
 		f"section.fk-hero $section {{background:{TINT};padding:72px 0}} t{{padding:52px 0}} m{{padding:36px 0}} // Hero",
 		"  div $wrap {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;position:relative;z-index:1} t{grid-template-columns:minmax(0,1fr);gap:40px}",
@@ -746,6 +755,12 @@ def home_hero(p):
 		*[f"      p {t(text)} $lead" for text in d.paragraphs(p["lead"])],
 		"      div {display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}",
 		*[f"        {button(label, href, primary)}" for label, href, primary in buttons if href],
+		"      div.fk-hero-stats {display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:18px;padding-top:22px;border-top:1px solid " + LINE + "} m{gap:14px 26px}",
+		*[row for value, label in figures if value for row in (
+			"        div $stack {gap:2px}",
+			f"          p.fk-stat {t(str(value))} {{font-size:34px}} m{{font-size:28px}}",
+			f"          p {t(label)} {{font-size:13.5px;font-weight:600;color:{MUTED}}}",
+		)],
 	]
 	if e:
 		register = e.links.register
@@ -765,10 +780,18 @@ def home_hero(p):
 		]
 	elif p.get("hero"):
 		src, alt = p["hero"]
+		latest = next(iter(d.past_events()), None)
 		rows += [
-			"    div {display:flex;justify-content:center}",
+			"    div.fk-hero-frame {position:relative;display:flex;justify-content:center}",
 			f"      img.fk-hero-img [src={q(src)} alt={q(alt)} {dimensions(src)}loading=eager fetchpriority=high] {{width:100%;height:auto;border-radius:24px;display:block}}",
 		]
+		if latest:
+			rows += [
+				f"      a.fk-float [href={q(latest.href)}]",
+				f"        span.fk-float-label {t(S('latest_event_badge'))}",
+				f"        span.fk-float-title {t(latest.title)}",
+				f"        span.fk-float-date {t(latest.date)}",
+			]
 	return rows
 
 
