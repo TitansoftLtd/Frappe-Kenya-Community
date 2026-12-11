@@ -23,16 +23,6 @@
     "link": "/events"
    },
    {
-    "label": "Upcoming events",
-    "link": "/events#upcoming",
-    "shown_under": "Events"
-   },
-   {
-    "label": "Past events",
-    "link": "/events#past",
-    "shown_under": "Events"
-   },
-   {
     "label": "Products",
     "link": "/products"
    },
@@ -388,6 +378,11 @@
     "text_key": "details_when",
     "description": "Event pages: details card, when",
     "text": "When"
+   },
+   {
+    "text_key": "details_time",
+    "description": "Event pages: label for the time, at the top of the page",
+    "text": "Time"
    },
    {
     "text_key": "details_where",

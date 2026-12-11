@@ -173,6 +173,12 @@ a.fk-card:hover,.fk-speaker:hover{transform:translateY(-4px);border-color:rgba(2
 @media (max-width:1023px){.fk-rot-wrap{order:2}}
 @media (prefers-reduced-motion: reduce){.fk-rot-track{animation:none}.fk-rot-row{overflow-x:auto}}
 .fk-empty-row .fk-icon{margin:0}
+.fk-facts{grid-column:1 / -1;border:1px solid #E3E8EF;box-shadow:0 24px 50px -34px rgba(17,24,39,.4)}
+.fk-fact+.fk-fact{border-left:1px solid #E3E8EF}
+.fk-fact .fk-icon{margin:0}
+@media (max-width:767px){.fk-fact+.fk-fact{border-left:none;border-top:1px solid #E3E8EF}}
+.fk-event-cover .fk-cover{border-radius:22px}
+.fk-prose p:empty{display:none}
 .fk-dark{position:relative;overflow:hidden;background:radial-gradient(640px 360px at 100% 0%,rgba(2,137,247,.35),transparent 60%),radial-gradient(520px 320px at 0% 100%,rgba(2,137,247,.18),transparent 60%),#111827!important}
 .fk-dark h2.__text_block__,.fk-dark .fk-app h3.__text_block__{color:#ffffff!important}
 .fk-dark .__text_block__{color:rgba(255,255,255,.72)!important}

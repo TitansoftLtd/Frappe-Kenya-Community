@@ -399,7 +399,7 @@ def speaker_card(s):
 	else:
 		face = [f"  div.fk-avatar.fk-initials {t(initials(s.full_name))}"]
 	rows = [
-		"div.fk-speaker $card {align-items:center;text-align:center;gap:6px;padding:28px 20px 24px}",
+		"div.fk-speaker $card {align-items:center;text-align:center;gap:6px;padding:28px 20px 24px;box-sizing:border-box;width:calc(25% - 15px)} t{width:calc(50% - 10px)} m{width:100%}",
 		*face,
 		f"  h3 {t(s.full_name)} $h3 {{margin-top:10px;font-size:18px}}",
 		*([f"  p {t(s.role)} {{font-size:14px;font-weight:600;color:{MUTED}}}"] if s.role else []),
@@ -415,7 +415,8 @@ def speaker_card(s):
 
 
 def speaker_grid(people, level=2):
-	return indent(["div.fk-speakers $grid4", *indent([row for s in people for row in speaker_card(s)], 1)], level)
+	# Rows that wrap and centre, so two or three speakers sit in the middle, not at the left.
+	return indent(["div.fk-speakers {display:flex;flex-wrap:wrap;justify-content:center;gap:20px} m{gap:16px}", *indent([row for s in people for row in speaker_card(s)], 1)], level)
 
 
 def logo_box(org, cls="fk-logo"):
@@ -863,40 +864,60 @@ def event_actions(p):
 	return [button(label, href, primary, icon) for label, href, primary, icon in items if href]
 
 
-def event_hero(p):
-	e = p["event"]
+def event_facts(e):
+	"""When and where, as three tiles in a strip."""
 	place = S("online") if e.online else ", ".join(filter(None, [e.venue, e.address]))
+	facts = [("calendar", S("details_when"), e.date), ("clock", S("details_time"), e.time), ("video" if e.online else "pin", S("details_where"), place)]
+	rows = ["div.fk-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:18px;background:#ffffff} m{grid-template-columns:minmax(0,1fr)}"]
+	for icon, label, value in facts:
+		rows += [
+			"  div.fk-fact {display:flex;gap:12px;align-items:flex-start;padding:16px 18px;min-width:0}",
+			f"    span.fk-icon.fk-icon-sm.fk-i-{icon}",
+			"    div $stack {gap:2px;min-width:0}",
+			f"      p {t(label)} {{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:{SKY}}}",
+			f"      p {t(value)} {{font-size:14.5px;line-height:1.45;font-weight:600;color:{INK}}}",
+		]
+	return rows
+
+
+def event_hero(p):
+	"""The top of an event's page: its type and status, title, a sentence or two about it, when and
+	where, its buttons, and its banner."""
+	e = p["event"]
 	actions = event_actions(p)
 	status = S("upcoming_badge") if e.upcoming else S("past_badge")
 	rows = [
-		f"section.fk-hero $section {{background:{TINT};padding:48px 0 56px}} t{{padding:40px 0}} m{{padding:28px 0 32px}} // Hero",
-		"  div $wrap $stack {gap:28px;position:relative;z-index:1}",
+		f"section.fk-hero $section {{background:{TINT};padding:44px 0 64px}} t{{padding:36px 0 48px}} m{{padding:28px 0 36px}} // Hero",
+		"  div $wrap $stack {gap:30px;position:relative;z-index:1}",
 		"    nav.fk-crumbs [aria-label=Breadcrumb] {display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:" + MUTED + "}",
 		f"      a [href=/{d.EVENT_HUB}] {t(S('breadcrumb_events'))} {{color:{BLUE};font-weight:600;text-decoration:none}} :hover{{text-decoration:underline}}",
 		"      span \"/\"",
 		f"      span {t(e.title)}",
-		"    div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center} t{grid-template-columns:minmax(0,1fr);gap:32px}",
-		"      div $stack {gap:18px}",
+		"    div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:52px;align-items:center} t{grid-template-columns:minmax(0,1fr);gap:32px}",
+		"      div $stack {gap:20px}",
 		"        div {display:flex;flex-wrap:wrap;gap:8px}",
 		f"          span.fk-chip {t(e.kind)}",
 		f"          span.fk-chip{'.fk-chip-live' if e.upcoming else '.fk-chip-past'} {t(status)}",
 		f"        h1 {t(e.title)} {{font-family:Poppins;font-size:48px;letter-spacing:-.02em;font-weight:700;line-height:1.1;color:{INK}}} t{{font-size:40px}} m{{font-size:31px}}",
-		f"        p {t(e.summary)} $lead",
-		"        div $stack {gap:10px}",
-		f"          p.fk-meta.fk-meta-lg.fk-i-calendar {t(e.date)}",
-		f"          p.fk-meta.fk-meta-lg.fk-i-clock {t(e.time)}",
-		f"          p.fk-meta.fk-meta-lg.fk-i-{'video' if e.online else 'pin'} {t(place)}",
-		*(["        div {display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}", *[f"          {a}" for a in actions]] if actions else []),
+		*([f"        p {t(e.lede)} $lead"] if e.lede else []),
+		*(["        div {display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}", *[f"          {a}" for a in actions]] if actions else []),
 		"      div.fk-event-cover",
 		*indent(banner(e, cls="fk-cover", eager=True), 4),
+		*indent(event_facts(e), 2),
 	]
 	return rows
 
 
-def detail_row(icon, label, value_rows):
+def detail_row(icon, label, value_rows, logo=None):
+	"""One line of the details card: an icon tile (or a logo in its place), a label and the value."""
+	tile = (
+		f"    img.fk-detail-logo [src={q(logo[0])} alt={q(logo[1])} width=38 height=38 loading=lazy] {{width:38px;height:38px;flex:none;object-fit:contain;border-radius:11px;background:#ffffff;border:1px solid {LINE};box-sizing:border-box;padding:3px}}"
+		if logo
+		else f"    span.fk-icon.fk-icon-sm.fk-i-{icon}"
+	)
 	return [
 		"  div {display:flex;gap:14px;align-items:flex-start}",
-		f"    span.fk-icon.fk-icon-sm.fk-i-{icon}",
+		tile,
 		"    div $stack {gap:3px;min-width:0}",
 		f"      p {t(label)} {{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:{SKY}}}",
 		*indent(value_rows, 3),
@@ -917,16 +938,13 @@ def event_details_card(p):
 	host = p["host"]
 	host_name = host.organisation_name if host else info.name
 	host_logo = (host.logo if host else info.logo) or None
-	host_row = ["div {display:flex;align-items:center;gap:10px}"]
-	if host_logo:
-		host_row.append(f"  img [src={q(host_logo)} alt={q(host_name)} width=36 height=36 loading=lazy] {{width:36px;height:36px;object-fit:contain;border-radius:8px;background:#ffffff;border:1px solid {LINE}}}")
-	host_row.append(f"  {'a [href=' + q(host.website) + ' target=_blank rel=noopener]' if host and host.website else 'p'} {t(host_name)} {value} :hover{{color:{BLUE}}}")
+	host_row = [f"{'a [href=' + q(host.website) + ' target=_blank rel=noopener]' if host and host.website else 'p'} {t(host_name)} {value} :hover{{color:{BLUE}}}"]
 	rows = [
 		f"aside.fk-details $card {{gap:22px;padding:28px;position:sticky;top:100px}} t{{position:static}}",
 		f"  h2 {t(S('details_title'))} $h3",
 		*detail_row("calendar", S("details_when"), [f"p {t(e.date)} {value}", f"p {t(e.time)} {small}"]),
 		*detail_row("video" if e.online else "pin", S("details_where"), where),
-		*detail_row("users", S("details_host"), host_row),
+		*detail_row("users", S("details_host"), host_row, logo=(host_logo, host_name) if host_logo else None),
 	]
 	if e.upcoming:
 		rows += [
@@ -1014,7 +1032,7 @@ def event_speakers_section(p, tint):
 		return []
 	e = p["event"]
 	title = S("event_speakers_title") if e.upcoming else S("event_speakers_title_past")
-	return plain_section([*section_head(S("event_speakers_eyebrow"), title), *speaker_grid(p["speakers"])], tint=tint, label="Speakers")
+	return plain_section([*section_head(S("event_speakers_eyebrow"), title, center=True), *speaker_grid(p["speakers"])], tint=tint, label="Speakers")
 
 
 def event_sponsors_section(p, tint):
@@ -1434,12 +1452,13 @@ def retire_pages(pages):
 			frappe.delete_doc("Builder Page", page.name, ignore_permissions=True, force=True)
 
 
-def step_aside_buzz_pages(pages):
-	"""Unpublish Buzz's own pages at addresses this app builds (its events list at /events), so ours
-	is the one shown. Buzz's dynamic event page stays as the fallback for a just-published event."""
-	for page in frappe.get_all("Builder Page", filters={"route": ["in", list(pages)], "project_folder": ["!=", FOLDER], "published": 1}, fields=["name", "project_folder"]):
-		if page.project_folder:
-			frappe.db.set_value("Builder Page", page.name, "published", 0)
+def remove_buzz_pages(pages):
+	"""Delete Buzz's own Builder pages at addresses this app builds: its events list at /events and
+	its dynamic event page at /events/:route. Builder restores them on every migrate, and this
+	build runs after, so they never stay in the Builder page list."""
+	for page in frappe.get_all("Builder Page", filters={"project_folder": ["!=", FOLDER]}, fields=["name", "route", "project_folder"]):
+		if page.project_folder and (page.route in pages or page.route.startswith("events/")):
+			frappe.delete_doc("Builder Page", page.name, ignore_permissions=True, force=True)
 
 
 def run():
@@ -1456,7 +1475,7 @@ def _run():
 	ensure_fonts()
 	ensure_folder()
 	retire_pages(pages)
-	step_aside_buzz_pages(pages)
+	remove_buzz_pages(pages)
 	upsert_component("fk-header", "Site Header", header_markup())
 	upsert_component("fk-footer", "Site Footer", footer_markup())
 	names = [upsert_page(route, page) for route, page in pages.items()]

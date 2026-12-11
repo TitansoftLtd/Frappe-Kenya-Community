@@ -48,6 +48,17 @@ def setup():
 	for row in rows:
 		row["module"] = MODULE
 	create_custom_fields({"Buzz Event": rows}, update=True)
+	keep_home_page()
+
+
+def keep_home_page():
+	"""Buzz gives its Buzz User role the home page /events, so signed-in users skip the site's home.
+	Buzz restores it as a fixture on every migrate, so clear it after each one."""
+	roles = frappe.get_all("Role", filters={"home_page": "/events"}, pluck="name")
+	for role in roles:
+		frappe.db.set_value("Role", role, "home_page", None)
+	if roles:
+		frappe.cache.delete_key("home_page")
 
 
 def check_photos(doc, method=None):

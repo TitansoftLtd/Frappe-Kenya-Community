@@ -481,6 +481,30 @@ def moment(day, time, zone):
 	return aware(f"{day} {time or '00:00:00'}", zone)
 
 
+def lede(text, limit=200):
+	"""The opening of a text, for the top of an event's page: whole sentences up to `limit`
+	characters, else cut at a word with an ellipsis."""
+	text = re.sub(r"\s+", " ", text or "").strip()
+	if len(text) <= limit:
+		return text
+	ends = [m.end() for m in re.finditer(r"[.!?](?=\s)", text[: limit + 1])]
+	if ends and ends[-1] >= limit // 3:
+		return text[: ends[-1]]
+	return text[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def without_name(address, name):
+	"""A venue's address without the venue's own name, which venues often repeat at its start."""
+	parts = [part.strip() for part in (address or "").split(",")]
+	return ", ".join(part for part in parts if part and part.lower() != (name or "").strip().lower())
+
+
+def clean_html(html):
+	"""An event's description without the empty paragraphs editors leave between real ones."""
+	empty = r"<p[^>]*>(?:\s|&nbsp;|<br\s*/?>)*</p>"
+	return re.sub(empty, "", html or "", flags=re.I).strip()
+
+
 def event_card(r):
 	"""A published Buzz Event in the shape the pages use."""
 	zone = r.time_zone or "Africa/Nairobi"
@@ -503,6 +527,7 @@ def event_card(r):
 		buzz_route=r.route,
 		href=f"/{EVENT_HUB}/{r.route}",
 		summary=summary,
+		lede=lede(summary),
 		banner=r.card_image or r.banner_image or None,
 		banner_alt=r.title.strip(),
 		start=start,
@@ -512,7 +537,7 @@ def event_card(r):
 		time=f"{clock(start)} – {clock(end)} ({zone_label(zone, start)})",
 		online=online,
 		venue=(venue.name if venue else None) or ("Online" if online else ""),
-		address=(venue.address or "").strip() if venue else "",
+		address=without_name(venue.address, venue.name) if venue else "",
 		map_link=map_link,
 		featured=bool(r.get("fk_featured")),
 		host=r.host or None,
@@ -622,7 +647,7 @@ def event_pages():
 			description=e.summary,
 			h1=e.title,
 			eyebrow=e.kind,
-			about=doc.about or "",
+			about=clean_html(doc.about),
 			host=host(doc.host),
 			speakers=event_speakers(e.name),
 			sponsors=event_sponsors(e.name),
