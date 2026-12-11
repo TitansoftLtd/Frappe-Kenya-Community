@@ -29,28 +29,45 @@ MOVED_KEY = "frappe_kenya_upcoming_events"
 # ---------------------------------------------------------------- rebuilding
 
 
+# Set by every save that should rebuild the site. A save during a running build cannot queue a
+# second job (the queue keeps one rebuild job at a time), so the running job checks this when it
+# finishes and builds again: a quick run of saves never leaves the pages behind.
+REBUILD_WANTED = "frappe_kenya_rebuild_wanted"
+
+
 def queue_rebuild():
 	# Install and migrate rebuild the site themselves once they finish (see hooks.py).
 	if frappe.flags.in_install or frappe.flags.in_migrate or frappe.flags.in_patch or frappe.flags.in_test:
 		return
+	# After the commit, so the build that picks up the flag sees the saved record.
+	frappe.db.after_commit.add(request_rebuild)
+
+
+def request_rebuild():
+	frappe.cache.set_value(REBUILD_WANTED, 1)
 	frappe.enqueue(
 		"frappe_kenya.website.data.rebuild_job",
 		queue="short",
 		job_id=REBUILD_JOB,
-		deduplicate=True,  # many saves in a row (say, a data import) still make one rebuild
-		enqueue_after_commit=True,  # so the job sees the saved record
+		deduplicate=True,  # many saves in a row (say, a data import) still make one job
 	)
 
 
 def rebuild_job():
 	from frappe_kenya.website import build
 
-	build.run()
-	frappe.db.commit()
-	# A visitor's request that began before the commit can put the old page back in the page cache
-	# after run() cleared it. Clear again once such requests are done.
-	time.sleep(5)
-	build.clear_caches()
+	# Bounded, so a record saved over and over cannot keep the worker busy for good; the next save
+	# after that queues a fresh job.
+	for _ in range(5):
+		frappe.cache.delete_value(REBUILD_WANTED)
+		build.run()
+		frappe.db.commit()
+		# A visitor's request that began before the commit can put the old page back in the page
+		# cache after run() cleared it. Clear again once such requests are done.
+		time.sleep(5)
+		build.clear_caches()
+		if not frappe.cache.get_value(REBUILD_WANTED):
+			break
 
 
 def upcoming_signature():
