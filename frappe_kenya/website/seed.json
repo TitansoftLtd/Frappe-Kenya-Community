@@ -12,7 +12,7 @@
   "city": "Nairobi",
   "country": "Kenya",
   "country_code": "KE",
-  "propose_event_link": "https://events.frappecommunity.africa/b/event-proposal",
+  "propose_event_link": "/b/event-proposal",
   "menu_items": [
    {
     "label": "Home",
@@ -115,11 +115,6 @@
     "text": "Speak at an event"
    },
    {
-    "text_key": "footer_sponsor",
-    "description": "Footer: sponsor link",
-    "text": "Become a sponsor"
-   },
-   {
     "text_key": "copyright",
     "description": "Footer: copyright line. {year} is the current year",
     "text": "© {year} {community}. Built with Frappe."
@@ -160,11 +155,6 @@
     "text": "Propose an event"
    },
    {
-    "text_key": "sponsor_button",
-    "description": "Buttons: become a sponsor",
-    "text": "Become a sponsor"
-   },
-   {
     "text_key": "spotlight_badge",
     "description": "Home page: badge on the next event",
     "text": "Next event"
@@ -198,11 +188,6 @@
     "text_key": "stat_events",
     "description": "Highlights: label under the number of events held",
     "text": "events held"
-   },
-   {
-    "text_key": "stat_speakers",
-    "description": "Highlights: label under the number of speakers",
-    "text": "community speakers"
    },
    {
     "text_key": "stat_partners",
@@ -293,11 +278,6 @@
     "text_key": "partners_lead",
     "description": "Partners section: text",
     "text": "The companies whose support keeps our events open to everyone."
-   },
-   {
-    "text_key": "partners_sponsors",
-    "description": "Partners page: heading over the sponsors",
-    "text": "Sponsors"
    },
    {
     "text_key": "faq_eyebrow",
@@ -525,6 +505,36 @@
     "text": "Every app is open source and built on the Frappe Framework, so they can run side by side on one site and share the same data, users and permissions."
    },
    {
+    "text_key": "apps_tabs_eyebrow",
+    "description": "Products page, apps in tabs: label",
+    "text": "Explore"
+   },
+   {
+    "text_key": "apps_tabs_title",
+    "description": "Products page, apps in tabs: heading",
+    "text": "Frappe apps and custom solutions"
+   },
+   {
+    "text_key": "apps_tab",
+    "description": "Products page, apps in tabs: first tab (the Frappe apps)",
+    "text": "Frappe apps"
+   },
+   {
+    "text_key": "community_apps_tab",
+    "description": "Products page, apps in tabs: second tab (apps the community built)",
+    "text": "Custom Solutions"
+   },
+   {
+    "text_key": "apps_filter_all",
+    "description": "Products page, apps in tabs: filter showing every category",
+    "text": "All"
+   },
+   {
+    "text_key": "apps_filter_label",
+    "description": "Products page, apps in tabs: what the category filters are, for screen readers",
+    "text": "Filter by category"
+   },
+   {
     "text_key": "app_link",
     "description": "App card: link to a page of this site",
     "text": "Learn more →"
@@ -598,11 +608,6 @@
     "text_key": "menu_eco_button",
     "description": "Products menu panel: button that shows the ecosystem apps",
     "text": "Explore Ecosystem Apps →"
-   },
-   {
-    "text_key": "partners_hosts",
-    "description": "Partners page: heading above the event hosts",
-    "text": "Event hosts"
    }
   ],
   "logo_on_dark": "/assets/frappe_kenya/images/brand/fkc-logo-blue-tile-for-dark-backgrounds.svg"
@@ -684,7 +689,7 @@
     },
     {
      "question": "Can my company sponsor or host an event?",
-     "answer": "Yes. Use Become a sponsor on an upcoming event, or propose an event if you would like to host one at your offices."
+     "answer": "Yes. Propose an event to sponsor a meetup, or to host one at your offices. Tell us what you would like to support and the organisers will be in touch."
     }
    ],
    "texts": []
@@ -707,13 +712,10 @@
    "lead": "ERPNext and the Frappe apps cover accounting, stock, manufacturing, HR and payroll, sales, support and more. All of them are open source, built on the Frappe Framework, and supported by a growing community in Kenya and across Africa.",
    "sections": [
     {
+     "section": "Apps in tabs"
+    },
+    {
      "section": "About"
-    },
-    {
-     "section": "Frappe apps"
-    },
-    {
-     "section": "Community apps"
     },
     {
      "section": "FAQ"
@@ -801,14 +803,19 @@
   {
    "route": "about",
    "page_title": "About | {community}",
-   "meta_description": "The Frappe Kenya Community is a volunteer-run community for people who build and use Frappe and ERPNext in Kenya and across Africa.",
+   "meta_description": "Frappe Kenya Community is an open, volunteer-run community for everyone who builds, implements and runs businesses on Frappe and ERPNext, in Kenya and across Africa.",
    "eyebrow": "About",
-   "heading": "Bringing Frappe to Kenya and Africa",
-   "lead": "We bring together the people who build, implement and use Frappe and ERPNext, so that knowledge is shared and every business in Kenya and across Africa can benefit from open-source software.",
+   "heading": "A home for Frappe in Kenya and across Africa",
+   "lead": "Frappe Kenya Community is an open, volunteer-run community for everyone who builds, implements and runs businesses on Frappe and ERPNext. We meet, share what works and help more African businesses benefit from open-source software.",
    "cards": [
     {
+     "card_title": "Our mission",
+     "description": "Help businesses across Kenya and Africa run on open-source software, and grow the local talent that builds and supports it.",
+     "icon": "rocket"
+    },
+    {
      "card_title": "What we do",
-     "description": "We run meetups, conferences and webinars where members share what they have built, demo new apps and talk through real implementations.",
+     "description": "Meetups, conferences and webinars where members demo what they have built, walk through real implementations and learn new Frappe apps.",
      "icon": "calendar"
     },
     {
@@ -817,24 +824,46 @@
      "icon": "users"
     },
     {
-     "card_title": "How it runs",
-     "description": "The community is volunteer-run and supported by partner companies who sponsor events and lend their venues and speakers.",
-     "icon": "heart"
+     "card_title": "Built for local needs",
+     "description": "KRA compliance, Kenyan payroll, M-Pesa payments and the other localisations businesses here need, shared by the people who build them.",
+     "icon": "shield"
+    },
+    {
+     "card_title": "Part of a global ecosystem",
+     "description": "Frappe's apps are built in the open by people around the world. We connect members here with that wider ecosystem.",
+     "icon": "globe"
     },
     {
      "card_title": "How to take part",
-     "description": "Come to an event, propose a talk, host a meetup or sponsor one. Every contribution keeps the community growing.",
-     "icon": "rocket"
+     "description": "Come to an event, propose a talk or host a meetup at your offices. Every contribution keeps the community growing.",
+     "icon": "mic"
     }
    ],
    "texts": [
     {
-     "text_key": "why_eyebrow",
-     "description": "Why join section: label (this page)",
-     "text": "Why it matters"
+     "text_key": "about_eyebrow",
+     "description": "About section: label (this page)",
+     "text": "Who we are"
+    },
+    {
+     "text_key": "about_title",
+     "description": "About section: heading (this page)",
+     "text": "Open, local and run by volunteers"
     }
    ],
    "faqs": [
+    {
+     "question": "What is the Frappe Kenya Community?",
+     "answer": "An open, volunteer-run community for people who build, implement and use Frappe and ERPNext in Kenya and across Africa. Members run meetups, conferences and webinars and share what they learn."
+    },
+    {
+     "question": "How do I join?",
+     "answer": "Come to an event. There is no sign-up form: everyone who takes part is a member. Follow our social channels to hear about the next one."
+    },
+    {
+     "question": "I'm outside Kenya. Can I take part?",
+     "answer": "Yes. Our webinars are online and open to anyone, and members from across Africa are welcome at every event."
+    },
     {
      "question": "What is Frappe?",
      "answer": "Frappe is the company and the open-source Frappe Framework behind ERPNext, Frappe HR, CRM, Helpdesk and many more apps. The framework is written in Python and JavaScript, and businesses and developers use it to build their own apps too."
@@ -844,23 +873,18 @@
      "answer": "Yes. They are open source, so anyone can download, use and change them without licence fees. You only pay for the hosting, implementation or support you choose, from Frappe Cloud, a partner or your own team."
     },
     {
-     "question": "Who are the events for?",
-     "answer": "Anyone who builds, implements or uses Frappe and ERPNext: developers, ERP consultants, finance and operations teams, business owners and students who are curious about open-source ERP."
-    },
-    {
-     "question": "How do I register for an event?",
-     "answer": "Open the event and press Register. Each event shows its date, time and venue, or the link to join if it is online."
-    },
-    {
      "question": "Can I speak at an event?",
      "answer": "Yes. Upcoming events that take talks have a Propose a talk button. You can also propose a whole event of your own with Propose an event."
     },
     {
      "question": "Can my company sponsor or host an event?",
-     "answer": "Yes. Use Become a sponsor on an upcoming event, or propose an event if you would like to host one at your offices."
+     "answer": "Yes. Propose an event to sponsor a meetup, or to host one at your offices. Tell us what you would like to support and the organisers will be in touch."
     }
    ],
    "sections": [
+    {
+     "section": "Highlights"
+    },
     {
      "section": "About"
     },
@@ -868,10 +892,27 @@
      "section": "Discover Frappe"
     },
     {
+     "section": "Partners"
+    },
+    {
      "section": "FAQ"
     },
     {
      "section": "Call to action"
+    }
+   ],
+   "hero_image": "/assets/frappe_kenya/images/events/frappe-kenya-community-meetup.webp",
+   "hero_image_alt": "Members of the Frappe Kenya Community at a meetup in Nairobi",
+   "highlights": [
+    {
+     "card_title": "Volunteer-run",
+     "description": "Organised by members, with venues and support from partner companies.",
+     "icon": "heart"
+    },
+    {
+     "card_title": "Open to everyone",
+     "description": "Developers, consultants, students and business owners all welcome.",
+     "icon": "users"
     }
    ]
   }

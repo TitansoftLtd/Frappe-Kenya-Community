@@ -12,6 +12,58 @@
 			if (on) link.setAttribute("aria-current", "page");
 		});
 	});
+	// Products page: the tabs (Frappe apps, Custom Solutions) and each tab's category filters.
+	// /products#apps and /products#community-apps, from the menu, open their tab.
+	document.addEventListener("DOMContentLoaded", function () {
+		var tabs = Array.prototype.slice.call(document.querySelectorAll(".fk-tab"));
+		if (!tabs.length) return;
+		var select = function (key, focus) {
+			var tab = tabs.filter(function (t) { return t.getAttribute("data-fk-tab") === key; })[0];
+			if (!tab) return false;
+			tabs.forEach(function (t) {
+				var on = t === tab;
+				t.classList.toggle("fk-on", on);
+				t.setAttribute("aria-selected", on ? "true" : "false");
+				t.tabIndex = on ? 0 : -1;
+			});
+			document.querySelectorAll(".fk-tabpane").forEach(function (pane) {
+				pane.classList.toggle("fk-off", pane.getAttribute("data-fk-pane") !== key);
+			});
+			if (focus) tab.focus();
+			return true;
+		};
+		tabs.forEach(function (tab, index) {
+			tab.tabIndex = tab.classList.contains("fk-on") ? 0 : -1;
+			tab.addEventListener("click", function () {
+				select(tab.getAttribute("data-fk-tab"));
+				history.replaceState(null, "", "#" + tab.getAttribute("data-fk-tab"));
+			});
+			tab.addEventListener("keydown", function (event) {
+				var step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+				if (!step) return;
+				event.preventDefault();
+				var next = tabs[(index + step + tabs.length) % tabs.length];
+				select(next.getAttribute("data-fk-tab"), true);
+			});
+		});
+		var fromAddress = function () {
+			if (select(location.hash.slice(1))) tabs[0].closest("section").scrollIntoView();
+		};
+		fromAddress();
+		window.addEventListener("hashchange", fromAddress);
+		document.querySelectorAll(".fk-filter").forEach(function (button) {
+			button.addEventListener("click", function () {
+				var pane = button.closest(".fk-tabpane"), value = button.getAttribute("data-fk-filter");
+				pane.querySelectorAll(".fk-filter").forEach(function (b) {
+					b.classList.toggle("fk-on", b === button);
+					b.setAttribute("aria-pressed", b === button ? "true" : "false");
+				});
+				pane.querySelectorAll("[data-fk-cat]").forEach(function (card) {
+					card.classList.toggle("fk-off", value !== "*" && card.getAttribute("data-fk-cat") !== value);
+				});
+			});
+		});
+	});
 	// Products panel: pointing at a button shows its apps; clicking it opens that part of the Products page.
 	document.addEventListener("DOMContentLoaded", function () {
 		document.querySelectorAll(".fk-mega-tab").forEach(function (tab) {

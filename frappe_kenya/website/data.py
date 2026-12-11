@@ -131,7 +131,6 @@ def details():
 		country_code=(doc.country_code or "").upper(),
 		join_link=(doc.join_link or "").strip() or None,
 		propose_event_link=(doc.propose_event_link or "").strip() or None,
-		sponsor_link=(doc.sponsor_link or "").strip() or None,
 		speak_link=(doc.speak_link or "").strip() or None,
 		nav=menu(doc.menu_items),
 		# {menu link: addresses that highlight it}, for site.js
@@ -353,17 +352,6 @@ def speaker(name):
 	)
 
 
-def speakers():
-	"""Everyone who spoke, or speaks, at a published event, with their events (newest first); people
-	at the most recent events come first."""
-	people = {}
-	for event in events():
-		for person in event_speakers(event.name):
-			entry = people.setdefault(person.name, person)
-			entry.setdefault("events", []).append(event)
-	return list(people.values())
-
-
 def host(name):
 	"""A Buzz Event Host as an organisation, or None."""
 	if not name or not frappe.db.exists("Event Host", name):
@@ -396,22 +384,32 @@ def event_sponsors(event):
 	return [sponsor(r) for r in rows]
 
 
-def partners(kind=None):
-	"""Hosts ("Host") or sponsors ("Sponsor") of the published events, each once, newest events
-	first. The community itself is left out of the hosts."""
+COMPANY_SUFFIXES = {"limited", "ltd", "inc", "llc", "plc", "llp", "company", "co", "group", "kenya"}
+
+
+def org_key(name):
+	"""A company name for matching the same company across records: "Navari Limited" is "navari"."""
+	words = re.sub(r"[^a-z0-9 ]", " ", (name or "").lower()).split()
+	while len(words) > 1 and words[-1] in COMPANY_SUFFIXES:
+		words.pop()
+	return " ".join(words)
+
+
+def partners():
+	"""The hosts and sponsors of the published events, each company once, newest events first. The
+	community itself is left out."""
 	info = details()
 	seen, found = set(), []
 	for event in events():
-		if kind in (None, "Host") and event.host and event.host != info.name:
-			if event.host not in seen and (org := host(event.host)):
-				seen.add(event.host)
+		if event.host and event.host != info.name:
+			if org_key(event.host) not in seen and (org := host(event.host)):
+				seen.add(org_key(event.host))
 				found.append(org)
-		if kind in (None, "Sponsor"):
-			for org in event_sponsors(event.name):
-				key = org.organisation_name.strip().lower()
-				if key not in seen:
-					seen.add(key)
-					found.append(org)
+		for org in event_sponsors(event.name):
+			key = org_key(org.organisation_name)
+			if key not in seen:
+				seen.add(key)
+				found.append(org)
 	return found
 
 
@@ -523,7 +521,6 @@ def event_card(r):
 			register=register or None,
 			register_label=None,
 			talk=None,
-			sponsor=None,
 			feedback=(r.get("fk_feedback_link") or "").strip() or None,
 			recording=(r.get("fk_recording_link") or "").strip() or None,
 			slides=(r.get("fk_slides_link") or "").strip() or None,
@@ -575,8 +572,8 @@ def event_speakers(name):
 
 
 def stats():
-	"""Numbers for the home page's highlights: events held, speakers, and hosts and sponsors."""
-	return frappe._dict(events=len(past_events()), speakers=len(speakers()), partners=len(partners()))
+	"""Numbers for the home page's highlights: events held, and hosts and sponsors."""
+	return frappe._dict(events=len(past_events()), partners=len(partners()))
 
 
 def google_calendar_link(e):

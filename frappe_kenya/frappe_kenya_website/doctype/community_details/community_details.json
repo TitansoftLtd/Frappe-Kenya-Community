@@ -29,7 +29,6 @@
   "join_link",
   "propose_event_link",
   "column_buttons",
-  "sponsor_link",
   "speak_link",
   "section_menus",
   "menu_items",
@@ -200,12 +199,6 @@
   {
    "fieldname": "column_buttons",
    "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "sponsor_link",
-   "fieldtype": "Data",
-   "label": "Become a Sponsor Link",
-   "description": "Used on the Partners page and when an event has no sponsor link of its own. A full address (https://…), an email link (mailto:…) or a page of this site (/events). Leave empty to hide the button."
   },
   {
    "fieldname": "speak_link",

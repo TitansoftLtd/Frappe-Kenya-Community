@@ -198,8 +198,21 @@ a.fk-card:hover,.fk-speaker:hover{transform:translateY(-4px);border-color:rgba(2
 @media (max-width:576px){.fk-logo{width:calc(50% - 8px);height:96px;padding:14px}}
 a.fk-logo:hover{transform:translateY(-3px);border-color:rgba(2,137,247,.3);box-shadow:0 16px 30px -18px rgba(17,24,39,.35)}
 .fk-tier{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4B5563}
-.fk-group{align-self:center;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4B5563}
 .fk-app-ico{width:48px;height:48px;margin:0;border-radius:12px}
+.fk-tabs{display:inline-flex!important;align-self:flex-start;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;background:#F3F8FE;border:1px solid #E3E8EF}
+.fk-tab{display:inline-flex!important;align-items:center;gap:10px;padding:11px 20px;border:none;border-radius:999px;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#111827;cursor:pointer;transition:background .2s ease,color .2s ease}
+.fk-tab:hover{color:#0270C9}
+.fk-tab.fk-on{background:#0270C9;color:#ffffff;box-shadow:0 10px 24px -12px rgba(2,112,201,.75)}
+.fk-tab-count{display:inline-flex!important;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 7px;box-sizing:border-box;border-radius:999px;background:rgba(2,137,247,.12);color:#0270C9;font-size:12.5px}
+.fk-tab.fk-on .fk-tab-count{background:rgba(255,255,255,.22);color:#ffffff}
+.fk-filters{display:flex!important;flex-wrap:wrap;gap:8px}
+.fk-filter{padding:8px 16px;border-radius:999px;border:1px solid #E3E8EF;background:#ffffff;font:inherit;font-size:14px;font-weight:600;color:#4B5563;cursor:pointer;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.fk-filter:hover{border-color:#0270C9;color:#0270C9}
+.fk-filter.fk-on{background:#111827;border-color:#111827;color:#ffffff}
+.fk-tab:focus-visible,.fk-filter:focus-visible{outline:2px solid #0270C9;outline-offset:2px}
+.fk-clamp{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fk-off{display:none!important}
+@media (max-width:767px){.fk-tabs{align-self:stretch}.fk-tab{flex:1;justify-content:center;padding:10px 12px;font-size:14px}.fk-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}}
 .fk-app{transition:border-color .2s ease,transform .25s ease,box-shadow .25s ease}
 a.fk-app:hover{border-color:#0270C9;transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(17,24,39,.35)}
 a.fk-app:hover .fk-app-more{text-decoration:underline}
@@ -290,6 +303,58 @@ SITE_JS = """
 			var on = prefixes.some(function (p) { return path === p || (p !== "/" && path.indexOf(p + "/") === 0); });
 			link.classList.toggle("fk-active", on);
 			if (on) link.setAttribute("aria-current", "page");
+		});
+	});
+	// Products page: the tabs (Frappe apps, Custom Solutions) and each tab's category filters.
+	// /products#apps and /products#community-apps, from the menu, open their tab.
+	document.addEventListener("DOMContentLoaded", function () {
+		var tabs = Array.prototype.slice.call(document.querySelectorAll(".fk-tab"));
+		if (!tabs.length) return;
+		var select = function (key, focus) {
+			var tab = tabs.filter(function (t) { return t.getAttribute("data-fk-tab") === key; })[0];
+			if (!tab) return false;
+			tabs.forEach(function (t) {
+				var on = t === tab;
+				t.classList.toggle("fk-on", on);
+				t.setAttribute("aria-selected", on ? "true" : "false");
+				t.tabIndex = on ? 0 : -1;
+			});
+			document.querySelectorAll(".fk-tabpane").forEach(function (pane) {
+				pane.classList.toggle("fk-off", pane.getAttribute("data-fk-pane") !== key);
+			});
+			if (focus) tab.focus();
+			return true;
+		};
+		tabs.forEach(function (tab, index) {
+			tab.tabIndex = tab.classList.contains("fk-on") ? 0 : -1;
+			tab.addEventListener("click", function () {
+				select(tab.getAttribute("data-fk-tab"));
+				history.replaceState(null, "", "#" + tab.getAttribute("data-fk-tab"));
+			});
+			tab.addEventListener("keydown", function (event) {
+				var step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+				if (!step) return;
+				event.preventDefault();
+				var next = tabs[(index + step + tabs.length) % tabs.length];
+				select(next.getAttribute("data-fk-tab"), true);
+			});
+		});
+		var fromAddress = function () {
+			if (select(location.hash.slice(1))) tabs[0].closest("section").scrollIntoView();
+		};
+		fromAddress();
+		window.addEventListener("hashchange", fromAddress);
+		document.querySelectorAll(".fk-filter").forEach(function (button) {
+			button.addEventListener("click", function () {
+				var pane = button.closest(".fk-tabpane"), value = button.getAttribute("data-fk-filter");
+				pane.querySelectorAll(".fk-filter").forEach(function (b) {
+					b.classList.toggle("fk-on", b === button);
+					b.setAttribute("aria-pressed", b === button ? "true" : "false");
+				});
+				pane.querySelectorAll("[data-fk-cat]").forEach(function (card) {
+					card.classList.toggle("fk-off", value !== "*" && card.getAttribute("data-fk-cat") !== value);
+				});
+			});
 		});
 	});
 	// Products panel: pointing at a button shows its apps; clicking it opens that part of the Products page.

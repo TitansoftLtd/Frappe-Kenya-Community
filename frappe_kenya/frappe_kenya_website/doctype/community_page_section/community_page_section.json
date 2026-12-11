@@ -13,7 +13,7 @@
    "label": "Section",
    "reqd": 1,
    "in_list_view": 1,
-   "options": "Highlights\nUpcoming events\nPast events\nWhy join\nDiscover Frappe\nFrappe apps\nCommunity apps\nPartners\nAbout\nFAQ\nCall to action"
+   "options": "Highlights\nUpcoming events\nPast events\nWhy join\nDiscover Frappe\nFrappe apps\nCommunity apps\nApps in tabs\nPartners\nAbout\nFAQ\nCall to action"
   }
  ],
  "links": [],

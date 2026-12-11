@@ -212,7 +212,6 @@ def footer_markup():
 		(S("footer_join"), info.join_link),
 		(S("footer_propose"), info.propose_event_link),
 		(S("footer_speak"), info.speak_link),
-		(S("footer_sponsor"), info.sponsor_link),
 	]
 	involve = [(label, href) for label, href in involve if href]
 	head = "{font-family:Poppins;font-size:15px;font-weight:700;letter-spacing:.04em;color:#ffffff}"
@@ -448,10 +447,10 @@ def faq(items, level=2):
 
 
 def cta(p=None):
-	"""The dark band at the end of a page: propose an event, join the community, sponsor."""
+	"""The dark band at the end of a page: propose an event, join the community."""
 	info = d.details()
 	p = p or {"text": {}, "route": ""}
-	links = [(S("propose_event"), info.propose_event_link, True), (S("join_button"), info.join_link, False), (S("sponsor_button"), info.sponsor_link, False)]
+	links = [(S("propose_event"), info.propose_event_link, True), (S("join_button"), info.join_link, False)]
 	links = [x for x in links if x[1]]
 	return [
 		f"section.fk-cta $section {{background:{INK};padding:80px 0}} m{{padding:52px 0}} // Call to action",
@@ -472,12 +471,12 @@ def cta(p=None):
 
 
 def highlights_section(p, tint):
-	"""A strip of numbers (events, speakers, partners) and the page's highlight points."""
+	"""A strip of numbers (events held, partners) and the page's highlight points."""
 	numbers = d.stats()
-	items = [(str(numbers.events), S("stat_events")), (str(numbers.speakers), S("stat_speakers")), (str(numbers.partners), S("stat_partners"))]
+	items = [(str(numbers.events), S("stat_events")), (str(numbers.partners), S("stat_partners"))]
 	rows = [
 		f"section $section {{background:#ffffff;padding:36px 0;border-bottom:1px solid {LINE}}} m{{padding:28px 0}} // Highlights",
-		"  div $wrap {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);gap:28px;align-items:center} t{grid-template-columns:repeat(3,minmax(0,1fr))} m{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}",
+		f"  div $wrap {{display:grid;grid-template-columns:repeat({len(items)},minmax(0,1fr)) minmax(0,2fr);gap:28px;align-items:center}} t{{grid-template-columns:repeat({len(items)},minmax(0,1fr))}} m{{grid-template-columns:repeat({len(items)},minmax(0,1fr));gap:12px}}",
 	]
 	for value, label in items:
 		rows += [
@@ -528,30 +527,18 @@ def about_section(p, tint):
 	return plain_section([*section_head(PS(p, "about_eyebrow"), PS(p, "about_title")), *icon_cards(p["cards"], columns)], tint=tint, label="About")
 
 
-# The Partners page: the hosts of the published Buzz events, then their sponsors.
-PARTNER_GROUPS = (("Host", "partners_hosts"), ("Sponsor", "partners_sponsors"))
-
-
+# The hosts and sponsors of the published Buzz events, each company once.
 def partners_section(p, tint):
-	groups = [(key, d.partners(kind)) for kind, key in PARTNER_GROUPS]
-	groups = [(key, orgs) for key, orgs in groups if orgs]
-	if not groups:
+	"""Every host and sponsor of the published events, each once, as one group of partners."""
+	orgs = d.partners()
+	if not orgs:
 		return []
-	rows = [*section_head(PS(p, "partners_eyebrow"), PS(p, "partners_title"), PS(p, "partners_lead"), center=True)]
-	full = p["route"] == "partners"
-	for key, orgs in groups:
-		if full and len(groups) > 1:
-			rows.append(f"    p.fk-group {t(S(key))}")
-		rows += logo_row(orgs)
-		if full:
-			described = [o for o in orgs if o.description]
-			if described:
-				rows.append("    div $grid3")
-				for o in described:
-					rows += ["      div $card {gap:8px}", f"        h3 {t(o.organisation_name)} $h3 {{font-size:17px}}", f"        p {t(o.description)} $body {{font-size:15px}}"]
-	sponsor = d.details().sponsor_link
-	if sponsor:
-		rows.append(f"    {button(S('sponsor_button'), sponsor, extra=' {align-self:center}')}")
+	rows = [*section_head(PS(p, "partners_eyebrow"), PS(p, "partners_title"), PS(p, "partners_lead"), center=True), *logo_row(orgs)]
+	described = [o for o in orgs if o.description] if p["route"] == "partners" else []
+	if described:
+		rows.append("    div $grid3")
+		for o in described:
+			rows += ["      div $card {gap:8px}", f"        h3 {t(o.organisation_name)} $h3 {{font-size:17px}}", f"        p {t(o.description)} $body {{font-size:15px}}"]
 	return plain_section(rows, tint=tint, label="Partners")
 
 
@@ -571,17 +558,21 @@ def app_logo(a, size=48):
 	return f"span.fk-icon.fk-app-ico.fk-i-{a.icon or 'layers'}"
 
 
-def app_card(a, more=True):
-	"""An app's card: logo, name, what it does and, when it has a link, where it leads."""
-	tag = f"a.fk-app [href={q(a.link)}{new_tab(a.link)}]" if a.link else "div.fk-app"
+def app_card(a, more=True, compact=False):
+	"""An app's card: logo, name, what it does and, when it has a link, where it leads. A compact card
+	is smaller, keeps its summary to two lines and carries its category for the filters."""
+	attrs = f" data-fk-cat={q(a.category or '')}" if compact else ""
+	tag = f"a.fk-app [href={q(a.link)}{new_tab(a.link)}{attrs}]" if a.link else f"div.fk-app{' [' + attrs.strip() + ']' if attrs else ''}"
 	rows = [
-		f"{tag} $card {{gap:10px;padding:24px;text-decoration:none}}",
-		f"  {app_logo(a)}",
-		f"  h3 {t(a.app_name)} $h3 {{font-size:18px;margin-top:6px}}",
+		f"{tag} $card {{gap:{8 if compact else 10}px;padding:{20 if compact else 24}px;text-decoration:none}}",
+		f"  {app_logo(a, 40 if compact else 48)}",
+		f"  h3 {t(a.app_name)} $h3 {{font-size:{17 if compact else 18}px;margin-top:{4 if compact else 6}px}}",
 	]
 	if a.get("built_by"):
 		rows.append(f"  p {t(S('app_built_by', maker=a.built_by))} {{font-size:13.5px;font-weight:600;color:{SKY}}}")
-	if a.summary:
+	if a.summary and compact:
+		rows.append(f"  p.fk-clamp {t(a.summary)} $body {{font-size:14.5px;line-height:1.55}}")
+	elif a.summary:
 		rows.append(f"  p {t(a.summary)} $body {{font-size:15px;line-height:1.6}}")
 	if a.link and more:
 		rows.append(f"  p.fk-app-more {t(S('app_link_external') if a.external else S('app_link'))} {{font-size:14.5px;font-weight:700;color:{BLUE};margin-top:auto;padding-top:4px}}")
@@ -646,6 +637,59 @@ def community_apps_section(p, tint):
 	return plain_section(rows, tint=tint, label="Community apps", anchor="community-apps")
 
 
+def app_pane(key, lead, groups, label, active, tail=()):
+	"""One tab of the apps section: its text, a filter per category when there are several, and the
+	apps as compact cards."""
+	items = [a for _category, apps in groups for a in apps]
+	rows = [f"div.fk-tabpane{'' if active else '.fk-off'} [id={key}-pane role=tabpanel data-fk-pane={key} aria-label={q(label)}] $stack {{gap:22px}}"]
+	if lead:
+		rows.append(f"  p {t(lead)} $lead {{max-width:820px}}")
+	named = [category for category, _apps in groups if category]
+	if len(named) > 1:
+		rows.append(f"  div.fk-filters [role=group aria-label={q(S('apps_filter_label'))}]")
+		rows.append(f"    button.fk-filter.fk-on [type=button data-fk-filter=* aria-pressed=true] {t(S('apps_filter_all'))}")
+		rows += [f"    button.fk-filter [type=button data-fk-filter={q(category)} aria-pressed=false] {t(category)}" for category in named]
+	rows += ["  div $grid4 {gap:16px}", *indent([row for a in items for row in app_card(a, compact=True)], 2)]
+	return [*rows, *tail]
+
+
+def apps_tabs_section(p, tint):
+	"""The Frappe apps and the community's custom solutions as two tabs, each with category filters.
+	/products#apps opens the first tab and /products#community-apps the second."""
+	frappe_groups = d.app_groups()
+	community = d.apps(community=True)
+	community_groups = {}
+	for a in community:
+		community_groups.setdefault(a.category or "", []).append(a)
+	community_groups = list(community_groups.items())
+	share = d.details().propose_event_link
+	tail = [
+		"  div {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;text-align:center;margin-top:8px}",
+		f"    p {t(PS(p, 'community_apps_more'))} $body",
+		*([f"    {button(S('community_apps_button'), share, primary=False)}"] if share else []),
+	]
+	panes = [
+		("apps", S("apps_tab"), PS(p, "apps_lead"), frappe_groups, len(d.apps()), ()),
+		("community-apps", S("community_apps_tab"), PS(p, "community_apps_lead"), community_groups, len(community), tail),
+	]
+	panes = [pane for pane in panes if pane[4]]
+	if not panes:
+		return []
+	rows = [*section_head(PS(p, "apps_tabs_eyebrow"), PS(p, "apps_tabs_title"))]
+	if len(panes) > 1:
+		rows.append(f"    div.fk-tabs [role=tablist aria-label={q(S('apps_tabs_title'))}]")
+		for index, (key, label, _lead, _groups, count, _tail) in enumerate(panes):
+			on = index == 0
+			rows += [
+				f"      button.fk-tab{'.fk-on' if on else ''} [type=button role=tab id={key}-tab data-fk-tab={key} aria-controls={key}-pane aria-selected={'true' if on else 'false'}]",
+				f"        span {t(label)}",
+				f"        span.fk-tab-count {t(str(count))}",
+			]
+	for index, (key, label, lead, groups, _count, extra) in enumerate(panes):
+		rows += indent(app_pane(key, lead, groups, label, index == 0, extra), 2)
+	return plain_section(rows, tint=tint, label="Apps", anchor="products")
+
+
 # Sections, by the name chosen in a page's Page Sections table. Each takes the page and whether its
 # background is tinted. Banded sections have a background of their own, so white and tinted keep
 # alternating around them.
@@ -657,6 +701,7 @@ SECTIONS = {
 	"Discover Frappe": discover_section,
 	"Frappe apps": frappe_apps_section,
 	"Community apps": community_apps_section,
+	"Apps in tabs": apps_tabs_section,
 	"About": about_section,
 	"Partners": partners_section,
 	"FAQ": faq_section,
@@ -666,7 +711,7 @@ BANDED = {"Highlights", "Call to action"}
 # Each kind's usual sections, used while its Page Sections table is empty.
 DEFAULT_SECTIONS = {
 	"home": ["Highlights", "Upcoming events", "Why join", "Discover Frappe", "Past events", "Partners", "FAQ", "Call to action"],
-	"products": ["About", "Frappe apps", "Community apps", "FAQ", "Call to action"],
+	"products": ["Apps in tabs", "About", "FAQ", "Call to action"],
 	"events": ["Upcoming events", "Past events", "Call to action"],
 	"partners": ["Partners", "Call to action"],
 	"about": ["About", "Discover Frappe", "Why join", "FAQ", "Call to action"],
@@ -749,12 +794,10 @@ def event_actions(p):
 	feedback once it has ended. Each shows only when its link is filled in."""
 	e = p["event"]
 	links = e.links
-	info = d.details()
 	if e.upcoming:
 		items = [
 			(links.register_label or S("register"), links.register, True, "ticket"),
 			(S("propose_talk"), links.talk, False, "mic"),
-			(S("sponsor_button"), links.sponsor or info.sponsor_link, False, "star"),
 		]
 	else:
 		items = [
